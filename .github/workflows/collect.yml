@@ -39,17 +39,16 @@ jobs:
         run: npm run collect
 
       - name: Собрать статичные страницы для поиска
-        run: |
-          cp static-pages.txt /tmp/static-pages-prev.txt || true
-          python3 scripts/build_static_pages.py
+        run: python3 scripts/build_static_pages.py
 
       - name: Закоммитить data/ и страницы для поиска
         run: |
           git config user.name  "klubok-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add -A data venues category events schedule favs blog kruzhki 404.html sitemap.xml static-pages.txt
-          # каталоги площадок лежат в корне сайта: и текущие, и удалённые с прошлого раза
-          for d in $(cat static-pages.txt /tmp/static-pages-prev.txt 2>/dev/null | sort -u); do git add -A -- "$d"; done
+          # Берём всё, что изменили сборщик и генератор страниц, кроме collector/.
+          # Список каталогов вручную не ведём: забытый privacy/ ронял git rebase
+          # («unstaged changes») каждый день с 18.11.2026.
+          git add -A -- . ':!collector'
           git diff --staged --quiet || git commit -m "Афиша: обновление $(date -u +%F)"
           git fetch origin main
           git rebase origin/main

@@ -18,7 +18,7 @@ import { iso } from '../lib/text.mjs';
 const PAGE_DELAY_MS = 400;
 
 export async function collectPinokio(source, now = new Date()) {
-  const html = await fetchText(source.url);
+  const html = await fetchText(await repertoireUrl(source.url));
 
   const today = iso(now);
   const details = new Map();
@@ -61,6 +61,22 @@ export async function collectPinokio(source, now = new Date()) {
     events.push(ev);
   }
   return events;
+}
+
+// Адрес репертуара берём из меню сайта: в ноябре 2026 театр перевёл пункт
+// «РЕПЕРТОАР» на новую страницу («репертоар-test»), а старая /repertoar/
+// осталась открываться с сентябрьскими датами — и мы молча собирали 0 показов.
+// Меню не прочиталось — остаётся адрес из sources.json.
+async function repertoireUrl(fallback) {
+  try {
+    const home = await fetchText(new URL('/', fallback).href);
+    const link = home.match(/<a[^>]*href="([^"]+)"[^>]*>(?:\s|<[^a/][^>]*>)*РЕПЕРТОАР\s*</);
+    if (link) return new URL(link[1], fallback).href;
+    console.error('pinokio: в меню нет ссылки «РЕПЕРТОАР» — беру ' + fallback);
+  } catch (err) {
+    console.error('pinokio: главная не загрузилась (' + (err.message || err) + ') — беру ' + fallback);
+  }
+  return fallback;
 }
 
 // Блок одного спектакля: дата в первом <h2>, время в колонке `.expire-time`,
