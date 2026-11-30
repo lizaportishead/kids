@@ -6,6 +6,8 @@ avr-swim-vrachar
 bela-vrana
 besmart
 crno-bela-ma-ka
+dech-a-stsena-akademi-a-28
+domik-u-mashi
 enter
 future-deti
 hobbit-house
@@ -17,6 +19,7 @@ kinder-garden
 laboratoriya
 lav-i-zhabats
 london-gates
+lozhionitsa
 ludwig-land
 lumos
 malo-pozorishte-dushko-radovi
@@ -24,8 +27,6 @@ mathline
 mostik
 muze-africhke-umetnosti
 muze-nikole-tesle
-narodno-pozorishte
-narodnyy-muzey-serbii
 nashe-mesto-novyy-belgrad
 nashe-mesto-vrachar
 one-step-dance-studio
@@ -36,8 +37,12 @@ pulse-climbing-hub
 roboacademy-novyy-belgrad
 roboacademy-vrachar
 rollerland
+soroka-beloboka
 sreda-kids
 strune-du-e
 studiya-tantsev-procvat
 swimyou
+teatr-kukol-pinokio
 teatr-puzh
+teatr-zmay
+znanje-pod-lupom
