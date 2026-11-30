@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-11-20T15:39:11+01:00",
+ "updatedAt": "2026-11-30T18:16:46+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -25,11 +25,11 @@
    "lng": 20.4893144,
    "logo": "data/images/playground-loro.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
     "hours": "15–21",
-    "note": "сторис: «Drugari danas smo slobodni od 15h do 21h za igru i druženje»",
-    "checkedAt": "15:40"
+    "note": "сторис: «Понедельник: сегодня свободны для игры с 15 до 21»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -54,11 +54,11 @@
    "lng": 20.4932275,
    "logo": "data/images/playground-lollipop.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
     "hours": "15:30–17:45",
-    "note": "сторис: «Igramo se danas od 15:30 do 17:45h»",
-    "checkedAt": "11:36"
+    "note": "сторис: «Играем с 15:30 до 17:45»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -122,14 +122,7 @@
    ],
    "lat": 44.7978883,
    "lng": 20.4712282,
-   "logo": "data/images/playground-momo.jpg",
-   "today": {
-    "date": "2026-11-20",
-    "status": "open",
-    "hours": "весь день",
-    "note": "сторис: «Petak: slobodni smo za igru ceo dan»",
-    "checkedAt": "11:36"
-   }
+   "logo": "data/images/playground-momo.jpg"
   },
   {
    "id": "casadelsole",
@@ -150,7 +143,14 @@
    ],
    "lat": 44.8515272,
    "lng": 20.3560832,
-   "logo": "data/images/playground-casadelsole.jpg"
+   "logo": "data/images/playground-casadelsole.jpg",
+   "today": {
+    "date": "2026-11-30",
+    "status": "closed",
+    "hours": "",
+    "note": "сторис: «Danas odmaramo» — сегодня отдыхают",
+    "checkedAt": "18:16"
+   }
   },
   {
    "id": "graja",
@@ -173,11 +173,11 @@
    "lng": 20.4786918,
    "logo": "data/images/playground-graja.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
     "hours": "13–21",
-    "note": "сторис: «Petak, slobodni za igranjac 13–21h»",
-    "checkedAt": "11:36"
+    "note": "сторис: «Понедельник: свободны для игры 13–21»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -245,7 +245,14 @@
    "bioHours": "ежедневно",
    "lat": 44.790809,
    "lng": 20.4720638,
-   "logo": "data/images/playground-tresnjica.jpg"
+   "logo": "data/images/playground-tresnjica.jpg",
+   "today": {
+    "date": "2026-11-30",
+    "status": "open",
+    "hours": "16–21",
+    "note": "сторис: «Свободны для игры с 16 до 21»",
+    "checkedAt": "18:16"
+   }
   },
   {
    "id": "flamingo",
@@ -266,14 +273,7 @@
    ],
    "lat": 44.7967097,
    "lng": 20.4897562,
-   "logo": "data/images/playground-flamingo.jpg",
-   "today": {
-    "date": "2026-11-20",
-    "status": "open",
-    "hours": "14–21",
-    "note": "сторис: «Petak 20. novembar, 14h–21h»",
-    "checkedAt": "11:36"
-   }
+   "logo": "data/images/playground-flamingo.jpg"
   },
   {
    "id": "coco",
@@ -296,11 +296,11 @@
    "lng": 20.4999877,
    "logo": "data/images/playground-coco.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
     "hours": "16–21",
-    "note": "сторис: «Danas je njihov dan» (Всемирный день ребёнка), «Družimo se 16–21h»",
-    "checkedAt": "11:36"
+    "note": "сторис: «Понедельник, режим работы 16–21»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -315,11 +315,11 @@
    "lng": 20.4942758,
    "logo": "data/images/playground-tiktak.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
-    "hours": "15–17:30",
-    "note": "сторис: «Petak, otvoreni za igru 15–17:30h, nakon toga slavimo rođendan»",
-    "checkedAt": "15:45"
+    "hours": "15–21",
+    "note": "сторис: «Понедельник: открыты для игры 15–21»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -356,11 +356,11 @@
    "lng": 20.4765981,
    "logo": "data/images/playground-lagiungla.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
     "hours": "12–21",
-    "note": "сторис: «Slobodni za igru 12:00–21:00h»",
-    "checkedAt": "12:23"
+    "note": "сторис: «Понедельник: свободны для игры 12:00–21:00»",
+    "checkedAt": "18:16"
    }
   },
   {
@@ -384,11 +384,11 @@
    "lng": 20.4751751,
    "logo": "data/images/playground-liberte.jpg",
    "today": {
-    "date": "2026-11-20",
+    "date": "2026-11-30",
     "status": "open",
-    "hours": "8–22",
-    "note": "сторис: «Igraonica slobodna: petak 20.11 08:00–22:00h»",
-    "checkedAt": "12:23"
+    "hours": "8–16:30, 20–22",
+    "note": "сторис: игровая свободна в понедельник 30.11 с 8:00 до 16:30 и с 20:00 до 22:00",
+    "checkedAt": "18:16"
    }
   },
   {
