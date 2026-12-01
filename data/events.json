@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-11-30T17:26:31.044Z",
   "city": "Белград",
-  "count": 625,
+  "count": 631,
   "report": [
     {
       "source": "prodlenka",
@@ -20988,6 +20988,204 @@
         "url": "https://akademija28.com/%d0%b4%d0%b5%d1%87%d0%b8%d1%98%d0%b0-%d1%81%d1%86%d0%b5%d0%bd%d0%b0/%d1%80%d0%b5%d0%bf%d0%b5%d1%80%d1%82%d0%be%d0%b0%d1%80-%d0%b7%d0%b0-%d0%b4%d0%b5%d1%86%d1%83/"
       },
       "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-kolibri-2026-12-12",
+      "title": "Концерт хора «Колибри» — «Магия, которая длится»",
+      "short": "Любимые детские песни: хор «Колибри», биг-бенд РТС и детская драматическая группа Радио Белграда",
+      "desc": "«Kolibri — Magija koja traje» — концерт одного из самых известных детских хоров для всей семьи. Вместе с хором «Колибри» выступают биг-бенд РТС и детская драматическая группа Радио Белграда, дирижёр Лиляна Ранджелович. Песни на сербском языке. По данным площадки, билеты распроданы.",
+      "date": "2026-12-12",
+      "wd": null,
+      "time": "19:00",
+      "dur": "2 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "билеты распроданы",
+      "image": "data/images/mtsdvorana-kolibri-12-12.jpg",
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/kolibri-magija-koja-traje",
+        "cta": "Подробнее на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-kolibri-2026-12-13",
+      "title": "Концерт хора «Колибри» — «Магия, которая длится»",
+      "short": "Любимые детские песни: хор «Колибри», биг-бенд РТС и детская драматическая группа Радио Белграда",
+      "desc": "«Kolibri — Magija koja traje» — концерт одного из самых известных детских хоров для всей семьи. Вместе с хором «Колибри» выступают биг-бенд РТС и детская драматическая группа Радио Белграда, дирижёр Лиляна Ранджелович. Песни на сербском языке. По данным площадки, билеты распроданы.",
+      "date": "2026-12-13",
+      "wd": null,
+      "time": "19:00",
+      "dur": "2 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "билеты распроданы",
+      "image": "data/images/mtsdvorana-kolibri-12-12.jpg",
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/kolibri-magija-koja-traje",
+        "cta": "Подробнее на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-shchelkunchik-balet-2026-12-25-1700",
+      "title": "Балет «Щелкунчик»",
+      "short": "Новогодний балет на музыку Чайковского в исполнении труппы UCB Ballet Company",
+      "desc": "«Krcko Oraščić» — балетный спектакль на музыку П. И. Чайковского в исполнении UCB Ballet Company. Два показа: в 17:00 и 20:00. Билеты на сайте площадки.",
+      "date": "2026-12-25",
+      "wd": null,
+      "time": "17:00",
+      "dur": "2 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "от 1500 дин",
+      "image": "data/images/mtsdvorana-shchelkunchik-25-12.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/balet-krcko-orascic",
+        "cta": "Купить билет на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-shchelkunchik-balet-2026-12-25-2000",
+      "title": "Балет «Щелкунчик»",
+      "short": "Новогодний балет на музыку Чайковского в исполнении труппы UCB Ballet Company",
+      "desc": "«Krcko Oraščić» — балетный спектакль на музыку П. И. Чайковского в исполнении UCB Ballet Company. Два показа: в 17:00 и 20:00. Билеты на сайте площадки.",
+      "date": "2026-12-25",
+      "wd": null,
+      "time": "20:00",
+      "dur": "2 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "от 1500 дин",
+      "image": "data/images/mtsdvorana-shchelkunchik-25-12.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/balet-krcko-orascic",
+        "cta": "Купить билет на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-alisa-na-ldu-2026-12-30",
+      "title": "Шоу на льду «Алиса в стране чудес»",
+      "short": "Сказка об Алисе на коньках: фигурное катание, музыка и большие видеопроекции",
+      "desc": "«Alisa u zemlji čuda» — представление на льду: герои сказки выходят на сцену на коньках, действие дополняют музыка и крупные видеопроекции. По информации анонса, дети до 7 лет проходят бесплатно, если сидят на коленях у родителей (уточняйте при покупке).",
+      "date": "2026-12-30",
+      "wd": null,
+      "time": "20:00",
+      "dur": "1 час",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "от 2650 дин",
+      "image": "data/images/mtsdvorana-alisa-na-ldu-30-12.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/alisa-u-zemlji-cuda",
+        "cta": "Купить билет на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-charodey-iz-oza-2027-01-31",
+      "title": "Спектакль «Волшебник из Страны Оз»",
+      "short": "Музыкальный спектакль для детей с песнями, видеопроекциями и световыми эффектами",
+      "desc": "«Čarobnjak iz Oza» — музыкальный спектакль для детей по сказке Л. Фрэнка Баума: оригинальные песни, видеопроекции и мэппинг, световые и звуковые эффекты, немного пиротехники. Режиссёр — Йован Груич. Спектакль на сербском языке.",
+      "date": "2027-01-31",
+      "wd": null,
+      "time": "12:00",
+      "dur": "1 час",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "от 450 дин",
+      "image": "data/images/mtsdvorana-volshebnik-oz-31-01.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/carobnjak-iz-oza",
+        "cta": "Купить билет на сайте MTS Dvorana",
+        "lang": "sr"
+      },
       "placePhone": null,
       "placeLink": null,
       "lat": null,
