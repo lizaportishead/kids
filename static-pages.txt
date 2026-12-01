@@ -7,6 +7,7 @@ bela-vrana
 besmart
 crno-bela-ma-ka
 dech-a-stsena-akademi-a-28
+detskiy-kulturnyy-tsentr
 domik-u-mashi
 enter
 future-deti
@@ -16,6 +17,7 @@ indigo-vrachar
 kapoeyra
 katok-pionir
 kinder-garden
+kts-grad
 laboratoriya
 lav-i-zhabats
 london-gates
@@ -25,6 +27,7 @@ lumos
 malo-pozorishte-dushko-radovi
 mathline
 mostik
+mts-dvorana
 muze-africhke-umetnosti
 muze-nikole-tesle
 nashe-mesto-novyy-belgrad
@@ -45,4 +48,5 @@ swimyou
 teatr-kukol-pinokio
 teatr-puzh
 teatr-zmay
+tsentar-za-kulturu-vlada-div-an
 znanje-pod-lupom
