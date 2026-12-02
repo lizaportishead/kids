@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-01T22:31:45.070Z",
   "city": "Белград",
-  "count": 654,
+  "count": 661,
   "report": [
     {
       "source": "prodlenka",
@@ -21927,6 +21927,244 @@
         "url": "https://www.instagram.com/megacomfilm/",
         "cta": "Регистрация у @megacomfilm",
         "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-4-5-vt",
+      "title": "Танцы",
+      "short": "Танцы для детей 4–5 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 4–5 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        1
+      ],
+      "time": "17:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        4,
+        5
+      ],
+      "ageLabel": "4–5 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-4-5-pt",
+      "title": "Танцы",
+      "short": "Танцы для детей 4–5 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 4–5 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        4
+      ],
+      "time": "17:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        4,
+        5
+      ],
+      "ageLabel": "4–5 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-5-6-vt",
+      "title": "Танцы",
+      "short": "Танцы для детей 5–6 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 5–6 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        1
+      ],
+      "time": "18:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        5,
+        6
+      ],
+      "ageLabel": "5–6 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-5-6-pt",
+      "title": "Танцы",
+      "short": "Танцы для детей 5–6 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 5–6 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        4
+      ],
+      "time": "18:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        5,
+        6
+      ],
+      "ageLabel": "5–6 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-6-9-vt",
+      "title": "Танцы",
+      "short": "Танцы для детей 6–9 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 6–9 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        1
+      ],
+      "time": "19:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        6,
+        9
+      ],
+      "ageLabel": "6–9 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-deti-6-9-pt",
+      "title": "Танцы",
+      "short": "Танцы для детей 6–9 лет в студии Procvat",
+      "desc": "Занятия танцами для детей 6–9 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        4
+      ],
+      "time": "19:00",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        6,
+        9
+      ],
+      "ageLabel": "6–9 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "procvat-nbg-mama-2-3-vt",
+      "title": "Танцы вместе с мамой",
+      "short": "Танцы с мамой для детей 2–3 лет в студии Procvat",
+      "desc": "Занятия танцами с мамой для детей 2–3 лет в студии танцев Procvat на Новом Белграде.",
+      "date": null,
+      "wd": [
+        1
+      ],
+      "time": "11:30",
+      "dur": "1 час",
+      "place": "Студия танцев Procvat (Новый Белград)",
+      "address": "Антифашистичке борбе 17, Новый Белград, Белград",
+      "age": [
+        2,
+        3
+      ],
+      "ageLabel": "2–3 года",
+      "price": "уточняется",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "procvat",
+        "cta": "Записаться в Procvat",
+        "url": "https://www.instagram.com/dance_kids_belgrad/",
+        "kind": "Расписание студии",
+        "name": "Студия танцев Procvat"
       },
       "placePhone": null,
       "placeLink": null,
