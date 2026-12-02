@@ -64,16 +64,6 @@
     "address": "Врачар, ул. Милешевска 3a, кв 3"
   },
   {
-    "id": "indigo-novi-beograd",
-    "type": "telegram",
-    "name": "Индиго (Новый Белград)",
-    "kind": "Расписание студии",
-    "url": "https://t.me/indigoartstudiobelgrade/2928",
-    "cta": "Записаться в Индиго",
-    "place": "Индиго (Новый Белград)",
-    "address": "Новый Белград, Антифашистичке борбе 17"
-  },
-  {
     "id": "laboratoriya",
     "type": "beopinokio",
     "name": "ЛаборатоРиЯ",

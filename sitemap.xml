@@ -1571,11 +1571,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/411c236cf860/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/sreda-kids/509ac735b2be/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
@@ -2016,11 +2011,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/0f61c4569a1d/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/laboratoriya/2f7d57e3735c/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
@@ -2052,6 +2042,21 @@
   </url>
   <url>
     <loc>https://klubok.kids/studiya-tantsev-procvat/rastyazhka-ofp-8-10-sr/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klubok.kids/indigo-novyy-belgrad/indigo-nbg-vokal-sr-1700/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klubok.kids/indigo-novyy-belgrad/indigo-nbg-teatralnoe-sr-1700/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://klubok.kids/indigo-novyy-belgrad/0f61c4569a1d/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
@@ -3441,12 +3446,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/</loc>
+    <loc>https://klubok.kids/studiya-tantsev-procvat-novyy-belgrad/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/studiya-tantsev-procvat-novyy-belgrad/</loc>
+    <loc>https://klubok.kids/indigo-novyy-belgrad/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
   </url>
@@ -3561,17 +3566,17 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/category/dance/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/category/reading/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://klubok.kids/category/school_prep/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://klubok.kids/category/dance/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>

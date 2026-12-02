@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-01T22:31:45.070Z",
   "city": "Белград",
-  "count": 658,
+  "count": 659,
   "report": [
     {
       "source": "prodlenka",
@@ -8792,40 +8792,6 @@
       }
     },
     {
-      "id": "411c236cf860",
-      "title": "Хореография вместе с мамой 2-3 года",
-      "short": "Хореография вместе с мамой 2-3 года",
-      "desc": "Хореография вместе с мамой 2-3 года",
-      "date": null,
-      "wd": [
-        1
-      ],
-      "time": "10:30",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        2,
-        3
-      ],
-      "ageLabel": "2–3 года",
-      "price": "1500 RSD (разовое), абонемент 5000 RSD за 4 занятия",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
-      }
-    },
-    {
       "id": "hobbit-house-mechevoy-boy-13-16-sr-1030",
       "title": "Мечевой бой: подростки 13–16 лет",
       "short": "Мягкое фехтование в клубе «Hobbits» — группа 13–16 лет",
@@ -10218,7 +10184,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -10831,7 +10797,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -13893,7 +13859,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -16362,7 +16328,7 @@
       "wd": [
         2
       ],
-      "time": "17:00",
+      "time": "17:30",
       "dur": "1 час",
       "place": "Индиго (Новый Белград)",
       "address": "Новый Белград, Антифашистичке борбе 17",
@@ -16382,7 +16348,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -16416,7 +16382,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -16450,7 +16416,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -16484,7 +16450,7 @@
       "source": {
         "id": "indigo-novi-beograd",
         "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
         "kind": "Расписание студии",
         "name": "Индиго (Новый Белград)"
       }
@@ -22068,6 +22034,74 @@
       "placeLink": null,
       "lat": null,
       "lng": null
+    },
+    {
+      "id": "indigo-nbg-vokal-sr-1700",
+      "title": "Вокал 3-6 лет",
+      "short": "Вокал 3-6 лет",
+      "desc": "Вокал 3-6 лет",
+      "date": null,
+      "wd": [
+        2
+      ],
+      "time": "17:00",
+      "dur": "1 час",
+      "place": "Индиго (Новый Белград)",
+      "address": "Новый Белград, Антифашистичке борбе 17",
+      "placePhone": null,
+      "placeLink": null,
+      "lat": 44.813808,
+      "lng": 20.425282,
+      "age": [
+        3,
+        6
+      ],
+      "ageLabel": "3–6 лет",
+      "price": "уточняется",
+      "image": null,
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "indigo-novi-beograd",
+        "cta": "Записаться в Индиго",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
+        "kind": "Расписание студии",
+        "name": "Индиго (Новый Белград)"
+      }
+    },
+    {
+      "id": "indigo-nbg-teatralnoe-sr-1700",
+      "title": "Театральные занятия 4-5+",
+      "short": "Театральные занятия 4-5+",
+      "desc": "Театральные занятия 4-5+",
+      "date": null,
+      "wd": [
+        2
+      ],
+      "time": "17:00",
+      "dur": "1 час",
+      "place": "Индиго (Новый Белград)",
+      "address": "Новый Белград, Антифашистичке борбе 17",
+      "placePhone": null,
+      "placeLink": null,
+      "lat": 44.813808,
+      "lng": 20.425282,
+      "age": [
+        4,
+        16
+      ],
+      "ageLabel": "4–5+ лет",
+      "price": "уточняется",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "indigo-novi-beograd",
+        "cta": "Записаться в Индиго",
+        "url": "https://www.instagram.com/p/DeuHZRKRzO3/",
+        "kind": "Расписание студии",
+        "name": "Индиго (Новый Белград)"
+      }
     }
   ]
 }
