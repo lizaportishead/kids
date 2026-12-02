@@ -1581,11 +1581,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/1f75cc82540b/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/studiya-tantsev-procvat-novyy-belgrad/nbg-mama-2-3-vt/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
@@ -1716,11 +1711,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/4df8e20f9c9f/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/laboratoriya/2efb50671e9d/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
@@ -1782,11 +1772,6 @@
   </url>
   <url>
     <loc>https://klubok.kids/besmart/56bf4c4daec8/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/3c38abfb6a50/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
@@ -2481,11 +2466,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/90ba8d64f24b/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://klubok.kids/sreda-kids/7eaf2728056f/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
@@ -2542,11 +2522,6 @@
   </url>
   <url>
     <loc>https://klubok.kids/enter/00705878800f/</loc>
-    <lastmod>2026-12-02</lastmod>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://klubok.kids/indigo-novyy-belgrad/e7b7850dbcd2/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.5</priority>
   </url>
@@ -3581,12 +3556,12 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/category/dance/</loc>
+    <loc>https://klubok.kids/category/early_dev/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://klubok.kids/category/early_dev/</loc>
+    <loc>https://klubok.kids/category/dance/</loc>
     <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>

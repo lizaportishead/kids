@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-01T22:31:45.070Z",
   "city": "Белград",
-  "count": 663,
+  "count": 658,
   "report": [
     {
       "source": "prodlenka",
@@ -10054,40 +10054,6 @@
       }
     },
     {
-      "id": "1f75cc82540b",
-      "title": "Хореография вместе с мамой 2-3 года",
-      "short": "Хореография вместе с мамой 2-3 года",
-      "desc": "Хореография вместе с мамой 2-3 года",
-      "date": null,
-      "wd": [
-        1
-      ],
-      "time": "11:30",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        2,
-        3
-      ],
-      "ageLabel": "2–3 года",
-      "price": "1500 RSD (разовое), абонемент 5000 RSD за 4 занятия",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
-      }
-    },
-    {
       "id": "crnobelamacka-rannee-razvitie-35-45-sb-1130",
       "title": "Раннее развитие",
       "short": "Занятие раннего развития для детей 3,5–4,5 лет в «Crno-bela mačka», по субботам в 11:30.",
@@ -15635,40 +15601,6 @@
       }
     },
     {
-      "id": "90ba8d64f24b",
-      "title": "Хореография 3-4",
-      "short": "Хореография 3-4",
-      "desc": "Хореография 3-4",
-      "date": null,
-      "wd": [
-        4
-      ],
-      "time": "17:00",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        3,
-        4
-      ],
-      "ageLabel": "3–4 года",
-      "price": "1200 RSD (разовое), абонемент 4000 RSD за 4 занятия или 8000 RSD за 8",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
-      }
-    },
-    {
       "id": "londongates-joga-6-10-sr-1700",
       "title": "Йога",
       "short": "На йоге дети знакомятся с основами практики, учатся чувствовать своё тело, работают над гибкостью, координацией и дыханием.",
@@ -16419,40 +16351,6 @@
         "url": "https://t.me/indigoartstudiobelgrade/2927",
         "kind": "Расписание студии",
         "name": "Индиго (Врачар)"
-      }
-    },
-    {
-      "id": "4df8e20f9c9f",
-      "title": "Хореография 3-4",
-      "short": "Хореография 3-4",
-      "desc": "Хореография 3-4",
-      "date": null,
-      "wd": [
-        1
-      ],
-      "time": "17:00",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        3,
-        4
-      ],
-      "ageLabel": "3–4 года",
-      "price": "1200 RSD (разовое), абонемент 4000 RSD за 4 занятия или 8000 RSD за 8",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
       }
     },
     {
@@ -18708,40 +18606,6 @@
       }
     },
     {
-      "id": "3c38abfb6a50",
-      "title": "Хореография 5-6",
-      "short": "Хореография 5-6",
-      "desc": "Хореография 5-6",
-      "date": null,
-      "wd": [
-        1
-      ],
-      "time": "18:00",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        5,
-        6
-      ],
-      "ageLabel": "5–6 лет",
-      "price": "1200 RSD (разовое), абонемент 4000 RSD за 4 занятия или 8000 RSD за 8",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
-      }
-    },
-    {
       "id": "ludwigland-horovaya-4-7-sr-1800",
       "title": "Хоровая мастерская",
       "short": "Групповые музыкальные занятия для детей 4–7 лет: поём вместе, учимся слышать музыку и чувствовать ритм в школе Ludwig Land",
@@ -18909,40 +18773,6 @@
         "url": "https://www.instagram.com/p/DcyKgdNjlkP/",
         "kind": "Расписание студии",
         "name": "Pulse Climbing Hub"
-      }
-    },
-    {
-      "id": "e7b7850dbcd2",
-      "title": "Хореография 5-6",
-      "short": "Хореография 5-6",
-      "desc": "Хореография 5-6",
-      "date": null,
-      "wd": [
-        4
-      ],
-      "time": "18:00",
-      "dur": "1 час",
-      "place": "Индиго (Новый Белград)",
-      "address": "Новый Белград, Антифашистичке борбе 17",
-      "placePhone": null,
-      "placeLink": null,
-      "lat": 44.813808,
-      "lng": 20.425282,
-      "age": [
-        5,
-        6
-      ],
-      "ageLabel": "5–6 лет",
-      "price": "1200 RSD (разовое), абонемент 4000 RSD за 4 занятия или 8000 RSD за 8",
-      "image": null,
-      "category": "dance",
-      "categoryLabel": "Танцы",
-      "source": {
-        "id": "indigo-novi-beograd",
-        "cta": "Записаться в Индиго",
-        "url": "https://t.me/indigoartstudiobelgrade/2928",
-        "kind": "Расписание студии",
-        "name": "Индиго (Новый Белград)"
       }
     },
     {
