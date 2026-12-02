@@ -9,8 +9,8 @@ info:
     Три части:
 
     1. **Edge-функция `suggest-event`** — принимает заявку с формы
-       «Добавить событие» на сайте и пересылает её в Telegram.
-       В базу ничего не пишет. Код: `supabase/functions/suggest-event/index.ts`.
+       «Добавить событие» на сайте, сохраняет её в таблицу
+       `event_suggestions` и присылает уведомление в Telegram. Код: `supabase/functions/suggest-event/index.ts`.
     2. **Supabase REST (PostgREST)** — публичное чтение одобренных событий
        через представление `events_public` и служебный upsert из ночного
        коллектора (`rpc/upsert_events`, только service_role).
@@ -48,8 +48,10 @@ paths:
       summary: Отправить заявку на событие
       description: |
         Браузер шлёт JSON с формы. Функция обрезает поля по длине, требует,
-        чтобы было заполнено хотя бы одно из `link` / `desc`, и отправляет
-        текстовое сообщение в Telegram. Ответ — только статус доставки.
+        чтобы было заполнено хотя бы одно из `link` / `desc`, сохраняет заявку
+        в `public.event_suggestions` (схема: `db/event-suggestions.sql`) и
+        отправляет текстовое сообщение в Telegram. Заявка принята, если
+        удалось хотя бы одно из двух.
       operationId: suggestEvent
       security: []
       requestBody:
@@ -68,7 +70,7 @@ paths:
                   page: "https://lizaportishead.github.io/kids/#art"
       responses:
         "200":
-          description: Заявка доставлена в Telegram
+          description: Заявка сохранена в базу и/или доставлена в Telegram
           content:
             application/json:
               schema:
@@ -94,7 +96,7 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
               example: { error: "method not allowed" }
         "502":
-          description: Telegram не принял сообщение
+          description: Не удалось ни сохранить заявку, ни отправить её в Telegram
           content:
             application/json:
               schema:
@@ -268,6 +270,10 @@ components:
           type: string
           maxLength: 2000
           description: Описание события
+        tg:
+          type: string
+          maxLength: 100
+          description: Telegram для связи (ник, @ник или ссылка t.me)
         page:
           type: string
           maxLength: 300
