@@ -1,10 +1,12 @@
 art-light-kids-novyy-belgrad
 art-light-kids-tsentr
 art-light-kids-vrachar
+avni-akvari-um-i-tropikari-um
 avr-swim-palilula
 avr-swim-vrachar
 bela-vrana
 besmart
+biblioteka-bora-stankovi
 crno-bela-ma-ka
 dech-a-stsena-akademi-a-28
 domik-u-mashi
@@ -25,10 +27,14 @@ ludwig-land
 lumos
 malo-pozorishte-dushko-radovi
 mathline
+memorialnyy-muzey-nadezhdy-i-rastko-petrovich
 mostik
 mts-dvorana
 muze-africhke-umetnosti
 muze-nikole-tesle
+muze-ugoslavi-e
+muze-vuka-i-dosite-a
+narodnyy-muzey-serbii
 nashe-mesto-novyy-belgrad
 nashe-mesto-vrachar
 one-step-dance-studio
