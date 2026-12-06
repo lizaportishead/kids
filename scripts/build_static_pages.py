@@ -175,6 +175,9 @@ ol.check li::before{content:counter(c);position:absolute;left:0;top:1px;width:26
 """
 
 
+# Написание названия площадки в заголовке (по просьбе площадки)
+VENUE_DISPLAY = {"SwimYou": "SWIMYOU"}
+
 def slugify(text):
     out = "".join(TRANSLIT.get(ch, ch) for ch in text.lower())
     out = re.sub(r"[^a-z0-9]+", "-", out).strip("-")
@@ -786,7 +789,7 @@ def main():
             sections += '<h2>Ближайшие события</h2><ul class="cards">' + "".join(event_line(e, False) for e in dated) + "</ul>"
         body = f"""{crumbs_back("/venues/", "Назад к площадкам")}
 <div class="vcard">
-<div class="vhead">{logo(name)}<div><h1>{esc(name)}</h1>{sub}</div></div>
+<div class="vhead">{logo(name)}<div><h1>{esc(VENUE_DISPLAY.get(name, name))}</h1>{sub}</div></div>
 {addr_html}
 <div class="pills">{pills}</div>
 </div>
