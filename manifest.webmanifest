@@ -1,0 +1,22 @@
+{
+  "name": "Клубок — афиша детских занятий в Белграде",
+  "short_name": "Клубок",
+  "description": "Детские кружки, секции и мероприятия в Белграде: расписание и афиша по возрастам.",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ru",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Расписание", "url": "/schedule/" },
+    { "name": "Избранное", "url": "/favs/" }
+  ]
+}

@@ -1,3 +1,8 @@
+/* PWA-режим: приложение, добавленное на домашний экран (или ?pwa=1 для проверки) */
+try{if(/[?&]pwa=1/.test(location.search))sessionStorage.setItem("klubokPwa","1");if(navigator.standalone||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||sessionStorage.getItem("klubokPwa")==="1")document.documentElement.classList.add("klubok-pwa")}catch(e){}
+/* Баннер «добавить на домашний экран»: только мобильный браузер, не PWA, не закрыт */
+try{var __d=document.documentElement,__ua=navigator.userAgent||"",__ios=/iPhone|iPad|iPod/.test(__ua),__and=/Android/.test(__ua);if((__ios||__and)&&!__d.classList.contains("klubok-pwa")&&localStorage.getItem("klubokA2hsOff")!=="1"){__d.classList.add("klubok-a2hs");if(__ios)__d.classList.add("klubok-ios")}window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__klubokInstall=e;document.documentElement.classList.add("klubok-canprompt")})}catch(e){}
+document.addEventListener("click",function(e){var t=e.target&&e.target.closest?e.target.closest("[data-a2hs-close],[data-a2hs-install]"):null;if(!t)return;if(t.hasAttribute("data-a2hs-close")){try{localStorage.setItem("klubokA2hsOff","1")}catch(x){}document.documentElement.classList.remove("klubok-a2hs")}else if(window.__klubokInstall){window.__klubokInstall.prompt()}});
 /* Клубок: согласие на аналитику (Google Analytics + Яндекс.Метрика).
    До согласия счётчики НЕ загружаются и cookie не ставятся.
    Выбор хранится в localStorage["klubok_consent"] = "granted" | "denied".
@@ -61,7 +66,7 @@
     var L = T[lang()];
     var d = document.createElement("div");
     d.id = "kc-banner"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", L.t);
-    d.style.cssText = "position:fixed;left:16px;right:16px;bottom:16px;max-width:520px;z-index:2147483000;box-sizing:border-box;" +
+    d.style.cssText = "position:fixed;left:16px;right:16px;bottom:"+(document.documentElement.classList.contains("klubok-pwa")&&window.innerWidth<=760?"calc(76px + env(safe-area-inset-bottom,0px))":"16px")+";max-width:520px;z-index:2147483000;box-sizing:border-box;" +
       "background:#fff;border:1px solid #ebe0ca;border-radius:14px;padding:16px 18px;box-shadow:0 8px 30px rgba(32,30,29,.18);" +
       "font:400 13px/19px Figtree,system-ui,sans-serif;color:#35312c";
     var btn = "font:600 13px Figtree,system-ui,sans-serif;border-radius:9px;padding:9px 16px;cursor:pointer;border:1px solid #201e1d;";
@@ -83,7 +88,7 @@
   function start() {
     var v = get();
     if (v === "granted") loadAnalytics();
-    else if (v !== "denied") banner();
+    else if (v !== "denied" && !(window.innerWidth <= 760)) banner(); // на телефоне баннер сам не показываем: аналитика выключена, пока человек не согласится в «Настройки cookie»
   }
 
   window.klubokConsentReset = function () {
