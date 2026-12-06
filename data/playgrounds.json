@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T11:04:41:z",
+ "updatedAt": "2026-12-06T11:06:08+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
