@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-06T13:21:22.904Z",
   "city": "Белград",
-  "count": 704,
+  "count": 707,
   "report": [
     {
       "source": "prodlenka",
@@ -23574,6 +23574,102 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "artistikum-krcko-orashchik-2026-12-06",
+      "title": "Новогодняя музыкальная мастерская «Щелкунчик»",
+      "short": "Праздничная музыкальная история про Щелкунчика для малышей и родителей",
+      "desc": "Тема мастерской — «Щелкунчик» (Krcko Oraščić). Новогодняя музыкальная мастерская Artistikum для детей 1–4 лет и их родителей: поём, играем на инструментах, танцуем и слушаем праздничную музыкальную историю. Если дома двое малышей этого возраста, можно прийти вместе. Мастерская длится 40 минут. Участие: 2500 RSD (ребёнок + родитель), 4000 RSD (двое детей + родитель), 5000 RSD (двое детей + двое родителей). Мест мало, запись по форме; бронь держится 24 часа и подтверждается оплатой. ",
+      "date": "2026-12-06",
+      "wd": null,
+      "time": "16:30",
+      "dur": "40 минут",
+      "place": "Artistikum Music",
+      "address": "Ресавска 78, Белград",
+      "age": [
+        1,
+        4
+      ],
+      "ageLabel": "1–4 года",
+      "price": "2500 RSD",
+      "image": null,
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "artistikum",
+        "name": "Artistikum Music",
+        "kind": "Instagram Artistikum Music",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSejw0m0TRRWtGfW44Up9jj8TzVvSwoaJReI4jny3tiRdASpQA/viewform",
+        "cta": "Записаться на мастерскую"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "artistikum-dzhumbir-2026-12-13",
+      "title": "Новогодняя музыкальная мастерская «Имбирёк»",
+      "short": "Праздничная музыкальная история про Имбирёк для малышей и родителей",
+      "desc": "Тема мастерской — «Имбирёк» (Džumbir). Новогодняя музыкальная мастерская Artistikum для детей 1–4 лет и их родителей: поём, играем на инструментах, танцуем и слушаем праздничную музыкальную историю. Если дома двое малышей этого возраста, можно прийти вместе. Мастерская длится 40 минут. Участие: 2500 RSD (ребёнок + родитель), 4000 RSD (двое детей + родитель), 5000 RSD (двое детей + двое родителей). Мест мало, запись по форме; бронь держится 24 часа и подтверждается оплатой. ",
+      "date": "2026-12-13",
+      "wd": null,
+      "time": "16:30",
+      "dur": "40 минут",
+      "place": "Artistikum Music",
+      "address": "Ресавска 78, Белград",
+      "age": [
+        1,
+        4
+      ],
+      "ageLabel": "1–4 года",
+      "price": "2500 RSD",
+      "image": null,
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "artistikum",
+        "name": "Artistikum Music",
+        "kind": "Instagram Artistikum Music",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSejw0m0TRRWtGfW44Up9jj8TzVvSwoaJReI4jny3tiRdASpQA/viewform",
+        "cta": "Записаться на мастерскую"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "artistikum-stizhe-novaya-godina-2026-12-20",
+      "title": "Новогодняя музыкальная мастерская «Идёт Новый год»",
+      "short": "Праздничная музыкальная история о приходе Нового года для малышей и родителей",
+      "desc": "Тема мастерской — «Идёт Новый год» (Stiže Nova godina). Новогодняя музыкальная мастерская Artistikum для детей 1–4 лет и их родителей: поём, играем на инструментах, танцуем и слушаем праздничную музыкальную историю. Если дома двое малышей этого возраста, можно прийти вместе. Мастерская длится 40 минут. Участие: 2500 RSD (ребёнок + родитель), 4000 RSD (двое детей + родитель), 5000 RSD (двое детей + двое родителей). Мест мало, запись по форме; бронь держится 24 часа и подтверждается оплатой. ",
+      "date": "2026-12-20",
+      "wd": null,
+      "time": "16:30",
+      "dur": "40 минут",
+      "place": "Artistikum Music",
+      "address": "Ресавска 78, Белград",
+      "age": [
+        1,
+        4
+      ],
+      "ageLabel": "1–4 года",
+      "price": "2500 RSD",
+      "image": null,
+      "category": "music",
+      "categoryLabel": "Музыка",
+      "source": {
+        "id": "artistikum",
+        "name": "Artistikum Music",
+        "kind": "Instagram Artistikum Music",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLSejw0m0TRRWtGfW44Up9jj8TzVvSwoaJReI4jny3tiRdASpQA/viewform",
+        "cta": "Записаться на мастерскую"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
