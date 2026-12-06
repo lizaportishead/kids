@@ -151,6 +151,13 @@ ol.check li::before{content:counter(c);position:absolute;left:0;top:1px;width:26
 .post.big{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.post.big img{height:100%;aspect-ratio:auto;min-height:260px}
 .post.big h3{font-size:28px}.post.big .pb{padding:28px;justify-content:center}.post.big p{font-size:16px}
 @media(max-width:760px){.post.big{display:flex}.post.big img{aspect-ratio:16/9;min-height:0}.post.big h3{font-size:22px}.post.big .pb{padding:16px 18px 18px}}
+.pwa-back{display:none}
+@media (max-width:760px){
+.klubok-pwa header.site,.klubok-pwa .foot{display:none!important}
+.klubok-pwa body{padding-top:env(safe-area-inset-top,0px)}
+.klubok-pwa .pwa-back{display:flex;position:sticky;top:env(safe-area-inset-top,0px);z-index:30;align-items:center;height:56px;padding:0 8px 0 10px;background:radial-gradient(1270px 1257px at 4.04% 6.11%,rgba(197,250,139,.6) 0%,rgba(237,241,243,.6) 50%,rgba(255,243,186,.6) 100%),#fff}
+.pwa-back a{display:flex;align-items:center;gap:4px;height:100%;flex:1;font-size:16px;font-weight:600;text-decoration:none;color:var(--ink)}
+}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:24px;padding:22px 28px 16px;background:radial-gradient(1270px 1257px at 4.04% 6.11%,rgba(197,250,139,.6) 0%,rgba(237,241,243,.6) 50%,rgba(255,243,186,.6) 100%),#fff;border-top:1px solid #ebe0ca;font-size:13px;line-height:20px;color:#6d6357}
 .foot .fl{display:flex;flex-direction:column;gap:6px;min-width:0}.foot .fa{display:flex;gap:6px 16px;flex-wrap:wrap}.foot .fa a{font-weight:500;text-decoration:underline;text-underline-offset:2px;padding:2px 0}
 .friend{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:8px;background:#fff;border:1px solid #ebe0ca;text-decoration:none}
@@ -530,6 +537,8 @@ def page(path, title, description, body, canonical_path, image=None, jsonld=None
         hint = dict(route, path=canonical_path, title=title) if route else {}
         boot = "\n" + BOOT % json.dumps(hint, ensure_ascii=False).replace("</", "<\\/")
     boot_img = '<div class="boot" aria-hidden="true"><div><img src="/loader.png" alt=""></div></div>\n' if route is not None else ""
+    pwa_back = '' if route is not None else '<div class="pwa-back"><a href="/" onclick="if(history.length>1&&document.referrer.indexOf(location.origin)===0){history.back();return false}"><svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg><span>Назад</span></a></div>\n'
+    pwa_back = boot_img + pwa_back
     on = lambda p: ' class="on"' if path == p else ""
     body = f'<main class="page{" wide" if wide else ""}">{body}</main>'
     out.write_text(f"""<!DOCTYPE html>
@@ -561,7 +570,7 @@ def page(path, title, description, body, canonical_path, image=None, jsonld=None
 <style>{CSS}</style>{ld}{boot}
 </head>
 <body>
-{boot_img}<header class="site">
+{pwa_back}<header class="site">
 <a class="brand" href="/"><img src="/logo.png" alt="Клубок"><span>Куда сходить с ребёнком в Белграде</span></a>
 <nav class="nav"><a href="/">Афиша</a><a href="/schedule/"{on("schedule")}>Расписание</a><a href="/venues/"{on("venues")}>Площадки</a></nav>
 </header>
