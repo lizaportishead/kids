@@ -1,7 +1,7 @@
 art-light-kids-novyy-belgrad
 art-light-kids-tsentr
 art-light-kids-vrachar
-avni-akvari-um-i-tropikari-um
+artistikum-music
 avr-swim-palilula
 avr-swim-vrachar
 besmart
@@ -30,7 +30,6 @@ mostik
 mts-dvorana
 muze-africhke-umetnosti
 muze-nikole-tesle
-muze-ugoslavi-e
 muze-vuka-i-dosite-a
 narodno-pozorishte
 narodnyy-muzey-serbii
@@ -45,7 +44,6 @@ pulse-climbing-hub
 roboacademy-novyy-belgrad
 roboacademy-vrachar
 rollerland
-soroka-beloboka
 sreda-kids
 strune-du-e
 studiya-tantsev-procvat
@@ -54,6 +52,4 @@ swimyou
 teatr-kukol-pinokio
 teatr-puzh
 teatr-zmay
-tsentar-za-kulturu-vlada-div-an
 unit-college
-znanje-pod-lupom
