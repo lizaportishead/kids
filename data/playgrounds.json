@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-06T11:06:08+01:00",
+ "updatedAt": "2026-12-07T14:41:39+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -25,11 +25,11 @@
    "lng": 20.4893144,
    "logo": "data/images/playground-loro.jpg",
    "today": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "status": "open",
-    "hours": "10–21",
-    "note": "сторис: «Воскресенье: сегодня свободны с 10 до 21»",
-    "checkedAt": "11:04"
+    "hours": "15–21",
+    "note": "сторис: «Понедельник: сегодня свободны с 15 до 21»",
+    "checkedAt": "14:50"
    }
   },
   {
@@ -52,7 +52,14 @@
    ],
    "lat": 44.7907903,
    "lng": 20.4932275,
-   "logo": "data/images/playground-lollipop.jpg"
+   "logo": "data/images/playground-lollipop.jpg",
+   "today": {
+    "date": "2026-12-07",
+    "status": "open",
+    "hours": "15:30–21",
+    "note": "сторис: «Играем сегодня с 15:30 до 21»",
+    "checkedAt": "14:50"
+   }
   },
   {
    "id": "dofi",
@@ -73,7 +80,14 @@
    ],
    "lat": 44.7889405,
    "lng": 20.4862411,
-   "logo": "data/images/playground-dofi.jpg"
+   "logo": "data/images/playground-dofi.jpg",
+   "today": {
+    "date": "2026-12-07",
+    "status": "open",
+    "hours": "15–17:30",
+    "note": "сторис: «Сегодня свободны для игры 15–17:30», потом празднуют день рождения",
+    "checkedAt": "14:50"
+   }
   },
   {
    "id": "nonna",
@@ -96,11 +110,11 @@
    "lng": 20.4824973,
    "logo": "data/images/playground-nonna.jpg",
    "today": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "status": "open",
     "hours": "",
     "note": "сторис: «Сегодня свободны для игры весь день»",
-    "checkedAt": "11:04"
+    "checkedAt": "14:50"
    }
   },
   {
@@ -124,11 +138,11 @@
    "lng": 20.4712282,
    "logo": "data/images/playground-momo.jpg",
    "today": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "status": "open",
-    "hours": "9–16:30",
-    "note": "сторис: «Воскресенье: свободны для игры 9–16:30»",
-    "checkedAt": "11:04"
+    "hours": "",
+    "note": "сторис: «Понедельник: свободны для игры весь день»",
+    "checkedAt": "14:50"
    }
   },
   {
@@ -171,7 +185,14 @@
    ],
    "lat": 44.7690406,
    "lng": 20.4786918,
-   "logo": "data/images/playground-graja.jpg"
+   "logo": "data/images/playground-graja.jpg",
+   "today": {
+    "date": "2026-12-07",
+    "status": "open",
+    "hours": "13–21",
+    "note": "сторис: «Понедельник: свободны для игры 13–21»",
+    "checkedAt": "14:50"
+   }
   },
   {
    "id": "malimis",
@@ -193,14 +214,7 @@
    ],
    "lat": 44.7866743,
    "lng": 20.5164808,
-   "logo": "data/images/playground-malimis.jpg",
-   "today": {
-    "date": "2026-12-06",
-    "status": "open",
-    "hours": "11–21",
-    "note": "сторис: «Свободны для игры с 11 до 21»",
-    "checkedAt": "11:04"
-   }
+   "logo": "data/images/playground-malimis.jpg"
   },
   {
    "id": "gotivac",
@@ -221,14 +235,7 @@
    ],
    "lat": 44.7844347,
    "lng": 20.4847502,
-   "logo": "data/images/playground-gotivac.jpg",
-   "today": {
-    "date": "2026-12-06",
-    "status": "open",
-    "hours": "13:30–17",
-    "note": "сторис: «6.12 открыты для игры 13:30–17»",
-    "checkedAt": "11:04"
-   }
+   "logo": "data/images/playground-gotivac.jpg"
   },
   {
    "id": "leut",
@@ -240,14 +247,7 @@
    "bioHours": "",
    "lat": 44.796301,
    "lng": 20.4837351,
-   "logo": "data/images/playground-leut.jpg",
-   "today": {
-    "date": "2026-12-06",
-    "status": "open",
-    "hours": "",
-    "note": "сторис: «Воскресенье 6.12: проводим время весь день»",
-    "checkedAt": "11:04"
-   }
+   "logo": "data/images/playground-leut.jpg"
   },
   {
    "id": "tresnjica",
@@ -303,11 +303,11 @@
    "lng": 20.4999877,
    "logo": "data/images/playground-coco.jpg",
    "today": {
-    "date": "2026-12-06",
-    "status": "closed",
-    "hours": "",
-    "note": "сторис: «Воскресенье: мы не свободны для игры»",
-    "checkedAt": "11:04"
+    "date": "2026-12-07",
+    "status": "open",
+    "hours": "16–21",
+    "note": "сторис: «Понедельник, рабочее время 16–21»",
+    "checkedAt": "14:50"
    }
   },
   {
@@ -322,11 +322,11 @@
    "lng": 20.4942758,
    "logo": "data/images/playground-tiktak.jpg",
    "today": {
-    "date": "2026-12-06",
+    "date": "2026-12-07",
     "status": "open",
-    "hours": "10–14:30, 18–21",
-    "note": "сторис: «Воскресенье: открыты для игры 10–14:30 и 18–21»",
-    "checkedAt": "11:04"
+    "hours": "15–21",
+    "note": "сторис: «Понедельник: открыты для игры 15–21»",
+    "checkedAt": "14:50"
    }
   },
   {
@@ -361,7 +361,14 @@
    ],
    "lat": 44.8108688,
    "lng": 20.4765981,
-   "logo": "data/images/playground-lagiungla.jpg"
+   "logo": "data/images/playground-lagiungla.jpg",
+   "today": {
+    "date": "2026-12-07",
+    "status": "open",
+    "hours": "12–21",
+    "note": "сторис: «Понедельник 7.12: свободны для игры 12–21»",
+    "checkedAt": "14:50"
+   }
   },
   {
    "id": "liberte",
@@ -382,14 +389,7 @@
    ],
    "lat": 44.7764047,
    "lng": 20.4751751,
-   "logo": "data/images/playground-liberte.jpg",
-   "today": {
-    "date": "2026-12-06",
-    "status": "open",
-    "hours": "8–12:30, 17–22",
-    "note": "сторис: «Игровая свободна в воскресенье 8–12:30 и 17–22»",
-    "checkedAt": "11:04"
-   }
+   "logo": "data/images/playground-liberte.jpg"
   },
   {
    "id": "kikani",
