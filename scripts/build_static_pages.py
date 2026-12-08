@@ -38,12 +38,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://klubok.kids"
-OWNED_DIRS = ("venues", "category", "kruzhki", "blog", "events", "schedule", "favs", "privacy", "terms", "cookies")
+OWNED_DIRS = ("venues", "category", "kruzhki", "blog", "events", "schedule", "favs", "newyear", "privacy", "terms", "cookies")
 MANIFEST = ROOT / "static-pages.txt"
 # Каталоги в корне сайта, которые нельзя занимать под slug площадки.
 RESERVED = {"en", "sr", "data", "docs", "db", "collector", "scripts", "supabase", "scratch",
             "venues", "category", "events", "assets", "kids", "api", "static",
-            "schedule", "favs", "privacy", "terms", "cookies", "afisha", "event", "venue", "kruzhki", "blog", "articles"}
+            "schedule", "favs", "newyear", "privacy", "terms", "cookies", "afisha", "event", "venue", "kruzhki", "blog", "articles"}
 
 WEEKDAYS = ["Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота", "Воскресенье"]
 WEEKDAYS_SHORT = ["пн", "вт", "ср", "чт", "пт", "сб", "вс"]
@@ -1137,6 +1137,29 @@ def main():
          f'<ul class="cards">{"".join(event_line(e) for e in dated)}</ul>',
          "/events/all/", route={"route": "eventsAll"})
     urls.append(("/events/all/", "0.9"))
+
+    # Новый год: праздники, которые идут неделями (data/newyear.json правится вручную)
+    ny_file = ROOT / "data" / "newyear.json"
+    if ny_file.exists():
+        ny = json.loads(ny_file.read_text(encoding="utf-8"))
+        items_ = ny.get("items") or []
+        def ny_when(it):
+            return f'{fmt_date(it["from"])} – {fmt_date(it["to"])}'
+        blocks = "".join(
+            f'<h2>{esc(it["title"])}</h2><p>{esc(it.get("short", ""))}</p>'
+            f'<ul><li><b>Когда:</b> {esc(ny_when(it))}, {esc(it.get("hours", ""))}</li>'
+            f'<li><b>Где:</b> {esc(it.get("place", ""))}</li>'
+            f'<li><b>Цена:</b> {esc(it.get("price", ""))}</li>'
+            f'<li><b>Возраст:</b> {esc(it.get("age", ""))}</li></ul>'
+            + (f'<p><i>{esc(it["note"])}</i></p>' if it.get("note") else "")
+            + f'<p>{esc(it.get("desc", ""))}</p>'
+            for it in items_)
+        page("newyear", "Новый год в Белграде 2026/27: фестивали, ярмарки и праздники для детей | Клубок",
+             "Новогодние фестивали и ярмарки Белграда для семей с детьми: «Зимняя сказка» в Савском парке, «Белградская зима», "
+             "Новогодняя ярмарка. Даты, часы работы, цены и что в программе.",
+             f'<h1>Новый год в Белграде</h1><p class="lead">Фестивали и ярмарки, которые идут неделями: даты, часы и цены.</p>{blocks}',
+             "/newyear/", route={"route": "newyear"})
+        urls.append(("/newyear/", "0.8"))
 
     page("favs", "Моё избранное | Клубок", "Сохранённые занятия и события.",
          '<h1>Моё избранное</h1><p class="lead">Сохранённые занятия и события.</p>',
