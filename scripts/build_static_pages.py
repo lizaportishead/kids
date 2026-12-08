@@ -1160,6 +1160,18 @@ def main():
              f'<h1>Новый год в Белграде</h1><p class="lead">Фестивали и ярмарки, которые идут неделями: даты, часы и цены.</p>{blocks}',
              "/newyear/", route={"route": "newyear"})
         urls.append(("/newyear/", "0.8"))
+        for it in items_:
+            body_ = "".join(f"<p>{esc(x)}</p>" for x in it.get("about", []))
+            for b_ in it.get("blocks", []):
+                body_ += f'<h2>{esc(b_["title"])}</h2><ul>' + "".join(f"<li>{esc(x)}</li>" for x in b_.get("items", [])) + "</ul>"
+            page(f"newyear/{it['id']}", f"{it['title']}: {ny_when(it)} | Клубок",
+                 f"{it.get('short', '')} {ny_when(it)}, {it.get('place', '')}. {it.get('price', '')}.",
+                 f'<p><a href="/newyear/">← Новогодние ярмарки</a></p><h1>{esc(it["title"])}</h1><p class="lead">{esc(it.get("short", ""))}</p>'
+                 f'<ul><li><b>Когда:</b> {esc(ny_when(it))}, {esc(it.get("hours", ""))}</li><li><b>Где:</b> {esc(it.get("place", ""))}</li>'
+                 f'<li><b>Цена:</b> {esc(it.get("price", ""))}</li><li><b>Для кого:</b> {esc(it.get("age", ""))}</li></ul>'
+                 + (f'<p><i>{esc(it["note"])}</i></p>' if it.get("note") else "") + body_,
+                 f"/newyear/{it['id']}/", image=it.get("image"), route={"route": "nyfair", "ny": it["id"]})
+            urls.append((f"/newyear/{it['id']}/", "0.7"))
 
     page("favs", "Моё избранное | Клубок", "Сохранённые занятия и события.",
          '<h1>Моё избранное</h1><p class="lead">Сохранённые занятия и события.</p>',
