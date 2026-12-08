@@ -1,6 +1,9 @@
 {
   "updatedAt": "2026-12-08",
-  "season": { "from": "2026-12-01", "to": "2027-01-14" },
+  "season": {
+    "from": "2026-12-01",
+    "to": "2027-01-14"
+  },
   "items": [
     {
       "id": "zimska-bajka",
@@ -21,7 +24,8 @@
       "urlLabel": "Программа на zimskabajka.rs",
       "ig": "https://www.instagram.com/zimskabajka_beograd/",
       "map": "https://www.google.com/maps/search/?api=1&query=Savski+park+Beograd+na+vodi",
-      "note": ""
+      "note": "",
+      "image": "data/images/ny-zimska-bajka.jpg"
     },
     {
       "id": "beogradska-zima",
@@ -32,7 +36,7 @@
       "from": "2026-12-12",
       "to": "2027-01-14",
       "hours": "Ежедневно, расписание по площадкам",
-      "place": "Центр Белграда: Трг Николе Пашича, Трг републике, Кнез Михайлова, Парк воеводы Вука, Ташмайдан",
+      "place": "Центр Белграда, 5 площадок (Парк воеводы Вука, Ташмайдан и др.)",
       "address": "Trg Nikole Pašića, Beograd",
       "price": "Программа бесплатная",
       "age": "Для всей семьи",
@@ -42,7 +46,8 @@
       "urlLabel": "Что известно о программе (B92)",
       "ig": "",
       "map": "https://www.google.com/maps/search/?api=1&query=Park+vojvode+Vuka+Beograd",
-      "note": "Даты и площадки пока по предварительному плану города, окончательная программа ещё не опубликована. Мы обновим, как только она появится."
+      "note": "Даты и площадки пока по предварительному плану города, окончательная программа ещё не опубликована. Мы обновим, как только она появится.",
+      "image": "data/images/ny-beogradska-zima.jpg"
     },
     {
       "id": "novogodisnji-vasar",
@@ -59,11 +64,12 @@
       "age": "Для всей семьи",
       "short": "64-я новогодняя ярмарка под крышей: подарки, сладости, аттракционы и праздничная суета в тёплом павильоне.",
       "desc": "Большая закрытая ярмарка для детей и взрослых, поэтому подходит и для холодных дней. Аттракционы и еда оплачиваются отдельно, парковка платная. 13 декабря в павильоне 1А проходит отдельная «Большая новогодняя ярмарка игрушек и коллекционирования» с 10:00 до 19:00: билет 350 динаров, дети до 10 лет бесплатно.",
-      "url": "https://www.sajam.rs/",
-      "urlLabel": "Сайт Белградской ярмарки",
+      "url": "https://sajam.rs/kalendar-2026/novogodisnji-vasar/",
+      "urlLabel": "Страница ярмарки на sajam.rs",
       "ig": "",
       "map": "https://www.google.com/maps/search/?api=1&query=Beogradski+sajam",
-      "note": ""
+      "note": "",
+      "image": "data/images/ny-vasar.jpg"
     },
     {
       "id": "deda-mrazovo-selo",
@@ -84,7 +90,8 @@
       "urlLabel": "Анонс организаторов",
       "ig": "",
       "map": "https://www.google.com/maps/search/?api=1&query=Fruškogorska+Lugarnica+3+Mala+Remeta",
-      "note": ""
+      "note": "",
+      "image": "data/images/ny-deda-mraz.jpg"
     }
   ]
 }
