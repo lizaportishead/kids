@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-07T15:07:30.602Z",
   "city": "Белград",
-  "count": 633,
+  "count": 635,
   "report": [
     {
       "source": "prodlenka",
@@ -1837,38 +1837,6 @@
         "url": "https://docs.google.com/forms/d/e/1FAIpQLSejw0m0TRRWtGfW44Up9jj8TzVvSwoaJReI4jny3tiRdASpQA/viewform",
         "kind": "Instagram Artistikum Music",
         "name": "Artistikum Music"
-      }
-    },
-    {
-      "id": "besmart-angelochki-2026-12-13",
-      "title": "Мастер-класс «Ангелочки»",
-      "short": "Плетём кукол-ангелочков — детям от 6 лет и взрослым",
-      "desc": "Плетём куколок-ангелочков: ими можно играть, украшать дом или одежду. Запись у @BeSmartSerbia.",
-      "date": "2026-12-13",
-      "wd": null,
-      "time": "17:00",
-      "dur": "1 час 30 минут",
-      "place": "BeSmart",
-      "address": "Хаджи Милентьева 78, Врачар, Белград",
-      "placePhone": "+381 66 516 5297",
-      "placeLink": null,
-      "lat": null,
-      "lng": null,
-      "age": [
-        6,
-        99
-      ],
-      "ageLabel": "6+ лет",
-      "price": "2700 RSD",
-      "image": "data/images/besmart-angelochki-2026-12-13.jpg",
-      "category": "art",
-      "categoryLabel": "Творчество",
-      "source": {
-        "id": "besmart",
-        "cta": "Записаться у @BeSmartSerbia",
-        "url": "https://t.me/besmart_belgrade/419",
-        "kind": "Телеграм-канал BeSmart",
-        "name": "BeSmart"
       }
     },
     {
@@ -21265,6 +21233,102 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "prostor-novogodnie-shary-2026-12-12",
+      "title": "Мастер-класс «Новогодние шары + сербский»",
+      "short": "Расписываем ёлочные шары акрилом и практикуем сербский с носителем",
+      "desc": "Новогодний мастер-класс для взрослых и детей от 7 лет: сербская ведущая Мария, учитель рисования и скульптуры, показывает, как расписать ёлочные шары акриловыми красками, а заодно все говорят по-сербски. Уровень языка не важен. Материалы включены: каждый расписывает 2 шарика и забирает их домой. Чай и конфеты. Запись — через @Galina2000DV.",
+      "date": "2026-12-12",
+      "time": "12:00",
+      "dur": "2 часа",
+      "place": "Prosto'R",
+      "address": "Новый Белград, блок 44, ул. Нехруова 51А, 108",
+      "age": [
+        7,
+        99
+      ],
+      "ageLabel": "7+ лет",
+      "price": "1700 RSD с участника, 3000 RSD за пару «ребёнок + взрослый»",
+      "image": "data/images/prostor-novogodnie-shary-2026-12-12.jpg",
+      "category": "art",
+      "categoryLabel": "Творчество",
+      "source": {
+        "id": "prostor",
+        "name": "Prosto'R",
+        "kind": "Телеграм-канал Prosto'R",
+        "url": "https://t.me/prostor_hub/733",
+        "cta": "Записаться в Prosto'R"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "prostor-trening-obizhayut-2026-12-12",
+      "title": "Тренинг «Что делать, если обижают»",
+      "short": "Как реагировать на дразнилки и травлю и защищать свои границы",
+      "desc": "Тренинг для детей 7–11 лет: разбираем, чем отличаются случайность, ссора и травля, учимся делать паузу, называть границы, отвечать на обидные слова и обращаться за помощью к взрослым. Много практики на ситуациях из школьной жизни. Ведёт Ольга Демидова — тренер по детской безопасности, педагог-психолог, кандидат психологических наук.",
+      "date": "2026-12-12",
+      "time": "16:00",
+      "dur": "1 час 30 минут",
+      "place": "Prosto'R",
+      "address": "Новый Белград, блок 44, ул. Нехруова 51А, 108",
+      "age": [
+        7,
+        11
+      ],
+      "ageLabel": "7–11 лет",
+      "price": "1500 RSD",
+      "image": "data/images/prostor-trening-chto-delat-esli-obizhayut-2026-12-12.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "prostor",
+        "name": "Prosto'R",
+        "kind": "Телеграм-канал Prosto'R",
+        "url": "https://t.me/prostor_hub/735",
+        "cta": "Записаться в Prosto'R"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "besmart-angelochki-2026-12-13",
+      "title": "Мастер-класс «Ангелочки»",
+      "short": "Плетём кукол-ангелочков — детям от 6 лет и взрослым",
+      "desc": "Плетём куколок-ангелочков: за вечер получаются 2 игрушки, которыми можно играть, украшать дом или одежду. Подходит детям от 6 лет и взрослым. Запись у @BeSmartSerbia.",
+      "date": "2026-12-12",
+      "wd": null,
+      "time": "17:00",
+      "dur": "1 час 30 минут",
+      "place": "BeSmart",
+      "address": "Хаджи Милентьева 78, Врачар, Белград",
+      "age": [
+        6,
+        99
+      ],
+      "ageLabel": "6+ лет",
+      "price": "2700 RSD",
+      "image": "data/images/besmart-angelochki-2026-12-13.jpg",
+      "category": "art",
+      "categoryLabel": "Творчество",
+      "source": {
+        "id": "besmart",
+        "cta": "Записаться у @BeSmartSerbia",
+        "url": "https://t.me/besmart_belgrade/445",
+        "kind": "Телеграм-канал BeSmart",
+        "name": "BeSmart"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
