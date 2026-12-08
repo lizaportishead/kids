@@ -392,7 +392,7 @@ DISTRICT_PAGES = {
     "vozdovac": ("Вождовац", "на Вождоваце", ["Вождовац"], [
         "Вождовац — зелёный район на юге Белграда: Баница, Шумице, Йайинци, а дальше — гора Авала "
         "с телебашней, куда удобно выбраться с детьми на выходные.",
-        "Здесь работает школа плавания SwimYou с группами для дошкольников и школьников.",
+        "Здесь работает школа плавания SWIMYOU с группами для дошкольников и школьников.",
     ]),
     "zvezdara": ("Звездара", "на Звездаре", ["Звездара"], [
         "Звездара — район на холме к востоку от центра, названный в честь обсерватории. Звездарский лес — "
@@ -638,6 +638,8 @@ def main():
     data = json.loads((ROOT / "data" / "events.json").read_text(encoding="utf-8"))
     today = today_belgrade()
     events = [e for e in data["events"] if not e.get("date") or e["date"] >= today.isoformat()]
+    # Название школы плавания везде капсом (по просьбе площадки); в данных оно «SwimYou»
+    events = json.loads(json.dumps(events, ensure_ascii=False).replace("SwimYou", "SWIMYOU"))
     events.sort(key=sort_key)
 
     old_dirs = MANIFEST.read_text(encoding="utf-8").split() if MANIFEST.exists() else []
