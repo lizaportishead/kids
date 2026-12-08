@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-07T14:41:39+01:00",
+ "updatedAt": "2026-12-08T14:43:17+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -25,11 +25,11 @@
    "lng": 20.4893144,
    "logo": "data/images/playground-loro.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "15–21",
-    "note": "сторис: «Понедельник: сегодня свободны с 15 до 21»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Utorak: сегодня свободны с 15 до 21»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -54,11 +54,11 @@
    "lng": 20.4932275,
    "logo": "data/images/playground-lollipop.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
-    "hours": "15:30–21",
-    "note": "сторис: «Играем сегодня с 15:30 до 21»",
-    "checkedAt": "14:50"
+    "hours": "15:30–17:45",
+    "note": "сторис: «Družimo se danas od 15:30 до 17:45» (формулировка не совсем ясная)",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -82,11 +82,11 @@
    "lng": 20.4862411,
    "logo": "data/images/playground-dofi.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
-    "hours": "15–17:30",
-    "note": "сторис: «Сегодня свободны для игры 15–17:30», потом празднуют день рождения",
-    "checkedAt": "14:50"
+    "hours": "15–21",
+    "note": "сторис: «Сегодня свободны для игры 15–21»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -110,11 +110,11 @@
    "lng": 20.4824973,
    "logo": "data/images/playground-nonna.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
-    "hours": "",
-    "note": "сторис: «Сегодня свободны для игры весь день»",
-    "checkedAt": "14:50"
+    "hours": "до 17",
+    "note": "сторис: «Из-за дня рождения свободны для игры до 17:00»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -138,11 +138,11 @@
    "lng": 20.4712282,
    "logo": "data/images/playground-momo.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "",
-    "note": "сторис: «Понедельник: свободны для игры весь день»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Вторник: свободны для игры весь день»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -164,7 +164,14 @@
    ],
    "lat": 44.8515272,
    "lng": 20.3560832,
-   "logo": "data/images/playground-casadelsole.jpg"
+   "logo": "data/images/playground-casadelsole.jpg",
+   "today": {
+    "date": "2026-12-08",
+    "status": "open",
+    "hours": "15–21",
+    "note": "сторис: «Сегодня свободны для игры с 15 до 21»",
+    "checkedAt": "14:43"
+   }
   },
   {
    "id": "graja",
@@ -187,11 +194,11 @@
    "lng": 20.4786918,
    "logo": "data/images/playground-graja.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "13–21",
-    "note": "сторис: «Понедельник: свободны для игры 13–21»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Вторник: свободны для игры 13–21», с 18:00 мастерская",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -235,7 +242,14 @@
    ],
    "lat": 44.7844347,
    "lng": 20.4847502,
-   "logo": "data/images/playground-gotivac.jpg"
+   "logo": "data/images/playground-gotivac.jpg",
+   "today": {
+    "date": "2026-12-08",
+    "status": "open",
+    "hours": "до 16:30",
+    "note": "сторис: «8.12 закрыты для игры от 16:30»",
+    "checkedAt": "14:43"
+   }
   },
   {
    "id": "leut",
@@ -247,7 +261,14 @@
    "bioHours": "",
    "lat": 44.796301,
    "lng": 20.4837351,
-   "logo": "data/images/playground-leut.jpg"
+   "logo": "data/images/playground-leut.jpg",
+   "today": {
+    "date": "2026-12-08",
+    "status": "open",
+    "hours": "13–21",
+    "note": "сторис: «Сегодня играем в Leut, 13:00–21:00»",
+    "checkedAt": "14:43"
+   }
   },
   {
    "id": "tresnjica",
@@ -303,11 +324,11 @@
    "lng": 20.4999877,
    "logo": "data/images/playground-coco.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "16–21",
-    "note": "сторис: «Понедельник, рабочее время 16–21»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Вторник, рабочее время 16–21»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -322,11 +343,11 @@
    "lng": 20.4942758,
    "logo": "data/images/playground-tiktak.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "15–21",
-    "note": "сторис: «Понедельник: открыты для игры 15–21»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Вторник: открыты для игры 15–21»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -339,7 +360,14 @@
    "bioHours": "",
    "lat": 44.799604,
    "lng": 20.498062,
-   "logo": "data/images/playground-goplay.jpg"
+   "logo": "data/images/playground-goplay.jpg",
+   "today": {
+    "date": "2026-12-08",
+    "status": "open",
+    "hours": "13–16:30",
+    "note": "сторис: «Сегодня свободны для игры 13–16:30», потом день рождения",
+    "checkedAt": "14:43"
+   }
   },
   {
    "id": "lagiungla",
@@ -363,11 +391,11 @@
    "lng": 20.4765981,
    "logo": "data/images/playground-lagiungla.jpg",
    "today": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "status": "open",
     "hours": "12–21",
-    "note": "сторис: «Понедельник 7.12: свободны для игры 12–21»",
-    "checkedAt": "14:50"
+    "note": "сторис: «Вторник: свободная игра 12:00–21:00»",
+    "checkedAt": "14:43"
    }
   },
   {
@@ -389,7 +417,14 @@
    ],
    "lat": 44.7764047,
    "lng": 20.4751751,
-   "logo": "data/images/playground-liberte.jpg"
+   "logo": "data/images/playground-liberte.jpg",
+   "today": {
+    "date": "2026-12-08",
+    "status": "open",
+    "hours": "8–22",
+    "note": "сторис: «Вторник 08.12: игровая 08:00–22:00»",
+    "checkedAt": "14:43"
+   }
   },
   {
    "id": "kikani",
