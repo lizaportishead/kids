@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { fetchHtml } from '../lib/http.mjs';
 import { normalize } from '../lib/normalize.mjs';
 import { iso } from '../lib/text.mjs';
@@ -58,6 +59,9 @@ export async function collectPinokio(source, now = new Date()) {
       ev.imageRemote = detail.image;
       ev.imageKey = 'pinokio-' + slugOf(title);
     }
+    // Страница спектакля не открылась (заглушка Cloudflare) — берём афишу,
+    // скачанную раньше: data/images/pinokio-<слаг>.{jpg,png,webp}.
+    if (!ev.imageRemote && !ev.image) ev.image = savedImage('pinokio-' + slugOf(title));
     events.push(ev);
   }
   return events;
@@ -143,6 +147,10 @@ async function fetchDetail(rawTitle) {
 
   const titleTag = decode((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '')
     .split(/\s+[-–—]\s+/)[0].trim();
+  // Заглушка Cloudflare / 404 с кодом 200 — это не страница спектакля.
+  if (/^(page not found|one moment|just a moment|attention required|одну минутку)/i.test(titleTag)) {
+    throw new Error('заглушка вместо страницы («' + titleTag + '»)');
+  }
 
   // Синопсис — первый <p> после заголовка «Опис представе». На сайте два
   // шаблона страницы спектакля (<h3>…</h3> и <h2><span>…</span></h2> + врезка
@@ -182,6 +190,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 // «ЦРВЕНКАПА» → «Црвенкапа» (запасной вариант, если страница спектакля не открылась).
 function titleCase(s) {
   return String(s).toLowerCase().replace(/(^|[\s(«"„-])([\p{L}])/gu, (_, p, c) => p + c.toUpperCase());
+}
+
+function savedImage(key) {
+  for (const ext of ['jpg', 'png', 'webp']) {
+    const rel = 'data/images/' + key + '.' + ext;
+    if (existsSync(new URL('../../' + rel, import.meta.url))) return rel;
+  }
+  return null;
 }
 
 function slugOf(title) {
