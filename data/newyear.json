@@ -7,7 +7,7 @@
   "items": [
     {
       "id": "zimska-bajka",
-      "title": "Зимняя сказка",
+      "title": "Зимска бајка",
       "kicker": "Фестиваль · Савский парк",
       "emoji": "🎄",
       "accent": "red",
@@ -50,11 +50,12 @@
             "Расписание на каждый день на сайте фестиваля и в Instagram"
           ]
         }
-      ]
+      ],
+      "mapQ": "Savski park Beograd na vodi 44.8105,20.4425"
     },
     {
       "id": "zemunska-bajka",
-      "title": "Земунская сказка",
+      "title": "Земунска бајка",
       "kicker": "Фестиваль · Земун, Великий трг",
       "emoji": "⛸️",
       "accent": "green",
@@ -103,11 +104,12 @@
       "ig": "",
       "map": "https://www.google.com/maps/search/?api=1&query=Veliki+trg+Zemun",
       "note": "",
-      "image": "data/images/ny-zemunska-bajka.jpg"
+      "image": "data/images/ny-zemunska-bajka.jpg",
+      "mapQ": "Veliki trg, Zemun, Beograd, Srbija"
     },
     {
       "id": "beogradska-zima",
-      "title": "Белградская зима",
+      "title": "Београдска зима",
       "kicker": "Городской фестиваль · 5 площадок",
       "emoji": "⛸️",
       "accent": "green",
@@ -147,11 +149,12 @@
             "1 января: традиционная «Улица открытого сердца» на улицах Светогорская и Македонска."
           ]
         }
-      ]
+      ],
+      "mapQ": "Park vojvode Vuka, Beograd, Srbija"
     },
     {
       "id": "novogodisnji-vasar",
-      "title": "Новогодняя ярмарка на Белградской ярмарке",
+      "title": "Новогодишњи вашар",
       "kicker": "Ярмарка · Белградская ярмарка",
       "emoji": "🎠",
       "accent": "gold",
@@ -191,11 +194,12 @@
             "Группам больше 20 человек: групповые билеты, список с печатью школы или организации присылают заранее"
           ]
         }
-      ]
+      ],
+      "mapQ": "Beogradski sajam, Bulevar vojvode Mišića 14, Beograd, Srbija"
     },
     {
       "id": "deda-mrazovo-selo",
-      "title": "Деревня Деда Мороза на Фрушка-горе",
+      "title": "Деда Мразово село",
       "kicker": "За городом · Мала Ремета",
       "emoji": "🎅",
       "accent": "plum",
@@ -236,7 +240,8 @@
             "Время 10:00–14:00, до Малой Реметы около полутора часов от Белграда"
           ]
         }
-      ]
+      ],
+      "mapQ": "Fruškogorska Lugarnica, Mala Remeta, Srbija"
     }
   ]
 }
