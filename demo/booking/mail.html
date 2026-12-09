@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Письма и уведомления — прототип</title>
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#faf8f3;color:#201e1d;font-family:Figtree,system-ui,sans-serif;}
+  .bar{padding:8px 16px;background:#35312c;color:#fff;font-size:13px;font-weight:600;text-align:center;}
+  main{max-width:620px;margin:0 auto;padding:24px 16px 48px;}
+  h1{font-size:24px;}
+  article{margin-bottom:14px;padding:18px 20px;border:1px solid #efe6d6;border-radius:16px;background:#fff;}
+  .to{margin:0 0 8px;font-size:13px;color:#6d6357;}
+  h2{margin:0 0 6px;font-size:17px;}
+  p{margin:0;font-size:15px;line-height:22px;}
+  .item{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;}
+  button,.btn{padding:10px 18px;border:1px solid #d9c9ab;border-radius:999px;background:#fff;color:#201e1d;font:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;}
+  button.go{border-color:#f4d35e;background:#f4d35e;}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;}
+  .muted{color:#6d6357;}
+</style>
+</head>
+<body>
+<div class="bar">Прототип: письма никуда не уходят, здесь видно, что было бы отправлено</div>
+<main id="main"></main>
+<script src="store.js?v=20261207a"></script>
+<script>
+(function(){
+  "use strict";
+  var S = window.KlubokBookingStore, main = document.getElementById("main");
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function when(b){ return S.dateLabel(b.date) + (b.time ? " · " + b.time : ""); }
+  function item(id){
+    var b = S.find(id); if(!b) return "";
+    var active = S.taken(b) && S.hoursUntil(b.date, b.time) > 0;
+    return '<div class="item"><span>' + esc(when(b)) + '</span>' + (active ? '<a class="btn" href="?cancel=' + esc(b.id) + '">Отменить запись</a>' : '<span class="muted">' + (S.taken(b) ? "Прошло" : "Отменена") + '</span>') + '</div>';
+  }
+  function inbox(){
+    var list = S.mails().slice().reverse();
+    main.innerHTML = '<h1>Письма и уведомления</h1>' + (list.length ? list.map(function(m){
+      return '<article><p class="to">' + (m.role === "venue" ? "Площадке" : "Родителю") + ' · ' + (m.channel === "telegram" ? "Telegram" : "Email") + ': ' + esc(m.to) + ' · ' + esc(new Date(m.at).toLocaleString("ru-RU")) + '</p>' +
+        '<h2>' + esc(m.subject) + '</h2><p>' + esc(m.text) + '</p>' + (m.bookings || []).map(item).join("") + '</article>';
+    }).join("") : '<p class="muted">Пока ничего не отправлено.</p>');
+  }
+  function cancelView(id, result){
+    var b = S.find(id), back = '<a class="btn" href="mail.html">К письмам</a>';
+    if(result){
+      main.innerHTML = '<h1>Запись отменена</h1><article><p>' + (result.burned ? "Занятие по абонементу списано: до начала оставалось слишком мало времени." : result.moved ? "Занятие по абонементу перенесено на " + esc(when(result.moved)) + "." : "Место освобождено.") + '</p><div class="actions">' + back + '</div></article>';
+      return;
+    }
+    if(!b || !S.taken(b) || S.hoursUntil(b.date, b.time) <= 0){ main.innerHTML = '<h1>Отменить нельзя</h1><article><p>Запись уже отменена или занятие прошло.</p><div class="actions">' + back + '</div></article>'; return; }
+    var h = S.settings(b.place).cancelHours, late = b.status !== "new" && S.hoursUntil(b.date, b.time) < h;
+    main.innerHTML = '<h1>Отменить запись?</h1><article><h2>' + esc(b.title) + '</h2><p>' + esc(b.child + " · " + when(b) + " · " + b.place) + '</p>' +
+      (b.passId ? '<p class="muted" style="margin-top:10px">' + (late ? "До начала меньше " + h + " ч: занятие по абонементу будет списано." : "Занятие не сгорит, а перенесётся в конец абонемента.") + '</p>' : '') +
+      '<div class="actions"><button type="button" class="go" id="yes">Отменить запись</button>' + back + '</div></article>';
+    document.getElementById("yes").addEventListener("click", function(){ cancelView(id, S.cancel(id, "client")); });
+  }
+  var id = new URLSearchParams(location.search).get("cancel");
+  if(id) cancelView(id); else { inbox(); window.addEventListener("storage", inbox); }
+})();
+</script>
+</body>
+</html>
