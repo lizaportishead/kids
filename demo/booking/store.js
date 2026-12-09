@@ -117,6 +117,19 @@
     c[KEY].forEach(function(b){ R.synced[KEY][b.id] = JSON.stringify(Object.assign({}, rowOfBooking(b), { updated_at:0 })); });
     c[PKEY].forEach(function(p){ R.synced[PKEY][p.id] = JSON.stringify({ id:p.id, place_id:o.placeId, data:p }); });
   }
+  // Кабинет: подтянуть свежие записи (например, пришедшие с сайта). true — что-то изменилось
+  async function refreshRemote(){
+    if(!R || !R.owner) return false;
+    await R.q;
+    var rec = await R.api("/rest/v1/demo_booking_records?select=*&place_id=eq." + R.placeId + "&order=created_at&limit=5000");
+    var next = rec.map(fromBooking), sigs = {}, changed = next.length !== R.cache[KEY].length;
+    next.forEach(function(b){
+      sigs[b.id] = JSON.stringify(Object.assign({}, rowOfBooking(b), { updated_at:0 }));
+      if(R.synced[KEY][b.id] !== sigs[b.id]) changed = true;
+    });
+    if(changed){ R.cache[KEY] = next; R.synced[KEY] = sigs; }
+    return changed;
+  }
   // Сайт: общая занятость площадки без персональных данных
   async function connectPublic(place){
     if(R && R.owner) return;
@@ -371,7 +384,7 @@
     hoursUntil: hoursUntil, isCancelled: isCancelled, isOpen: isOpen, mails: mails, notifyVenue: notifyVenue, confirmMail: confirmMail, confirm: confirm,
     cancel: cancel, cancelSession: cancelSession, planPass: planPass, issuePass: issuePass, removePass: removePass, releaseHold: releaseHold, find: find, clientKey: clientKey,
     limit: limit, setLimit: setLimit, booked: booked, left: left, seats: seats, LKEY: LKEY,
-    connectOwner: connectOwner, onlineOn: onlineOn, setOnline: setOnline, connectPublic: connectPublic, createBooking: createBooking, isRemote: isRemote, configured: configured,
+    connectOwner: connectOwner, refreshRemote: refreshRemote, onlineOn: onlineOn, setOnline: setOnline, connectPublic: connectPublic, createBooking: createBooking, isRemote: isRemote, configured: configured,
     KEY: KEY, all: all, save: save, add: add, update: update,
     occurrences: occurrences, dateLabel: label, iso: iso
   };

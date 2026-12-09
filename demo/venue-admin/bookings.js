@@ -154,7 +154,7 @@
     var b = $("vp-online-btn");
     if(b) b.addEventListener("click", function(){ S.setOnline(!on); renderOnline(); ctx.toast(on ? "Онлайн-запись выключена" : "Онлайн-запись включена"); });
   }
-  function refresh(){ render(); renderPage(); renderOnline(); }
+  function refresh(){ render(); renderPage(); renderOnline(); renderBell(); }
 
   // ---------- расписание, кружки, события ----------
   var WD = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
@@ -715,6 +715,76 @@
     document.querySelectorAll(".chip[data-filter]").forEach(function(c){ c.classList.toggle("active", c.dataset.filter === filter); });
   }
 
+
+  // ---------- колокольчик: последние заявки ----------
+  var BELL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>';
+  function seenKey(){ return S.KEY + "_seen_" + ctx.venue.name; }
+  function seenAt(){ try{ return localStorage.getItem(seenKey()) || ""; }catch(e){ return ""; } }
+  function latest(){
+    return mine().filter(function(b){ return b.createdAt; }).sort(function(a, b){ return b.createdAt < a.createdAt ? -1 : 1; });
+  }
+  function unseen(){ var t = seenAt(); return latest().filter(function(b){ return b.createdAt > t && b.status !== "cancelled"; }); }
+  function ago(iso){
+    var m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 6e4));
+    if(m < 1) return "только что";
+    if(m < 60) return m + " мин назад";
+    var h = Math.round(m / 60); if(h < 24) return h + " ч назад";
+    return Math.round(h / 24) + " дн назад";
+  }
+  function renderBell(){
+    var n = unseen().length, dot = $("notif-n");
+    if(!dot) return;
+    dot.hidden = !n; dot.textContent = n > 9 ? "9+" : n;
+    var panel = $("notif-panel");
+    var list = latest().slice(0, 8);
+    panel.innerHTML = '<div class="notif-head">Последние заявки</div>' + (list.length ? list.map(function(b){
+      var fresh = b.createdAt > seenAt();
+      return '<button type="button" class="notif-item' + (fresh ? " fresh" : "") + '" data-booking="' + esc(b.id) + '">' +
+        '<span class="notif-top"><b>' + esc(b.child || "Без имени") + (b.age ? ", " + esc(b.age) : "") + '</b><span class="notif-ago">' + ago(b.createdAt) + '</span></span>' +
+        '<span class="notif-sub">' + esc(b.title || "") + '</span>' +
+        '<span class="notif-sub">' + esc(S.dateLabel(b.date)) + (b.time ? " · " + esc(b.time) : "") + ' · ' + esc(STATUS[b.status] || b.status) + '</span></button>';
+    }).join("") : '<div class="notif-empty">Заявок пока нет</div>') +
+      '<button type="button" class="notif-all" id="notif-all">Все записи</button>';
+  }
+  function setupBell(){
+    var right = document.querySelector("#app-screen .topbar-right");
+    if(!right || $("notif-btn")) return;
+    var box = document.createElement("div");
+    box.className = "notif";
+    box.innerHTML = '<button type="button" class="notif-btn" id="notif-btn" aria-label="Заявки на запись" title="Заявки на запись">' + BELL + '<span class="notif-dot" id="notif-n" hidden></span></button><div class="notif-panel" id="notif-panel" hidden></div>';
+    right.insertBefore(box, right.firstChild);
+    function close(){ $("notif-panel").hidden = true; }
+    $("notif-btn").addEventListener("click", function(e){
+      e.stopPropagation();
+      var p = $("notif-panel");
+      if(!p.hidden){ close(); return; }
+      renderBell(); p.hidden = false;
+      try{ localStorage.setItem(seenKey(), new Date().toISOString()); }catch(x){}
+      $("notif-n").hidden = true; // отметили прочитанными, подсветка в списке остаётся до закрытия
+    });
+    $("notif-panel").addEventListener("click", function(e){
+      e.stopPropagation();
+      if(e.target.closest("#notif-all")){ close(); showView("records"); return; }
+      var it = e.target.closest("[data-booking]");
+      if(it){ close(); openModal(null, mine().find(function(b){ return b.id === it.dataset.booking; })); }
+    });
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", function(e){ if(e.key === "Escape") close(); });
+  }
+  // свежие заявки с сайта: опрос базы раз в 15 секунд
+  function poll(){
+    if(!ctx.live || !S.refreshRemote) return;
+    setInterval(function(){
+      if(document.hidden || !$("booking-modal-overlay").hidden) return;
+      var before = unseen().length;
+      S.refreshRemote().then(function(changed){
+        if(!changed) return;
+        refresh();
+        if(unseen().length > before) ctx.toast("Новая заявка на запись");
+      }).catch(function(){});
+    }, 15000);
+  }
+
   var inited = false;
   function init(c){
     ctx = c; S = window.KlubokBookingStore;
@@ -722,6 +792,7 @@
     inited = true;
     if(!ctx.live){ seed(); seedPasses(); }
     build();
+    setupBell(); poll();
     selected = nearest(today()) || today();
     var banner = document.createElement("div");
     banner.className = "mock-banner";
