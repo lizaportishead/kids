@@ -198,3 +198,9 @@ body.demo .topbar-right{margin-left:auto;}
 #vp .onl.on{background:#edf3e1;color:#201e1d;}
 #vp .onl.off{background:#f1efe6;color:#6d6357;}
 #vp .onlinebar button{padding:6px 14px;border:1px solid #d9c9ab;border-radius:999px;background:#fff;font:inherit;font-weight:600;color:#201e1d;cursor:pointer;}
+
+#vp .pagelinks{align-items:center;gap:8px;}
+#vp .pagelinks a{text-decoration:none;word-break:break-all;}
+#vp .pagelinks a:hover{text-decoration:underline;}
+#vp .pagelinks .copyicon{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;text-decoration:none;}
+#vp .pagelinks .copyicon:hover{background:rgba(0,0,0,.06);}

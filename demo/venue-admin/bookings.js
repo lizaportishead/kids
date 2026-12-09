@@ -137,11 +137,17 @@
   }
 
   // онлайн-запись площадки: переключает только супер-админ, площадка видит статус
+  function setVenueLink(){
+    var a = $("open-venue-link"), u = venueUrl();
+    a.href = u; a.textContent = u.replace(/^https?:\/\//, "");
+  }
+
   function renderOnline(){
     var box = $("vp-online");
     if(!box) return;
     if(!ctx.live){ box.hidden = true; return; }
     var on = S.onlineOn();
+    if(on && !ctx.canToggleOnline){ box.hidden = true; return; } // включена — ничего не показываем
     box.hidden = false;
     box.innerHTML = '<span class="onl ' + (on ? "on" : "off") + '">Онлайн-запись: ' + (on ? "включена" : "выключена") + '</span>' +
       (ctx.canToggleOnline ? '<button type="button" id="vp-online-btn">' + (on ? "Выключить" : "Включить") + '</button>' : "");
@@ -216,7 +222,7 @@
       (v.instagram ? link(full(v.instagram, "https://www.instagram.com/"), "Instagram", ICON.ig) : "") +
       (v.site ? link(full(v.site, "https://"), "Сайт", ICON.web) : "");
     if(themed !== v.logo){ themed = v.logo; if(v.logo) window.KlubokTheme.fromLogo(ctx.imgSrc(v.logo)); }
-    $("open-venue-link").href = venueUrl();
+    setVenueLink();
   }
 
   function renderStrip(){
@@ -514,7 +520,7 @@
       '<header class="top" id="vp-top"><div class="wrap"><div class="head">' +
         '<div class="logo" id="vp-logo"></div>' +
         '<div class="who"><h1 id="vp-name"></h1><a class="addr" id="vp-addr" target="_blank" rel="noopener"></a>' +
-          '<div class="pagelinks"><a id="open-venue-link" target="_blank" rel="noopener">Открыть страницу записи</a><button type="button" id="copy-venue-link">Скопировать ссылку</button></div><div class="onlinebar" id="vp-online" hidden></div></div>' +
+          '<div class="pagelinks"><a id="open-venue-link" target="_blank" rel="noopener" title="Открыть страницу записи"></a><button type="button" id="copy-venue-link" class="copyicon" title="Скопировать ссылку" aria-label="Скопировать ссылку"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div><div class="onlinebar" id="vp-online" hidden></div></div>' +
         '<div class="side"><button type="button" class="editvenue" id="vp-edit">Редактировать</button><div class="contacts" id="vp-contacts"></div></div>' +
       '</div></div></header>' +
       '<div class="stripbar" id="vp-strip"><div class="wrap"><div class="strip">' +
@@ -733,7 +739,7 @@
       [S.KEY, S.LKEY, S.OKEY, S.PKEY, S.SKEY, S.CKEY, S.XKEY, S.MKEY, S.KEY + "_seeded_" + ctx.venue.name, S.KEY + "_passes_seeded_" + ctx.venue.name, ctx.resetKey].forEach(function(k){ localStorage.removeItem(k); });
       location.reload();
     });
-    fetch("/data/routes.json").then(function(r){ return r.json(); }).then(function(j){ routes = j; $("open-venue-link").href = venueUrl(); }).catch(function(){});
+    fetch("/data/routes.json").then(function(r){ return r.json(); }).then(function(j){ routes = j; setVenueLink(); }).catch(function(){});
     document.querySelector(".filters").addEventListener("click", function(e){
       var c = e.target.closest(".chip"); if(!c) return;
       filter = c.dataset.filter; syncChips(); render();
