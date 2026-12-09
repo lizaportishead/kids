@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Запись на занятия</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#fff;color:#201e1d;font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased;}
+  button{font-family:inherit;}
+  a{color:inherit;}
+  [hidden]{display:none!important;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 28px;}
+  .top{position:relative;background:var(--soft,#f4f8ec);}
+
+  .head{display:flex;align-items:center;gap:22px;padding:30px 0 24px;}
+  .logo{width:96px;height:96px;flex:none;border-radius:24px;overflow:hidden;background:#edf3e1;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;color:#3c4a2c;border:1px solid #efe6d6;}
+  .contacts a{background:#fff;}
+  .logo img{width:100%;height:100%;object-fit:contain;background:#fff;}
+  h1{margin:0 0 6px;font-size:32px;line-height:38px;font-weight:800;color:#35312c;}
+  .addr{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#6d6357;text-decoration:none;}
+  .addr:hover{color:#201e1d;text-decoration:underline;}
+  .contacts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-left:auto;}
+  .contacts a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;min-width:44px;border:1px solid #d9c9ab;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;}
+  .contacts a.phone{padding:0 18px 0 15px;}
+  .contacts a:hover{background:#faf8f3;}
+  svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+  .addr svg.i{width:16px;height:16px;stroke:var(--acc-text,#c05f45);}
+  .addr .onmap{margin-left:6px;font-weight:600;color:var(--acc-text,#c05f45);white-space:nowrap;}
+
+  .stripbar{position:sticky;top:0;z-index:5;background:#fff;}
+  .strip{display:flex;align-items:center;height:80px;box-sizing:content-box;padding:18px 0;border-bottom:1px solid rgba(0,0,0,.2);}
+  .arrow{width:40px;height:80px;flex:none;border:none;background:none;cursor:pointer;color:#999;font-size:20px;}
+  .arrow[disabled]{opacity:.3;cursor:default;}
+  .days{flex:1;min-width:0;display:flex;overflow-x:auto;scrollbar-width:none;}
+  .day{flex:1 0 46px;height:68px;border:none;border-radius:8px;background:transparent;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;}
+  .day .wd{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#999;}
+  .day .num{font-size:20px;font-weight:700;line-height:1;color:#222;}
+  .day.we .wd,.day.we .num{color:var(--acc-text,#ff6032);}
+  .day.today{background:var(--soft,#e8f5d8);}
+  .day.on{background:var(--sel,#96d63e);}
+  .day.on .wd{color:var(--chip-ink,#663);}
+  .day.on .num{color:#222;}
+  .day.none .wd,.day.none .num{color:#cfcbc3;}
+  .day.none.on .wd,.day.none.on .num{color:var(--chip-ink,#4f5a3a);}
+
+  .daytitle{margin:40px 0 14px;font-size:20px;font-weight:800;color:#35312c;}
+  .row{display:flex;align-items:center;gap:20px;padding:16px 4px;border-bottom:1px solid #e2e2e2;cursor:pointer;transition:background .12s;}
+  .row:hover{background:#faf8f3;}
+  .time{flex:none;width:60px;font-size:22px;line-height:28px;font-variant-numeric:tabular-nums;}
+  .thumb{width:56px;height:56px;flex:none;border-radius:999px;overflow:hidden;background:#d8c3a2;}
+  .thumb img{width:100%;height:100%;object-fit:cover;transform:scale(1.4);}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+  .main h3{margin:0;font-size:18px;font-weight:800;line-height:24px;}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:#6d6357;}
+  .age{padding:2px 10px;border-radius:999px;background:var(--chip,#edf3e1);font-size:13px;font-weight:500;color:var(--chip-ink,#3c4a2c);white-space:nowrap;}
+  .slot{padding:2px 10px;border-radius:999px;background:#fdf3c9;font-size:13px;font-weight:500;color:#6b5410;white-space:nowrap;}
+  .tag{padding:2px 10px;border-radius:999px;background:#fdf3c9;font-size:13px;font-weight:600;color:#6b5410;}
+  .book{flex:none;padding:12px 22px;border:none;border-radius:999px;background:var(--acc,#ff6032);color:var(--acc-ink,#fff6ec);font-size:15px;font-weight:700;cursor:pointer;}
+  .book:hover{background:var(--acc-hover,#e1501f);}
+  .empty{padding:48px 16px;text-align:center;color:#6d6357;}
+  .empty button{margin-top:12px;padding:10px 20px;border:1px solid #d9c9ab;border-radius:999px;background:#fff;font-size:15px;font-weight:600;cursor:pointer;}
+  .seats{padding:2px 10px;border-radius:999px;border:1px solid #e6e1d6;font-size:13px;font-weight:600;color:#6d6357;white-space:nowrap;}
+  .seats.few{background:#fff6e0;border-color:#f4d35e;color:#9a5b00;}
+  .seats.none{background:#f0e4e4;border-color:#f0e4e4;color:#7a3a3a;}
+  .book[disabled]{background:#f1efe6;color:#9a9a9a;cursor:default;}
+  .empty img{display:block;width:72px;height:auto;margin:0 auto 16px;}
+  .empty p{margin:0 0 8px;font-size:22px;font-weight:800;color:#201e1d;}
+
+  .section{margin:48px 0 18px;font-size:22px;font-weight:800;color:#35312c;}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  .card{display:flex;flex-direction:column;gap:10px;padding:14px 14px 18px;border:1px solid #f1ece2;border-radius:20px;background:#fff;box-shadow:0 4px 18px rgba(32,30,29,.08);cursor:pointer;transition:transform .12s,box-shadow .12s;}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(32,30,29,.12);}
+  .card > :not(.pic){margin-left:4px;margin-right:4px;}
+  .pic{height:170px;flex:none;border-radius:12px;overflow:hidden;background:#d8c3a2;}
+  .pic img{width:100%;height:100%;object-fit:cover;}
+  .card h3{margin:0;font-size:18px;font-weight:800;line-height:24px;text-decoration:underline 1px var(--acc,rgba(255,96,50,.5));text-underline-offset:3px;}
+  .about{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin:0;font-size:14px;line-height:20px;color:#6d6357;}
+  .card .book{align-self:flex-start;margin-top:auto;padding:10px 20px;font-size:14px;}
+
+  .back{display:flex;align-items:center;gap:8px;margin:0 0 22px;padding:9px 18px 9px 14px;border-radius:999px;border:1px solid #d9c9ab;background:transparent;font-size:15px;font-weight:500;color:#201e1d;cursor:pointer;}
+  .inevent .head{cursor:pointer;}
+  .cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto 1fr;grid-template-areas:'head rail' 'body rail';column-gap:80px;row-gap:32px;align-items:start;}
+  .ev-head{grid-area:head;}
+  .ev-head h2{margin:0 0 16px;font-size:42px;line-height:48px;letter-spacing:-.5px;font-weight:800;color:#35312c;text-wrap:balance;}
+  .dateline{font-size:22px;font-weight:800;line-height:28px;color:var(--acc-text,#ff6032);}
+  .ev-body{grid-area:body;display:flex;flex-direction:column;gap:14px;min-width:0;}
+  .ev-body p{margin:0;font-size:16px;line-height:26px;color:#35312c;white-space:pre-line;}
+  .attrs{display:flex;flex-wrap:wrap;gap:20px 48px;margin-top:10px;}
+  .attrs div{display:flex;flex-direction:column;gap:6px;font-size:16px;color:#35312c;}
+  .label{font-size:11px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#999;}
+  .map{height:220px;border-radius:16px;overflow:hidden;background:#f1efe6;border:1px solid rgba(0,0,0,.08);margin-top:14px;}
+  .map iframe{border:0;display:block;width:100%;height:100%;}
+  .rail{grid-area:rail;align-self:stretch;display:flex;flex-direction:column;gap:18px;min-width:0;}
+  .hero{display:block;width:100%;max-height:330px;object-fit:cover;border-radius:24px;}
+  .pricecard{position:sticky;top:20px;border:1px solid #efe6d6;border-radius:20px;padding:22px;box-shadow:0 8px 28px rgba(32,30,29,.09);display:flex;flex-direction:column;gap:14px;}
+  .pricecard strong{font-size:22px;font-weight:800;color:#35312c;}
+  .pricecard .extra{font-size:13px;color:#6d6357;margin-top:-10px;}
+  .pricecard .book{padding:14px 20px;font-size:16px;}
+  .eventview{padding-top:28px;}
+
+  .routehead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;}
+  .routehead .section{margin:0 0 6px;}
+  .routehead p{margin:0;font-size:15px;line-height:22px;color:#6d6357;}
+  .routebtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px 0 17px;border:1px solid #d9c9ab;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;}
+  .routebtn:hover{background:#faf8f3;}
+  #route{margin-top:48px;scroll-margin-top:136px;}
+  #route .map{height:280px;}
+  .eventview .map{scroll-margin-top:20px;}
+  @media (max-width:600px){#route .map{height:240px;}}
+
+  footer{padding:36px 0 40px;text-align:center;font-size:13px;color:#9a9a9a;}
+
+  @media (max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr);gap:18px;}}
+
+  .devbar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:8px 16px;background:#35312c;color:#fff;font-size:13px;font-weight:600;}
+  .devbar select{max-width:100%;padding:6px 10px;border:none;border-radius:999px;background:#fff;color:#201e1d;font-family:inherit;font-size:13px;font-weight:600;}
+
+  @media (max-width:800px){
+    .cols{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:'head' 'rail' 'body';row-gap:22px;}
+    .pricecard{position:static;}
+    .ev-head h2{font-size:30px;line-height:36px;margin-bottom:10px;}
+    .dateline{font-size:18px;line-height:24px;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px;}
+    .head{flex-wrap:wrap;gap:14px;padding-top:22px;}
+    .head > div:nth-child(2){flex:1;min-width:0;}
+    .contacts{width:100%;justify-content:flex-start;margin-left:0;}
+    .logo{width:64px;height:64px;border-radius:18px;font-size:24px;}
+    h1{font-size:24px;line-height:29px;}
+    .arrow{width:26px;}
+    .row{display:grid;grid-template-columns:56px 1fr;column-gap:12px;row-gap:10px;}
+    .time{font-size:18px;width:auto;align-self:start;}
+    .thumb{display:none;}
+    .book{grid-column:2;justify-self:start;padding:10px 20px;}
+  }
+</style>
+<script>/* Новогодняя гирлянда: 1 декабря - 14 января */(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(!(m===11||(m===0&&n<=14)))return;var s=document.createElement("style");s.id="ny-decor";s.textContent="header[data-pad]::before,header[data-pad]::after{content:\"\";position:absolute;top:0;left:0;right:0;height:18px;pointer-events:none;background-repeat:repeat-x;animation:ny-pulse 2.8s ease-in-out infinite}header[data-pad]::before{background-image:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%2218%22%20viewBox%3D%220%200%20180%2018%22%3E%3Cpath%20d%3D%22M0%201Q45%2011%2090%201Q135%2011%20180%201%22%20fill%3D%22none%22%20stroke%3D%22%23b7a982%22%20stroke-width%3D%221%22/%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2210.2%22%20r%3D%226.5%22%20fill%3D%22%23f2c53d%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%2220.5%22%20y%3D%224.2%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%2222%22%20cy%3D%2210.5%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23f2c53d%22/%3E%3Ccircle%20cx%3D%2268%22%20cy%3D%2210.2%22%20r%3D%226.5%22%20fill%3D%22%23e07a5f%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%2266.5%22%20y%3D%224.2%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2210.5%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23e07a5f%22/%3E%3Ccircle%20cx%3D%22135%22%20cy%3D%2211.5%22%20r%3D%226.5%22%20fill%3D%22%238fb55e%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%22133.5%22%20y%3D%225.5%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%22135%22%20cy%3D%2211.8%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%238fb55e%22/%3E%3C/svg%3E\")}header[data-pad]::after{background-image:url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22180%22%20height%3D%2218%22%20viewBox%3D%220%200%20180%2018%22%3E%3Ccircle%20cx%3D%2245%22%20cy%3D%2211.5%22%20r%3D%226.5%22%20fill%3D%22%238fb55e%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%2243.5%22%20y%3D%225.5%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%2245%22%20cy%3D%2211.8%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%238fb55e%22/%3E%3Ccircle%20cx%3D%22112%22%20cy%3D%2210.2%22%20r%3D%226.5%22%20fill%3D%22%23f2c53d%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%22110.5%22%20y%3D%224.2%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%22112%22%20cy%3D%2210.5%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23f2c53d%22/%3E%3Ccircle%20cx%3D%22158%22%20cy%3D%2210.2%22%20r%3D%226.5%22%20fill%3D%22%23e07a5f%22%20opacity%3D%22.2%22/%3E%3Crect%20x%3D%22156.5%22%20y%3D%224.2%22%20width%3D%223%22%20height%3D%223%22%20rx%3D%22.8%22%20fill%3D%22%238a7d5c%22/%3E%3Cellipse%20cx%3D%22158%22%20cy%3D%2210.5%22%20rx%3D%222.9%22%20ry%3D%223.9%22%20fill%3D%22%23e07a5f%22/%3E%3C/svg%3E\");animation-delay:-1.4s}header[data-pad][data-pad]{padding-top:30px !important}@keyframes ny-pulse{0%,100%{opacity:.7;filter:brightness(1) drop-shadow(0 0 0 rgba(255,190,30,0))}50%{opacity:1;filter:brightness(1.12) drop-shadow(0 0 5px rgba(255,190,30,.95))}}@media (prefers-reduced-motion:reduce){header[data-pad]::before,header[data-pad]::after{animation:none}}";document.head.appendChild(s)})();</script>
+</head>
+<body>
+<label class="devbar">Демо-стенд · площадка <select id="venuepick"></select></label>
+<header class="top" id="headwrap" data-pad="1"><div class="wrap">
+  <div class="head" id="head">
+    <div class="logo" id="logo"></div>
+    <div>
+      <h1 id="name"></h1>
+      <a class="addr" id="addr" target="_blank" rel="noopener"></a>
+    </div>
+    <div class="contacts" id="contacts"></div>
+  </div>
+</div></header>
+<div class="stripbar" id="stripbar"><div class="wrap">
+  <div class="strip">
+    <button type="button" class="arrow" id="prev" aria-label="Раньше">‹</button>
+    <div class="days" id="days"></div>
+    <button type="button" class="arrow" id="next" aria-label="Позже">›</button>
+  </div>
+</div></div>
+<main class="wrap">
+  <div id="scheduleview">
+    <h2 class="daytitle" id="daytitle"></h2>
+    <div id="list"></div>
+    <section id="clubs" hidden>
+      <h2 class="section">Все кружки</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="route" hidden>
+      <div class="routehead">
+        <div><h2 class="section">Как добраться</h2><p id="routeaddr"></p></div>
+        <a class="routebtn" id="routebtn" target="_blank" rel="noopener">Построить маршрут</a>
+      </div>
+      <div class="map"><iframe id="routemap" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта"></iframe></div>
+    </section>
+  </div>
+  <div class="eventview" id="eventview" hidden></div>
+  <footer>Запись работает на <a href="/">Клубке</a></footer>
+</main>
+
+<script src="venues.js"></script>
+<script src="demo-config.js"></script>
+<script src="store.js?v=20261209a"></script>
+<script src="booking.js?v=20261209a"></script>
+<script src="theme.js"></script>
+<script>
+(function(){
+  "use strict";
+  var S = window.KlubokBookingStore, V = window.KLUBOK_VENUES;
+  var WD = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  var WDFULL = ["Понедельник","Вторник","Среда","Четверг","Пятница","Суббота","Воскресенье"];
+  var MON = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  var DAYS = 14, events = [], venue = "", week = 0, selected = S.iso(new Date()), today = selected;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function date(iso){ return new Date(iso + "T00:00:00"); }
+  function plus(n){ var d = new Date(); d.setDate(d.getDate() + n); return S.iso(d); }
+  function wd(iso){ return (date(iso).getDay() + 6) % 7; }
+  function img(e){ var u = e.image || (e.category ? "data/images/placeholder-" + e.category + ".jpg" : ""); return !u || /^(https?:|\/)/.test(u) ? u : "/" + u; }
+  function ageText(e){ return e.ageLabel || (e.age ? e.age[0] + "–" + e.age[1] + " лет" : ""); }
+
+  // занятия выбранного дня; сегодня — только те, что ещё не начались
+  function on(iso){
+    var now = new Date(), hm = ("0" + now.getHours()).slice(-2) + ":" + ("0" + now.getMinutes()).slice(-2);
+    return events.filter(function(e){
+      if(!(e.date ? e.date === iso : (e.wd || []).indexOf(wd(iso)) !== -1)) return false;
+      return !(iso === today && e.time && e.time <= hm);
+    }).sort(function(a,b){ return (a.time || "").localeCompare(b.time || ""); });
+  }
+
+  function renderStrip(){
+    var html = "";
+    for(var i = week * 7; i < week * 7 + DAYS; i++){
+      var d = plus(i), cls = "day" + (wd(d) > 4 ? " we" : "") + (d === today ? " today" : "") + (d === selected ? " on" : "") + (on(d).length ? "" : " none");
+      html += '<button type="button" class="' + cls + '" data-d="' + d + '" aria-pressed="' + (d === selected) + '"><span class="wd">' + WD[wd(d)] + '</span><span class="num">' + ("0" + date(d).getDate()).slice(-2) + '</span></button>';
+    }
+    $("days").innerHTML = html;
+    $("prev").disabled = week === 0;
+    $("next").disabled = week >= 8;
+    var sel = $("days").querySelector(".on");
+    if(sel) $("days").scrollLeft = Math.max(0, sel.offsetLeft - $("days").offsetLeft - 100);
+  }
+
+  // кружок = все его строки расписания (разные дни и время)
+  function group(e){
+    if(e.date) return [e];
+    return events.filter(function(x){ return !x.date && x.title === e.title && String(x.age) === String(e.age); });
+  }
+  function slots(list){ return list.map(function(x){ return { id:x.id, wd:x.wd || [], time:x.time || "" }; }); }
+  function byDay(list){
+    var out = [];
+    for(var i = 0; i < 7; i++){
+      var t = list.filter(function(x){ return (x.wd || []).indexOf(i) !== -1; }).map(function(x){ return x.time; }).sort();
+      if(t.length) out.push({ wd:i, times:t.join(", ") });
+    }
+    return out;
+  }
+  function seatsHtml(e, iso){
+    var n = S.left(venue, e.id, iso);
+    return n === null ? "" : '<span class="seats' + (n === 0 ? " none" : n <= 2 ? " few" : "") + '">' + S.seats(n) + '</span>';
+  }
+
+  function renderCards(){
+    var seen = {}, list = [];
+    events.filter(function(e){ return !e.date; }).forEach(function(e){
+      var k = e.title + "|" + e.age;
+      if(!seen[k]){ seen[k] = 1; list.push(e); }
+    });
+    $("clubs").hidden = !list.length;
+    $("cards").innerHTML = list.map(function(e){
+      return '<article class="card" data-id="' + esc(e.id) + '"><div class="pic">' + (img(e) ? '<img src="' + esc(img(e)) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
+        '<h3>' + esc(e.title) + '</h3><div class="meta">' + (ageText(e) ? '<span class="age">' + esc(ageText(e)) + '</span>' : '') +
+        byDay(group(e)).map(function(d){ return '<span class="slot">' + WD[d.wd] + ' ' + esc(d.times) + '</span>'; }).join("") + '</div>' +
+        (e.short || e.desc ? '<p class="about">' + esc(e.short || e.desc) + '</p>' : '') +
+        '<button type="button" class="book">Записаться</button></article>';
+    }).join("");
+  }
+
+  var EVERY = ["понедельникам","вторникам","средам","четвергам","пятницам","субботам","воскресеньям"];
+  function dateLine(e){
+    if(e.date){ var d = date(e.date); return WDFULL[wd(e.date)] + ", " + d.getDate() + " " + MON[d.getMonth()] + (e.time ? " · " + e.time : ""); }
+    var days = byDay(group(e));
+    var same = days.every(function(x){ return x.times === days[0].times; });
+    var names = days.map(function(x){ return EVERY[x.wd] + (same ? "" : " в " + x.times); });
+    var text = names.length > 1 ? names.slice(0,-1).join(", ") + " и " + names[names.length-1] : names[0] || "";
+    return "по " + text + (same && days.length ? " в " + days[0].times : "");
+  }
+
+  function renderEvent(e){
+    var price = (e.price || "").split(/,\s*/);
+    var lang = (e.source && e.source.lang) === "sr" ? "сербский" : "русский";
+    var attr = function(l, v){ return v ? '<div><span class="label">' + l + '</span>' + esc(v) + '</div>' : ''; };
+    var open = S.occurrences(e.date ? { id:e.id, date:e.date, time:e.time } : { slots:slots(group(e)) }, 24)
+      .filter(function(o){ return S.isOpen(o.rowId, o.date, o.time); }).slice(0, 2);
+    var free = open.some(function(o){ return S.left(venue, o.rowId, o.date) !== 0; });
+    var seats = e.date && open.length ? seatsHtml(e, e.date) : "";
+    $("eventview").innerHTML = '<button type="button" class="back" data-back>‹ Назад к расписанию</button>' +
+      '<div class="cols"><div class="ev-head"><h2>' + esc(e.title) + '</h2><div class="dateline">' + esc(dateLine(e)) + '</div></div>' +
+      '<div class="ev-body">' + (e.desc || e.short ? '<p>' + esc(e.desc || e.short) + '</p>' : '') +
+        '<div class="attrs">' + attr("Возраст", ageText(e)) + attr("Длительность", e.dur) + attr("Язык", lang) + '</div>' +
+        (e.address ? '<div class="map"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Карта" src="https://www.google.com/maps?q=' + encodeURIComponent(e.address + ", Белград, Сербия") + '&z=16&output=embed"></iframe></div>' : '') +
+      '</div>' +
+      '<div class="rail">' + (img(e) ? '<img class="hero" src="' + esc(img(e)) + '" alt="" onerror="this.remove()">' : '') +
+        '<div class="pricecard"><span class="label">Цена</span><strong>' + esc(price[0] || "уточняйте") + '</strong>' +
+        (price.length > 1 ? '<span class="extra">' + esc(price.slice(1).join(", ")) + '</span>' : '') +
+        (seats ? '<span>' + seats + '</span>' : '') +
+        '<button type="button" class="book" data-book="' + esc(e.id) + '"' + (open.length && free ? '' : ' disabled') + '>' + (!open.length ? "Запись закрыта" : free ? "Записаться" : "Мест нет") + '</button></div>' +
+      '</div></div>';
+  }
+
+  function current(){
+    var id = new URLSearchParams(location.search).get("e");
+    return id ? events.find(function(x){ return x.id === id; }) : null;
+  }
+  function show(){
+    var e = current();
+    $("scheduleview").hidden = !!e; $("stripbar").hidden = !!e; $("eventview").hidden = !e;
+    $("headwrap").classList.toggle("inevent", !!e);
+    document.title = venue + (e ? " — " + e.title : " — запись на занятия");
+    if(e) renderEvent(e); else { $("eventview").innerHTML = ""; render(); }
+  }
+  function go(id){
+    var q = new URLSearchParams(location.search);
+    if(id) q.set("e", id); else q.delete("e");
+    history.pushState(null, "", "?" + q.toString());
+    show(); window.scrollTo(0, 0);
+  }
+
+  // почему на занятие выбранного дня нельзя записаться
+  function state(e){
+    if(S.isCancelled(e.id, selected)) return "Отменено";
+    if(!S.isOpen(e.id, selected, e.time)) return "Запись закрыта";
+    return S.left(venue, e.id, selected) === 0 ? "Мест нет" : "";
+  }
+
+  function renderList(){
+    var d = date(selected), list = on(selected);
+    $("daytitle").textContent = (selected === today ? "Сегодня, " : WDFULL[wd(selected)] + ", ") + d.getDate() + " " + MON[d.getMonth()];
+    if(!list.length){
+      $("list").innerHTML = '<div class="empty"><img src="empty.png" alt=""><p>В этот день пока тихо</p>У площадки нет занятий на эту дату.<br><button type="button" data-nearest>Показать ближайший день</button></div>';
+      return;
+    }
+    $("list").innerHTML = list.map(function(e){
+        return '<article class="row" data-id="' + esc(e.id) + '"><span class="time">' + esc(e.time) + '</span>' +
+          '<div class="thumb">' + (img(e) ? '<img src="' + esc(img(e)) + '" alt="" onerror="this.remove()">' : '') + '</div>' +
+          '<div class="main"><h3>' + esc(e.title) + '</h3><div class="meta">' + (e.dur ? '<span>' + esc(e.dur) + '</span>' : '') +
+          (ageText(e) ? '<span class="age">' + esc(ageText(e)) + '</span>' : '') + (e.date ? '<span class="tag">Разовое событие</span>' : '') +
+          (e.price ? '<span>' + esc(e.price) + '</span>' : '') + (state(e) ? '' : seatsHtml(e, selected)) + '</div></div>' +
+          (state(e) ? '<button type="button" class="book" disabled>' + state(e) + '</button>' : '<button type="button" class="book">Записаться</button>') + '</article>';
+    }).join("");
+  }
+
+  function render(){ renderStrip(); renderList(); renderCards(); }
+
+  // только форма записи; day — выбранный в ленте день (тогда записываем на это время)
+  function openForm(id, day){
+    var e = events.find(function(x){ return x.id === id; });
+    var base = { id:e.id, title:e.title, place:venue, address:e.address || "", date:e.date || null, time:e.time || "", wd:e.wd || [] };
+    if(!e.date && !day) base.slots = slots(group(e));
+    window.KlubokBooking.open(base, { side:true, date:day, source:"link" });
+  }
+
+  function icon(paths){ return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + paths + '</svg>'; }
+
+  function header(first){
+    var c = V.contacts[venue] || {}, src = (first.source && first.source.url) || "";
+    var ig = c.instagram || (/instagram\.com\/[\w.]+/.test(src) ? "https://www." + src.match(/instagram\.com\/[\w.]+/)[0] + "/" : "");
+    var tg = c.telegram || (/t\.me\/[+\w-]+/.test(src) ? "https://" + src.match(/t\.me\/[+\w-]+/)[0] : "");
+    var phone = c.phone || first.placePhone || "";
+    $("name").textContent = venue;
+    var logo = V.logo[venue];
+    $("logo").innerHTML = logo ? '<img src="/' + esc(logo) + '" alt="">' : esc(venue.charAt(0));
+    if(first.address){
+      $("addr").innerHTML = icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>') + '<span>' + esc(first.address) + '<span class="onmap">На карте ↓</span></span>';
+      $("addr").href = "#route";
+      $("addr").removeAttribute("target");
+      var q = encodeURIComponent(first.address + ", Белград, Сербия");
+      $("route").hidden = false;
+      $("routeaddr").textContent = first.address;
+      $("routebtn").innerHTML = icon('<polygon points="3 11 22 2 13 21 11 13 3 11"/>') + 'Построить маршрут';
+      $("routebtn").href = "https://www.google.com/maps/dir/?api=1&destination=" + q;
+      $("routemap").src = "https://www.google.com/maps?q=" + q + "&z=16&output=embed";
+    }
+    var link = function(href, label, paths){ return '<a href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + label + '" title="' + label + '">' + icon(paths) + '</a>'; };
+    $("contacts").innerHTML = (phone ? '<a class="phone" href="tel:' + esc(phone.replace(/[^+\d]/g, "")) + '">' + icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>') + esc(phone) + '</a>' : '') +
+      (tg ? link(tg, "Telegram", '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>') : "") +
+      (ig ? link(ig, "Instagram", '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>') : "") +
+      (c.website ? link(c.website, "Сайт", '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/>') : "");
+  }
+
+  $("days").addEventListener("click", function(e){ var b = e.target.closest(".day"); if(b){ selected = b.dataset.d; render(); } });
+  $("prev").addEventListener("click", function(){ week = Math.max(0, week - 1); selected = plus(week * 7); render(); });
+  $("next").addEventListener("click", function(){ week = Math.min(8, week + 1); selected = plus(week * 7); render(); });
+  $("list").addEventListener("click", function(e){
+    if(e.target.closest("[data-nearest]")){
+      for(var i = 1; i < 70; i++){
+        var d = date(selected); d.setDate(d.getDate() + i);
+        if(on(S.iso(d)).length){
+          selected = S.iso(d);
+          week = Math.max(0, Math.floor(Math.round((date(selected) - date(today)) / 864e5) / 7) - 1);
+          return render();
+        }
+      }
+      return;
+    }
+    var row = e.target.closest(".row"); if(!row) return;
+    if(e.target.closest(".book")) openForm(row.dataset.id, selected); else go(row.dataset.id);
+  });
+  $("cards").addEventListener("click", function(e){
+    var card = e.target.closest(".card"); if(!card) return;
+    if(e.target.closest(".book")) openForm(card.dataset.id); else go(card.dataset.id);
+  });
+  $("eventview").addEventListener("click", function(e){
+    if(e.target.closest("[data-back]")) return go(null);
+    var b = e.target.closest("[data-book]"); if(b) openForm(b.dataset.book);
+  });
+  $("head").addEventListener("click", function(e){ if(current() && !e.target.closest("a")) go(null); });
+  // адрес в шапке прокручивает к карте: площадки или открытого события
+  $("addr").addEventListener("click", function(e){
+    e.preventDefault();
+    var t = current() ? $("eventview").querySelector(".map") : $("route");
+    if(t) t.scrollIntoView({ behavior:"smooth", block:"start" });
+  });
+  window.addEventListener("popstate", function(){ if(venue) show(); });
+  window.addEventListener("klubok-booked", show);
+  window.addEventListener("storage", function(){ if(venue) show(); });
+
+  // события — из демо-базы (если подключена); иначе копия data/events.json только для чтения
+  function loadEvents(){
+    var C = window.KLUBOK_DEMO_DB || {};
+    if(!C.url) return fetch("/data/events.json", { cache:"no-cache" }).then(function(r){ return r.json(); });
+    return fetch(C.url + "/rest/v1/demo_events_public?select=*", { cache:"no-cache", headers:{ apikey:C.key, Authorization:"Bearer " + C.key } })
+      .then(function(r){ if(!r.ok) throw new Error("db"); return r.json(); })
+      .then(function(rows){ return { events: rows }; });
+  }
+  Promise.all([loadEvents(), fetch("/data/routes.json").then(function(r){ return r.json(); })])
+    .then(function(res){
+      var slug = new URLSearchParams(location.search).get("v") || "enter", names = res[1].v;
+      // переключатель только для тестирования прототипа
+      var counts = {};
+      res[0].events.forEach(function(e){ if(!e.date || e.date >= today) counts[e.place] = (counts[e.place] || 0) + 1; });
+      $("venuepick").innerHTML = Object.keys(counts).filter(function(n){ return names[n]; }).sort(function(a,b){ return a.localeCompare(b, "ru"); }).map(function(n){
+        return '<option value="' + esc(names[n]) + '"' + (names[n] === slug || n === slug ? " selected" : "") + '>' + esc(n) + ' (' + counts[n] + ')</option>';
+      }).join("");
+      $("venuepick").addEventListener("change", function(){ location.href = "?v=" + encodeURIComponent(this.value); });
+      venue = Object.keys(names).find(function(n){ return names[n] === slug || n === slug; }) || "";
+      events = res[0].events.filter(function(e){ return e.place === venue; });
+      if(!events.length){ $("name").textContent = "Площадка не найдена"; $("logo").hidden = true; return; }
+      header(events[0]);
+      if(V.logo[venue]) window.KlubokTheme.fromLogo("/" + V.logo[venue]);
+      if(!on(selected).length){
+        for(var i = 1; i < 14; i++){ if(on(plus(i)).length){ selected = plus(i); break; } }
+      }
+      show();
+    })
+    .catch(function(){ $("list").innerHTML = '<div class="empty">Не получилось загрузить расписание. Обновите страницу.</div>'; });
+})();
+</script>
+</body>
+</html>
