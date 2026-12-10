@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-10T11:24:34+01:00",
+ "updatedAt": "2026-12-10T15:05:44+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -51,7 +51,7 @@
     "status": "open",
     "hours": "15:30–17:45",
     "note": "сторис: «Сегодня ждём вас поиграть с 15:30 до 17:45»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -79,7 +79,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Сегодня свободны для игры 15–21»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -128,7 +128,7 @@
     "status": "open",
     "hours": "",
     "note": "сторис: «Четверг: свободны для игры весь день»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -156,7 +156,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Сегодня свободны для игры с 15 до 21»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -184,7 +184,7 @@
     "status": "open",
     "hours": "13–16",
     "note": "сторис: «Четверг: свободны для игры 13–16»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -213,7 +213,7 @@
     "status": "open",
     "hours": "11–21",
     "note": "сторис: «Сегодня играем с 11 до 21»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -307,7 +307,7 @@
     "status": "open",
     "hours": "16–21",
     "note": "сторис: «Четверг, время работы 16–21»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
@@ -332,7 +332,14 @@
    "bioHours": "",
    "lat": 44.799604,
    "lng": 20.498062,
-   "logo": "data/images/playground-goplay.jpg"
+   "logo": "data/images/playground-goplay.jpg",
+   "today": {
+    "date": "2026-12-10",
+    "status": "open",
+    "hours": "13–17:30",
+    "note": "сторис: «Сегодня свободны для игры 13–17:30, потом день рождения»",
+    "checkedAt": "15:05"
+   }
   },
   {
    "id": "lagiungla",
@@ -354,7 +361,14 @@
    ],
    "lat": 44.8108688,
    "lng": 20.4765981,
-   "logo": "data/images/playground-lagiungla.jpg"
+   "logo": "data/images/playground-lagiungla.jpg",
+   "today": {
+    "date": "2026-12-10",
+    "status": "open",
+    "hours": "12–21",
+    "note": "сторис: «Четверг: свободны для игры 12:00–21:00»",
+    "checkedAt": "15:05"
+   }
   },
   {
    "id": "liberte",
@@ -381,7 +395,7 @@
     "status": "open",
     "hours": "08–22",
     "note": "сторис: «Четверг 10.12: игровая свободна 08:00–22:00»",
-    "checkedAt": "11:24"
+    "checkedAt": "15:05"
    }
   },
   {
