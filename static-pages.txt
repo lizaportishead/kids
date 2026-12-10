@@ -7,6 +7,7 @@ avr-swim-vrachar
 besmart
 crno-bela-ma-ka
 dech-a-stsena-akademi-a-28
+detskiy-kulturnyy-tsentr
 domik-u-mashi
 enter
 future-deti
@@ -18,6 +19,7 @@ karavela
 katok-pionir
 kinder-garden
 kts-grad
+kulturni-tsentar-chukaritsa
 laboratoriya
 lav-i-zhabats
 london-gates
@@ -53,4 +55,6 @@ swimyou
 teatr-kukol-pinokio
 teatr-puzh
 teatr-zmay
+tts-aviv
+tts-big
 unit-college
