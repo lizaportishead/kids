@@ -27,7 +27,6 @@ ludwig-land
 lumos
 malo-pozorishte-dushko-radovi
 mathline
-memorialnyy-muzey-nadezhdy-i-rastko-petrovich
 mostik
 mts-dvorana
 muze-africhke-umetnosti
@@ -54,6 +53,5 @@ swimyou
 teatr-kukol-pinokio
 teatr-puzh
 teatr-zmay
-tts-aviv
 tts-big
 unit-college
