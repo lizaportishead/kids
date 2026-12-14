@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-13T18:59:43.302Z",
   "city": "Белград",
-  "count": 709,
+  "count": 720,
   "report": [
     {
       "source": "prodlenka",
@@ -23718,6 +23718,358 @@
         "lang": "sr",
         "name": "BIG Fashion"
       }
+    },
+    {
+      "id": "graja-kucica-2026-12-16",
+      "title": "Пряничный домик из печенья",
+      "short": "Дети собирают домик из печенья в игровой Graja.",
+      "desc": "Праздничная мастерская в Graja: дети делают домик из печенья. Отдельного билета нет — оплачивается игра по обычному прайсу. Место лучше забронировать заранее: 061 411 9713.",
+      "date": "2026-12-16",
+      "time": "18:00",
+      "dur": "1 час",
+      "place": "Graja Bar & Play",
+      "address": "Војводе Степе 260",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "оплата игры по прайсу площадки",
+      "image": null,
+      "category": "cooking",
+      "categoryLabel": "Кулинария",
+      "source": {
+        "id": "graja",
+        "name": "Graja Bar & Play (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgNo4VVCGsu/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "loro-deda-mraz-2026-12-18",
+      "title": "Спектакль «Всё село ищет Деда Мороза»",
+      "short": "Новогодний спектакль на сербском в игровой Loro.",
+      "desc": "Спектакль на сербском языке «Celo selo traži Deda Mraza»: смех, игры и новогодние сюрпризы. Обязательна бронь.",
+      "date": "2026-12-18",
+      "time": "18:00",
+      "dur": "1 час",
+      "place": "Loro Kids Bar and Play",
+      "address": "Грчића Миленка 63a",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "1100 динаров",
+      "image": null,
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "loro",
+        "name": "Loro Kids Bar and Play (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/Dg4s1EQDcT0/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "coco-maskenbal-2026-12-22",
+      "title": "Новогодний маскарад в CoCo",
+      "short": "Маскарад, мастерская, Дед Мороз и подарки.",
+      "desc": "Новогодний маскарад: мастер-класс, встреча с Дедом Морозом и его помощником, фото, подарки и праздничная вечеринка. Запись: 065 342 2291 или в директ.",
+      "date": "2026-12-22",
+      "time": "18:00",
+      "dur": "2 часа",
+      "place": "CoCo Igraonica & Cafe Bar",
+      "address": "Булевар краља Александра 312",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "1000 динаров за ребёнка",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "coco",
+        "name": "CoCo Igraonica & Cafe Bar (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgPUBSPMK0v/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "goplay-misterija-2026-12-23",
+      "title": "Интерактивный спектакль «Новогодняя загадка»",
+      "short": "Спектакль с участием детей, Дед Мороз и подарки.",
+      "desc": "Актриса Лидия Миловац ведёт интерактивный спектакль на сербском: загадки и испытания, где дети участвуют в истории. После — Дед Мороз с эльфами, фото и вручение подарков (подарки приносят родители). Нужна запись: 063 690 490.",
+      "date": "2026-12-23",
+      "time": "18:00",
+      "dur": "3 часа",
+      "place": "GO&PLAY Zvezdara",
+      "address": "Анте Богићевића 8",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "1200 динаров за ребёнка",
+      "image": null,
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "goplay",
+        "name": "GO&PLAY Zvezdara (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgpfRz4tST_/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "graja-zurka-2026-12-24",
+      "title": "Новогодняя вечеринка в Graja",
+      "short": "Дед Мороз, подарки, аквагрим и три часа игры.",
+      "desc": "Выступление Деда Мороза и его помощника, фото с ним, вручение подарков (их готовит площадка), аквагрим и сладкое угощение. В цену входят 3 часа игры. Бронь обязательна: 061 411 9713.",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "dur": "3 часа",
+      "place": "Graja Bar & Play",
+      "address": "Војводе Степе 260",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "1800 динаров за ребёнка",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "graja",
+        "name": "Graja Bar & Play (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgZ9aodCNWc/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "leut-zavrzlama-2026-12-24",
+      "title": "Новогоднее клоунское представление Шишко",
+      "short": "Клоун Шишко, фокусы, мыльные пузыри и Дед Мороз.",
+      "desc": "Клоунское представление на сербском (около 40 минут): фокусы, фигуры из шаров, мыльные пузыри и музыка. Потом Дед Мороз, Микки и Минни, фото и вручение подарков (подарки приносят родители). Для детей есть еда и сок.",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "dur": "2 часа",
+      "place": "Leut igraonica",
+      "address": "Тимочка 10",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "2000 динаров, второй ребёнок из семьи — 1500",
+      "image": null,
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "leut",
+        "name": "Leut igraonica (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgmpFDhow8a/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "kikani-katseye-2026-12-24",
+      "title": "Мастерская KATSEYE для лучших подруг",
+      "short": "Танцы под KATSEYE, задания и украшение зеркалец.",
+      "desc": "Мастерская о дружбе и уверенности в себе: задания для подруг, разучивание хореографии под песни KATSEYE, выступления, украшение зеркалец стразами и перекус. Место бронируется оплатой.",
+      "date": "2026-12-24",
+      "time": "18:30",
+      "dur": "1 час 30 минут",
+      "place": "Kikani Montessori",
+      "address": "Булевар Вудроа Вилсона 21",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "2500 динаров",
+      "image": null,
+      "category": "dance",
+      "categoryLabel": "Танцы",
+      "source": {
+        "id": "kikani",
+        "name": "Kikani Montessori (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/reel/DgpF1wHxcA6/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "liberte-carolija-2026-12-25",
+      "title": "Новогоднее волшебство в Liberté",
+      "short": "Дед Мороз, подарки под ёлкой и 2,5 часа игры.",
+      "desc": "Дед Мороз, подарки под ёлкой и 2,5 часа игры. Родители приносят подарок, его подписывают и кладут под ёлку. Бронь: 069 339 9300.",
+      "date": "2026-12-25",
+      "time": "18:00",
+      "dur": "2 часа 30 минут",
+      "place": "Liberté Igraonica & Café",
+      "address": "Војводе Степе 157",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "2000 динаров",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "liberte",
+        "name": "Liberté Igraonica & Café (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/reel/Dg7MHIkJTDP/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "kikani-hogwarts-2026-12-26",
+      "title": "Рождество в Хогвартсе: семейная мастерская",
+      "short": "Волшебные задания для детей вместе с родителями.",
+      "desc": "Семейная мастерская по миру Гарри Поттера: тайны Хогвартса, волшебные испытания и викторина. Можно прийти в мантиях и с палочками. Билеты: 1 взрослый + 1 ребёнок — 4500, 1+2 или 2+1 — 6500, 2+2 — 8000, 2+3 — 10 000 динаров. Бронь оплатой, билеты не возвращаются.",
+      "date": "2026-12-26",
+      "time": "18:00",
+      "dur": "1 час 30 минут",
+      "place": "Kikani Montessori",
+      "address": "Булевар Вудроа Вилсона 21",
+      "age": [
+        5,
+        99
+      ],
+      "ageLabel": "5+ лет",
+      "price": "семейный билет от 4500 динаров",
+      "image": null,
+      "category": "games",
+      "categoryLabel": "Шахматы и игры",
+      "source": {
+        "id": "kikani",
+        "name": "Kikani Montessori (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/reel/Dgt_s3_x5_c/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "lagiungla-praznik-2026-12-28",
+      "title": "Праздник с Дедом Морозом в La Giungla",
+      "short": "Спектакль, фото с Дедом Морозом и подарки.",
+      "desc": "Праздничный спектакль, вручение подарков и фото с Дедом Морозом. Мест немного, нужна бронь: +381 62 813 382.",
+      "date": "2026-12-28",
+      "time": "17:00",
+      "dur": "1 час 30 минут",
+      "place": "La Giungla",
+      "address": "Кнеза Данила 9",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "lagiungla",
+        "name": "La Giungla (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgkzPWXNhyB/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "leut-matine-2026-12-31",
+      "title": "Семейный новогодний утренник в Leut",
+      "short": "Проводы старого года с музыкой для всей семьи.",
+      "desc": "Праздник для всей семьи с 14:00 до 20:30: живая музыка, напиток для гостей, новогодние закуски, еда и соки для детей. Нужна бронь.",
+      "date": "2026-12-31",
+      "time": "14:00",
+      "dur": "6 часов 30 минут",
+      "place": "Leut igraonica",
+      "address": "Тимочка 10",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "взрослые 3000, дети 500 динаров",
+      "image": null,
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "leut",
+        "name": "Leut igraonica (Instagram)",
+        "kind": "instagram",
+        "url": "https://www.instagram.com/p/DgiszzDor7H/",
+        "cta": "Открыть пост"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
