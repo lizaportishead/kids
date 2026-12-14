@@ -23767,7 +23767,7 @@
       ],
       "ageLabel": "для детей",
       "price": "1100 динаров",
-      "image": null,
+      "image": "data/images/loro-deda-mraz-2026-12-18.jpg",
       "category": "theatre",
       "categoryLabel": "Спектакли",
       "source": {
@@ -23799,7 +23799,7 @@
       ],
       "ageLabel": "для детей",
       "price": "1000 динаров за ребёнка",
-      "image": null,
+      "image": "data/images/coco-maskenbal-2026-12-22.jpg",
       "category": null,
       "categoryLabel": null,
       "source": {
@@ -23831,7 +23831,7 @@
       ],
       "ageLabel": "для детей",
       "price": "1200 динаров за ребёнка",
-      "image": null,
+      "image": "data/images/goplay-misterija-2026-12-23.jpg",
       "category": "theatre",
       "categoryLabel": "Спектакли",
       "source": {
@@ -23863,7 +23863,7 @@
       ],
       "ageLabel": "для детей",
       "price": "1800 динаров за ребёнка",
-      "image": null,
+      "image": "data/images/graja-zurka-2026-12-24.jpg",
       "category": null,
       "categoryLabel": null,
       "source": {
@@ -23895,7 +23895,7 @@
       ],
       "ageLabel": "для детей",
       "price": "2000 динаров, второй ребёнок из семьи — 1500",
-      "image": null,
+      "image": "data/images/leut-zavrzlama-2026-12-24.jpg",
       "category": "theatre",
       "categoryLabel": "Спектакли",
       "source": {
@@ -23927,7 +23927,7 @@
       ],
       "ageLabel": "для детей",
       "price": "2500 динаров",
-      "image": null,
+      "image": "data/images/kikani-katseye-2026-12-24.jpg",
       "category": "dance",
       "categoryLabel": "Танцы",
       "source": {
@@ -23959,7 +23959,7 @@
       ],
       "ageLabel": "для детей",
       "price": "2000 динаров",
-      "image": null,
+      "image": "data/images/liberte-carolija-2026-12-25.jpg",
       "category": null,
       "categoryLabel": null,
       "source": {
@@ -23991,7 +23991,7 @@
       ],
       "ageLabel": "5+ лет",
       "price": "семейный билет от 4500 динаров",
-      "image": null,
+      "image": "data/images/kikani-hogwarts-2026-12-26.jpg",
       "category": "games",
       "categoryLabel": "Шахматы и игры",
       "source": {
@@ -24023,7 +24023,7 @@
       ],
       "ageLabel": "для детей",
       "price": "уточняется",
-      "image": null,
+      "image": "data/images/lagiungla-praznik-2026-12-28.jpg",
       "category": null,
       "categoryLabel": null,
       "source": {
@@ -24055,7 +24055,7 @@
       ],
       "ageLabel": "для всей семьи",
       "price": "взрослые 3000, дети 500 динаров",
-      "image": null,
+      "image": "data/images/leut-matine-2026-12-31.jpg",
       "category": null,
       "categoryLabel": null,
       "source": {
