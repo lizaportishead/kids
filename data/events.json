@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-13T18:59:43.302Z",
   "city": "Белград",
-  "count": 708,
+  "count": 709,
   "report": [
     {
       "source": "prodlenka",
@@ -2356,39 +2356,6 @@
         "url": "https://reg.prodlenka.me/schedule",
         "kind": "Сайт записи",
         "name": "Kinder Garden"
-      }
-    },
-    {
-      "id": "akademija28-strahinja-i-deda-mraz-2026-12-13",
-      "title": "Новогоднее шоу «Фокусник Страхиня и Дед Мороз»",
-      "short": "Фокусы, иллюзии и снег в зале вместе с Дедом Морозом",
-      "desc": "Дед Мороз открывает волшебную книгу, а фокусник Страхиня показывает новые трюки и иллюзии с помощью детей из зала; в финале в зале идёт праздничный снег. Билеты — только в кассе Академии 28. Представление на сербском языке.",
-      "date": "2026-12-13",
-      "wd": null,
-      "time": "15:00",
-      "dur": "1 час",
-      "place": "Дечја сцена „Академија 28“",
-      "address": "Немањина 28, Савски венац, Белград",
-      "placePhone": "+381 11 3616 020",
-      "placeLink": null,
-      "lat": null,
-      "lng": null,
-      "age": [
-        0,
-        99
-      ],
-      "ageLabel": "для всей семьи",
-      "price": "1200–1800 RSD",
-      "image": "data/images/akademija28-strahinja-2026-12-13.jpg",
-      "category": "theatre",
-      "categoryLabel": "Спектакли",
-      "source": {
-        "id": "akademija28",
-        "cta": "Подробнее",
-        "url": "https://akademija28.com/%d0%b4%d0%b5%d1%87%d0%b8%d1%98%d0%b0-%d1%81%d1%86%d0%b5%d0%bd%d0%b0/%d1%80%d0%b5%d0%bf%d0%b5%d1%80%d1%82%d0%be%d0%b0%d1%80-%d0%b7%d0%b0-%d0%b4%d0%b5%d1%86%d1%83/",
-        "kind": "Репертуар Академии 28",
-        "lang": "sr",
-        "name": "Академия 28"
       }
     },
     {
@@ -23684,6 +23651,72 @@
         "url": "https://www.instagram.com/swimyou.club/",
         "kind": "Расписание школы",
         "name": "SwimYou"
+      }
+    },
+    {
+      "id": "akademija28-strahinja-i-deda-mraz-2026-12-13",
+      "title": "Новогоднее шоу «Фокусник Страхиня и Дед Мороз»",
+      "short": "Фокусы, иллюзии и снег в зале вместе с Дедом Морозом",
+      "desc": "Дед Мороз открывает волшебную книгу, а фокусник Страхиня показывает новые трюки и иллюзии с помощью детей из зала; в финале в зале идёт праздничный снег. Билеты — только в кассе Академии 28. Представление на сербском языке. Перенесено из-за траура: вместо 13 декабря (15:00) спектакль будет в субботу 19 декабря в 12:00. Купленные билеты действительны; обмен или возврат — до 18 декабря, 20:00, там, где их покупали.",
+      "date": "2026-12-19",
+      "wd": null,
+      "time": "12:00",
+      "dur": "1 час",
+      "place": "Дечја сцена „Академија 28“",
+      "address": "Немањина 28, Савски венац, Белград",
+      "placePhone": "+381 11 3616 020",
+      "placeLink": null,
+      "lat": null,
+      "lng": null,
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "1200–1800 RSD",
+      "image": "data/images/akademija28-strahinja-2026-12-13.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "akademija28",
+        "cta": "Подробнее",
+        "url": "https://akademija28.com/%d0%b4%d0%b5%d1%87%d0%b8%d1%98%d0%b0-%d1%81%d1%86%d0%b5%d0%bd%d0%b0/%d1%80%d0%b5%d0%bf%d0%b5%d1%80%d1%82%d0%be%d0%b0%d1%80-%d0%b7%d0%b0-%d0%b4%d0%b5%d1%86%d1%83/",
+        "kind": "Репертуар Академии 28",
+        "lang": "sr",
+        "name": "Академия 28"
+      }
+    },
+    {
+      "id": "tcbig-chtenie-skazok-2027-01-05",
+      "title": "Рождественские сказки вслух на базаре BIG",
+      "short": "Чтение рождественских сказок для детей на новогоднем базаре BIG Fashion.",
+      "desc": "Во вторник 5 января с 17:00 до 19:00 в детской зоне новогоднего базара в BIG Fashion читают рождественские сказки. Условия участия уточняйте на сайте торгового центра.",
+      "date": "2027-01-05",
+      "wd": null,
+      "time": "17:00",
+      "dur": "с 17:00 до 19:00",
+      "place": "ТЦ BIG",
+      "address": "Вишњичка 84, Палилула, Белград",
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null,
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "image": "data/images/tcbig-novogodniy-bazar-2026.jpg",
+      "category": "reading",
+      "categoryLabel": "Чтение",
+      "source": {
+        "id": "tcbig",
+        "cta": "Программа на сайте",
+        "url": "https://www.bigcenters.rs/beograd/dogadjaj/big-novogodisnji-bazar-praznici-imaju-novu-adresu/",
+        "kind": "Сайт BIG Fashion",
+        "lang": "sr",
+        "name": "BIG Fashion"
       }
     }
   ]
