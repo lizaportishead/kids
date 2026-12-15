@@ -162,6 +162,21 @@
   .steps button.passed{border-bottom-color:var(--orange);}
   .steps button:disabled{cursor:default;}
   @media (max-width:600px){#event-modal-overlay .modal-foot{flex-wrap:wrap;padding:12px 16px;}#event-modal-overlay .modal-foot .btn{padding:11px 16px;}#event-delete-btn{order:2;width:100%;}.steps{padding:12px 16px 0;}.steps button{flex-direction:column;align-items:flex-start;gap:5px;font-size:12px;}}
+  .pv-modal{max-width:640px;}
+  .pv-img{position:relative;border-radius:18px;overflow:hidden;background:#f1ece0;aspect-ratio:16/7;}
+  .pv-img img{width:100%;height:100%;object-fit:cover;display:block;}
+  .pv-heart{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,.12);}
+  .pv-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:18px 0 0;font-size:17px;color:#201e1d;}
+  .pv-line .t{font-size:20px;font-weight:600;}
+  .pv-line .dot{color:#b5aa98;}
+  .pv-line .dur{color:#6d6357;font-size:16px;}
+  .pv-age{background:#edf3e1;border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600;}
+  .pv-title{font-size:26px;font-weight:800;line-height:1.2;margin:14px 0 10px;text-decoration:underline;text-decoration-color:#f3a99a;text-underline-offset:5px;text-decoration-thickness:2px;}
+  .pv-text{font-size:15.5px;line-height:1.55;color:#201e1d;white-space:pre-wrap;margin:0 0 14px;}
+  .pv-price{display:inline-block;background:#f9f6ee;border:1px solid #d9c9ab;border-radius:12px;padding:9px 14px;font-weight:700;margin:0 8px 8px 0;}
+  .pv-link{display:inline-block;background:#f4d35e;color:#201e1d;border-radius:999px;padding:11px 20px;font-weight:800;text-decoration:none;}
+  .pv-venue{margin-top:16px;padding-top:14px;border-top:1px solid #efe6d3;color:#6d6357;font-size:14px;}
+  .pv-venue b{color:#201e1d;}
   .modal-overlay{position:fixed;inset:0;background:rgba(53,49,44,.42);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:100;}
   .modal{background:var(--card);border-radius:22px;width:100%;max-width:560px;box-shadow:0 20px 50px rgba(53,49,44,.25);}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);}
@@ -526,6 +541,7 @@
       <button class="btn btn-danger" id="event-delete-btn" hidden>Удалить событие</button>
       <button class="btn btn-secondary" id="event-back-btn" hidden>Назад</button>
       <div class="right">
+        <button class="btn btn-secondary" id="event-preview-btn" type="button">Превью</button>
         <button class="btn btn-ghost" id="event-cancel-btn">Отмена</button>
         <button class="btn btn-primary" id="event-next-btn">Далее</button>
         <button class="btn btn-primary" id="event-save-btn">Сохранить</button>
@@ -594,6 +610,13 @@
 </div>
 
 <!-- ============ CONFIRM DELETE MODAL ============ -->
+<div class="modal-overlay" id="preview-overlay" hidden style="z-index:120;">
+  <div class="modal pv-modal">
+    <div class="modal-head"><h3>Так это увидят на Клубке</h3><button class="modal-close" id="preview-close" type="button">✕</button></div>
+    <div class="modal-body" id="preview-body"></div>
+  </div>
+</div>
+
 <div class="modal-overlay" id="confirm-modal-overlay" hidden>
   <div class="modal small" style="max-width:400px;">
     <div class="modal-head">
@@ -1456,6 +1479,50 @@
     $("event-modal-overlay").hidden = false;
     showStep(1);
   }
+
+
+  // ---------- превью: как событие выглядит на Клубке ----------
+  var PV_MON = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  var PV_WD = ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+  function pvYears(a, b){ var n = b % 10, m = b % 100; return (a === b ? a : a + "–" + b) + (n === 1 && m !== 11 ? " год" : n >= 2 && n <= 4 && (m < 12 || m > 14) ? " года" : " лет"); }
+  function openPreview(){
+    var venue = getVenue();
+    var title = $("f-title").value.trim() || "Название события";
+    var desc = $("f-desc").value.trim();
+    var min = Number($("f-age-min").value), max = Number($("f-age-max").value);
+    var age = (isNaN(min) || isNaN(max) || $("f-age-min").value === "" || $("f-age-max").value === "") ? "" : pvYears(min, Math.max(min, max));
+    var cat = $("f-category").value;
+    var src = eventImage.blob ? URL.createObjectURL(eventImage.blob) : eventImage.url ? imgSrc(eventImage.url) : (cat ? "/data/images/placeholder-" + cat + ".jpg" : "");
+    var lines = [];
+    if(eventType === "oneoff"){
+      var d = $("f-date").value, t = $("f-time").value, dur = $("f-dur").value.trim();
+      var dl = "";
+      if(d){ var dd = new Date(d + "T00:00:00"); dl = dd.getDate() + " " + PV_MON[dd.getMonth()] + ", " + PV_WD[(dd.getDay() + 6) % 7]; }
+      lines.push({ when:[dl, t].filter(Boolean).join(" · ") || "дата и время не указаны", dur:dur });
+    } else {
+      scheduleSlots.forEach(function(sl){
+        var days = sl.days.slice().sort(function(a,b){ return a - b; }).map(function(i){ return PV_WD[i]; }).join(", ");
+        lines.push({ when:[days, sl.time].filter(Boolean).join(" · "), dur:sl.dur.trim() });
+      });
+    }
+    var rows = lines.map(function(l, i){
+      return '<div class="pv-line"><span class="t">' + escapeHtml(l.when) + '</span>' + (l.dur ? '<span class="dot">•</span><span class="dur">' + escapeHtml(l.dur) + '</span>' : '') +
+        (i === 0 && age ? '<span class="pv-age">' + escapeHtml(age) + '</span>' : '') + '</div>';
+    }).join("");
+    var price = $("f-price").value.trim(), link = $("f-link").value.trim();
+    $("preview-body").innerHTML =
+      '<div class="pv-img">' + (src ? '<img src="' + escapeHtml(src) + '" alt="" onerror="this.remove()">' : '') +
+        '<span class="pv-heart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d6357" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg></span></div>' +
+      rows + '<h2 class="pv-title">' + escapeHtml(title) + '</h2>' +
+      (desc ? '<p class="pv-text">' + escapeHtml(desc) + '</p>' : '') +
+      (price ? '<span class="pv-price">' + escapeHtml(price) + '</span>' : '') +
+      (link ? '<a class="pv-link" href="#" onclick="return false">Записаться</a>' : '') +
+      '<div class="pv-venue"><b>' + escapeHtml(venue.name) + '</b>' + (venue.address ? ' · ' + escapeHtml(venue.address) : '') + '</div>';
+    $("preview-overlay").hidden = false;
+  }
+  $("event-preview-btn").addEventListener("click", openPreview);
+  $("preview-close").addEventListener("click", function(){ $("preview-overlay").hidden = true; });
+  $("preview-overlay").addEventListener("click", function(e){ if(e.target === this) this.hidden = true; });
 
   function closeEventModal(){ $("event-modal-overlay").hidden = true; }
 

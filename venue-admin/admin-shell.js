@@ -39,20 +39,28 @@
     if(themed !== v.logo){ themed = v.logo; if(v.logo && window.KlubokTheme) window.KlubokTheme.fromLogo(ctx.imgSrc(v.logo)); }
   }
 
-  function when(e){
-    if(e.type === "oneoff") return '<li><b>' + (e.date ? esc(dateLabel(e.date)) : "дата не выбрана") + '</b> ' + esc(e.time || "") + '</li>';
-    var out = [];
-    for(var i = 0; i < 7; i++){
-      var t = (e.schedule || []).filter(function(s){ return s.wd.indexOf(i) !== -1; }).map(function(s){ return s.time; }).sort();
-      if(t.length) out.push('<li><b>' + WD[i] + '</b> ' + esc(t.join(", ")) + '</li>');
+  // строки расписания: «Вт, Чт 17:00 • 1 час», возраст — плашкой в первой строке (как на Клубке)
+  function whenRows(e, age){
+    var rows = [];
+    if(e.type === "oneoff"){
+      rows.push({ t:(e.date ? dateLabel(e.date) : "дата не выбрана") + (e.time ? " " + e.time : ""), dur:e.dur });
+    } else {
+      (e.schedule || []).forEach(function(s){
+        var days = (s.wd || []).slice().sort(function(a,b){ return a - b; }).map(function(i){ return WD[i]; }).join(", ");
+        rows.push({ t:'<b>' + days + '</b> ' + (s.time || ""), dur:s.dur, raw:true });
+      });
     }
-    return out.join("") || '<li>время не выбрано</li>';
+    if(!rows.length) rows.push({ t:"время не выбрано" });
+    return rows.map(function(r, i){
+      return '<div class="when-row"><span class="wt">' + (r.raw ? r.t : esc(r.t)) + '</span>' + (r.dur ? '<span class="dot">•</span><span class="dur">' + esc(r.dur) + '</span>' : '') +
+        (i === 0 ? age : '') + '</div>';
+    }).join("");
   }
   function card(e){
     var past = ctx.isPast(e);
     return '<article class="card' + (past ? " past" : "") + '" data-ev="' + esc(e.id) + '"><div class="pic">' + picture(e) + '</div>' +
-      '<h3>' + esc(e.title) + '</h3><div class="meta"><span class="age">' + esc(years(e.age_min, e.age_max)) + '</span></div>' +
-      '<ul class="when">' + when(e) + '</ul>' +
+      '<h3>' + esc(e.title) + '</h3>' +
+      whenRows(e, '<span class="age">' + esc(years(e.age_min, e.age_max)) + '</span>') +
       (e.price ? '<p class="price">' + esc(e.price) + '</p>' : '') +
       (e.short || e.desc ? '<p class="about">' + esc(e.short || e.desc) + '</p>' : '') +
       '<div class="tools"><button type="button" class="edit" data-action="edit">Редактировать</button>' +

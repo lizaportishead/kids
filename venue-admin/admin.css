@@ -227,3 +227,11 @@ body.vp .topbar-right{margin-left:auto;}
 #vp .infoline .contacts a:hover{color:#201e1d;}
 #vp .infoline .contacts a.phone{padding:0;}
 #vp .infoline .contacts svg.i{width:16px;height:16px;stroke:var(--acc-text,#c05f45);}
+
+/* строка «время • длительность [возраст]» как на Клубке */
+#vp .card .when-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px;font-size:15px;}
+#vp .card .when-row .wt{font-weight:500;}
+#vp .card .when-row .wt b{font-weight:800;}
+#vp .card .when-row .dot{color:#b5aa98;}
+#vp .card .when-row .dur{color:#6d6357;}
+#vp .card .when-row .age{margin:0;}
