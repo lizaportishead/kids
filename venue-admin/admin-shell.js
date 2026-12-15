@@ -49,19 +49,19 @@
       var sl = e.schedule || [];
       sl.forEach(function(s){
         var days = (s.wd || []).slice().sort(function(a,b){ return a - b; }).map(function(i){ return WD[i]; }).join(", ");
-        parts.push('<b>' + esc(days) + '</b> ' + esc(s.time || ""));
+        parts.push(esc(days) + ' ' + esc(s.time || ""));
       });
       if(sl.length === 1) dur = sl[0].dur || "";
     }
     if(!parts.length) parts.push("время не выбрано");
-    return '<div class="when-row"><span class="wt">' + parts.join('<span class="sep"> · </span>') + '</span>' +
-      (dur ? '<span class="dot">•</span><span class="dur">' + esc(dur) + '</span>' : '') + age + '</div>';
+    return '<div class="when-row">' + age + '<span class="wt">' + parts.join('<span class="sep"> · </span>') + '</span>' +
+      (dur ? '<span class="dot">•</span><span class="dur">' + esc(dur) + '</span>' : '') + '</div>';
   }
   function card(e){
     var past = ctx.isPast(e);
     return '<article class="card' + (past ? " past" : "") + '" data-ev="' + esc(e.id) + '"><div class="pic">' + picture(e) + '</div>' +
-      '<div class="cardbody">' + whenRow(e, '<span class="age">' + esc(years(e.age_min, e.age_max)) + '</span>') +
-      '<h3>' + esc(e.title) + '</h3></div>' +
+      '<div class="cardbody"><h3>' + esc(e.title) + '</h3>' +
+      whenRow(e, '<span class="age">' + esc(years(e.age_min, e.age_max)) + '</span>') + '</div>' +
       '<div class="tools"><button type="button" class="edit" data-action="edit">Редактировать</button>' +
       '<button type="button" class="icon-btn del" data-action="delete" aria-label="Удалить" title="Удалить"><span class="material-symbols-outlined">delete</span></button></div></article>';
   }
