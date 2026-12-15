@@ -577,6 +577,11 @@
           <label for="v-address">Адрес</label>
           <input id="v-address" type="text">
         </div>
+        <div class="field">
+          <label for="v-map">Ссылка на Google Maps (необязательно)</label>
+          <input id="v-map" type="text" placeholder="https://www.google.com/maps/...">
+          <div class="field-note" id="v-map-note">Если ссылки нет, точку на карте найдём по адресу. Откройте площадку в Google Maps и скопируйте ссылку из адресной строки браузера.</div>
+        </div>
         <div class="row2">
           <div class="field">
             <label for="v-phone">Телефон</label>
@@ -899,6 +904,7 @@
     return {
       id: p.id, name: p.name, address: p.address || "", phone: p.phone || "",
       site: p.site || "", telegram: p.telegram || "", instagram: p.instagram || "",
+      lat: p.lat == null ? null : Number(p.lat), lng: p.lng == null ? null : Number(p.lng), mapUrl: p.map_url || "",
       logo: p.logo || STATIC_LOGOS[p.name] || null, events: null, summary: null, updatedDate: null, status: "inactive"
     };
   }
@@ -961,14 +967,22 @@
     summarize(v, rows);
   }
 
-  var PLACE_COLS = "id,name,address,phone,site,telegram,instagram,logo";
+  var PLACE_COLS_BASE = "id,name,address,phone,site,telegram,instagram,logo";
+  var geoCols = true; // lat, lng, map_url: появятся после db/place-geo.sql, до этого работаем без них
+  async function placeQuery(tail){
+    if(geoCols){
+      try{ return await api("/rest/v1/place?select=" + PLACE_COLS_BASE + ",lat,lng,map_url" + tail); }
+      catch(ex){ geoCols = false; }
+    }
+    return api("/rest/v1/place?select=" + PLACE_COLS_BASE + tail);
+  }
 
   async function enterApp(){
     var role = session.user && session.user.app_metadata && session.user.app_metadata.role;
     currentRole = role === "superadmin" ? "admin" : "venue";
     $("login-screen").hidden = true;
     if(currentRole === "admin"){
-      var places = await fetchAll("/rest/v1/place?select=" + PLACE_COLS + "&order=name");
+      var places = await placeQuery("&order=name");
       venues = places.map(rowToVenue);
       var map = {};
       venues.forEach(function(v){ map[v.id] = []; });
@@ -978,7 +992,7 @@
       $("admin-screen").hidden = false;
       renderVenuesTable();
     } else {
-      var own = await api("/rest/v1/place?select=" + PLACE_COLS + "&owner_user_id=eq." + session.user.id);
+      var own = await placeQuery("&owner_user_id=eq." + session.user.id);
       if(!own.length){
         doLogout();
         $("login-error").textContent = "К этому аккаунту пока не привязана площадка. Напишите нам, и мы всё настроим.";
@@ -1674,6 +1688,29 @@
     }
   });
 
+  // ---------- координаты: из ссылки Google Maps или по адресу ----------
+  var MAP_NOTE = "Если ссылки нет, точку на карте найдём по адресу. Откройте площадку в Google Maps и скопируйте ссылку из адресной строки браузера.";
+  function inSerbia(lat, lng){ return lat > 42 && lat < 47 && lng > 18 && lng < 23.5; }
+  function coordsFromMapUrl(u){
+    u = String(u || "").trim();
+    var m = u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/) || u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/) ||
+            u.match(/[?&](?:q|ll|query|destination|center)=(-?\d+\.\d+)(?:,|%2C)\s*(-?\d+\.\d+)/i);
+    if(!m) return null;
+    var lat = Number(m[1]), lng = Number(m[2]);
+    return isFinite(lat) && isFinite(lng) ? [lat, lng] : null;
+  }
+  async function geocodeAddress(addr){
+    try{
+      var q = encodeURIComponent(addr + ", Београд, Србија");
+      var res = await fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=rs&accept-language=ru&q=" + q);
+      if(!res.ok) return null;
+      var j = await res.json();
+      if(!j.length) return null;
+      var lat = Number(j[0].lat), lng = Number(j[0].lon);
+      return inSerbia(lat, lng) ? [lat, lng] : null;
+    }catch(e){ return null; }
+  }
+
   // ---------- окно площадки ----------
   function openVenueModal(){
     var v = getVenue();
@@ -1685,6 +1722,8 @@
     $("v-site").value = v.site||"";
     $("v-telegram").value = v.telegram||"";
     $("v-instagram").value = v.instagram||"";
+    $("v-map").value = v.mapUrl||"";
+    $("v-map-note").textContent = MAP_NOTE + (v.lat != null ? " Сейчас точка на карте задана." : " Сейчас точки на карте нет.");
     $("v-logo-file").value = "";
     venueLogo = { url: v.logo || null, blob: null };
     showPreview($("v-logo-preview"), imgSrc(venueLogo.url));
@@ -1718,21 +1757,38 @@
     try{
       var logoUrl = venueLogo.url;
       if(venueLogo.blob) logoUrl = await uploadImage(venueLogo.blob, venue.id, "logo");
+      var mapUrl = $("v-map").value.trim();
+      var addr = $("v-address").value.trim();
+      var geo = null, geoNote = "";
+      if(mapUrl){
+        geo = coordsFromMapUrl(mapUrl);
+        if(!geo){
+          $("venue-form-error").textContent = "Не удалось взять координаты из ссылки. Откройте её в браузере и скопируйте полную ссылку из адресной строки (вида google.com/maps/...@44.80,20.46...)";
+          return;
+        }
+      } else if(addr && (addr !== (venue.address || "") || venue.lat == null || venue.mapUrl)){
+        geo = await geocodeAddress(addr);
+        if(!geo) geoNote = " Точку по адресу найти не удалось: добавьте ссылку на Google Maps.";
+      } else if(venue.lat != null){
+        geo = [venue.lat, venue.lng];
+      }
       var patch = {
-        address: $("v-address").value.trim() || null,
+        address: addr || null,
         phone: $("v-phone").value.trim() || null,
         site: $("v-site").value.trim() || null,
         telegram: $("v-telegram").value.trim() || null,
         instagram: $("v-instagram").value.trim() || null,
         logo: logoUrl || null
       };
+      if(geoCols){ patch.lat = geo ? geo[0] : null; patch.lng = geo ? geo[1] : null; patch.map_url = mapUrl || null; }
       await api("/rest/v1/place?id=eq." + venue.id, { method:"PATCH", json: patch });
+      if(geoCols){ venue.lat = patch.lat; venue.lng = patch.lng; venue.mapUrl = mapUrl; }
       venue.address = patch.address || ""; venue.phone = patch.phone || "";
       venue.site = patch.site || ""; venue.telegram = patch.telegram || "";
       venue.instagram = patch.instagram || ""; venue.logo = patch.logo;
       renderVenue();
       window.KlubokAdminShell.refresh();
-      toast("Карточка площадки обновлена");
+      toast("Карточка площадки обновлена" + (geoCols ? (geo ? ". Точка на карте сохранена." : "." + geoNote) : ""));
       closeVenueModal();
     }catch(ex){
       $("venue-form-error").textContent = ex.message || "Не удалось сохранить";
