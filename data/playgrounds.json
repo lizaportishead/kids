@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-15T12:30:00+01:00",
+ "updatedAt": "2026-12-15T14:44:09+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -72,7 +72,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Сегодня свободны для игры 15–21»",
-    "checkedAt": "12:30"
+    "checkedAt": "14:44"
    }
   },
   {
@@ -121,7 +121,7 @@
     "status": "open",
     "hours": "",
     "note": "сторис: «Вторник: свободны для игры весь день»",
-    "checkedAt": "12:30"
+    "checkedAt": "14:44"
    }
   },
   {
@@ -170,7 +170,7 @@
     "status": "open",
     "hours": "13–21",
     "note": "сторис: «Вторник: свободны для игры 13–21»",
-    "checkedAt": "12:30"
+    "checkedAt": "14:44"
    }
   },
   {
@@ -199,7 +199,7 @@
     "status": "open",
     "hours": "до 17",
     "note": "сторис: «Свободны для игры сегодня до 17»",
-    "checkedAt": "12:30"
+    "checkedAt": "14:44"
    }
   },
   {
@@ -287,7 +287,14 @@
    ],
    "lat": 44.7947528,
    "lng": 20.4999877,
-   "logo": "data/images/playground-coco.jpg"
+   "logo": "data/images/playground-coco.jpg",
+   "today": {
+    "date": "2026-12-15",
+    "status": "open",
+    "hours": "16–21",
+    "note": "сторис: «Вторник, рабочее время 16–21h»",
+    "checkedAt": "14:44"
+   }
   },
   {
    "id": "tiktak",
@@ -346,7 +353,7 @@
     "status": "open",
     "hours": "12–21",
     "note": "сторис: «Вторник, рабочее время 12:00–21:00»",
-    "checkedAt": "12:30"
+    "checkedAt": "14:44"
    }
   },
   {
@@ -368,7 +375,14 @@
    ],
    "lat": 44.7764047,
    "lng": 20.4751751,
-   "logo": "data/images/playground-liberte.jpg"
+   "logo": "data/images/playground-liberte.jpg",
+   "today": {
+    "date": "2026-12-15",
+    "status": "open",
+    "hours": "8–16:30, 20–22",
+    "note": "сторис: «Игра свободна» во вторник 08:00–16:30 и 20:00–22:00",
+    "checkedAt": "14:44"
+   }
   },
   {
    "id": "kikani",
