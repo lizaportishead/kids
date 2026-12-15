@@ -219,3 +219,11 @@ body.vp .topbar-right{margin-left:auto;}
 .notif-sub{font-size:13px;color:#6d6357;}
 .notif-empty{padding:18px 16px;font-size:14px;color:#6d6357;}
 .notif-all{display:block;width:100%;padding:12px 16px;border:none;border-top:1px solid #efe6d6;background:#fff;font:inherit;font-weight:700;color:#201e1d;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:center;}
+
+/* контакты в одну строку рядом с адресом: иконка + название */
+#vp .infoline{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;}
+#vp .infoline .contacts{justify-content:flex-start;gap:14px;}
+#vp .infoline .contacts a{height:auto;min-width:0;padding:0;border:none;background:none;gap:6px;font-size:15px;font-weight:500;color:#6d6357;}
+#vp .infoline .contacts a:hover{color:#201e1d;}
+#vp .infoline .contacts a.phone{padding:0;}
+#vp .infoline .contacts svg.i{width:16px;height:16px;stroke:var(--acc-text,#c05f45);}

@@ -29,7 +29,7 @@
     $("vp-name").textContent = v.name;
     $("vp-addr").innerHTML = v.address ? icon(ICON.pin) + '<span>' + esc(v.address) + '</span>' : "";
     $("vp-addr").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((v.address || "") + ", Белград");
-    var link = function(href, label, paths){ return '<a href="' + esc(href) + '" target="_blank" rel="noopener" aria-label="' + label + '" title="' + label + '">' + icon(paths) + '</a>'; };
+    var link = function(href, label, paths){ return '<a href="' + esc(href) + '" target="_blank" rel="noopener" title="' + label + '">' + icon(paths) + label + '</a>'; };
     var full = function(u, base){ return /^https?:/.test(u) ? u : base + u.replace(/^@/, ""); };
     $("vp-contacts").innerHTML =
       (v.phone ? '<a class="phone" href="tel:' + esc(v.phone.replace(/[^+\d]/g, "")) + '">' + icon(ICON.phone) + esc(v.phone) + '</a>' : "") +
@@ -88,8 +88,8 @@
     page.innerHTML =
       '<header class="top" id="vp-top"><div class="wrap"><div class="head">' +
         '<div class="logo" id="vp-logo"></div>' +
-        '<div class="who"><h1 id="vp-name"></h1><a class="addr" id="vp-addr" target="_blank" rel="noopener"></a></div>' +
-        '<div class="side"><button type="button" class="editvenue" id="vp-edit">Редактировать</button><div class="contacts" id="vp-contacts"></div></div>' +
+        '<div class="who"><h1 id="vp-name"></h1><div class="infoline"><a class="addr" id="vp-addr" target="_blank" rel="noopener"></a><div class="contacts" id="vp-contacts"></div></div></div>' +
+        '<div class="side"><button type="button" class="editvenue" id="vp-edit">Редактировать</button></div>' +
       '</div></div></header>' +
       '<div class="wrap listpage" id="clubs-view">' +
         '<div class="bar"><h2 class="daytitle">Кружки <span class="total" id="clubs-total"></span></h2><button type="button" class="book" data-add="recurring">+ Добавить кружок</button></div>' +
