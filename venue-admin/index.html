@@ -1454,7 +1454,6 @@
   $("add-event-btn").addEventListener("click", function(){ openEventModal(null); });
   $("event-modal-close").addEventListener("click", closeEventModal);
   $("event-cancel-btn").addEventListener("click", closeEventModal);
-  $("event-modal-overlay").addEventListener("click", function(e){ if(e.target === this) closeEventModal(); });
 
   $("f-image-file").addEventListener("change", async function(e){
     var file = e.target.files[0];
@@ -1621,7 +1620,6 @@
   $("edit-venue-btn").addEventListener("click", openVenueModal);
   $("venue-modal-close").addEventListener("click", closeVenueModal);
   $("venue-cancel-btn").addEventListener("click", closeVenueModal);
-  $("venue-modal-overlay").addEventListener("click", function(e){ if(e.target === this) closeVenueModal(); });
 
   $("v-logo-file").addEventListener("change", async function(e){
     var file = e.target.files[0];
