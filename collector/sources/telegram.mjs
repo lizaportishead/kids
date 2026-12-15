@@ -69,7 +69,7 @@ function parseSchedule(lines, source, now) {
     const t = line.match(/^(\d{1,2})[:.](\d{2})\s+(.+)$/);
     if (!t) continue;
     const [, h, min, rest] = t;
-    const title = rest.trim();
+    const title = rest.replace(/^[—–-]\s*/, '').trim(); // «17:00 — Вокал 4+»
     if (!title || title.length < 4) continue;
 
     const age = extractAge(title);
