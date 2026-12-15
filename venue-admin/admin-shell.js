@@ -39,30 +39,29 @@
     if(themed !== v.logo){ themed = v.logo; if(v.logo && window.KlubokTheme) window.KlubokTheme.fromLogo(ctx.imgSrc(v.logo)); }
   }
 
-  // строки расписания: «Вт, Чт 17:00 • 1 час», возраст — плашкой в первой строке (как на Клубке)
-  function whenRows(e, age){
-    var rows = [];
+  // одна строка как на Клубке: «Вт, Чт 10:00 • 1 час [возраст]»; несколько времён — через « · », без длительности
+  function whenRow(e, age){
+    var parts = [], dur = "";
     if(e.type === "oneoff"){
-      rows.push({ t:(e.date ? dateLabel(e.date) : "дата не выбрана") + (e.time ? " " + e.time : ""), dur:e.dur });
+      parts.push(esc((e.date ? dateLabel(e.date) : "дата не выбрана") + (e.time ? " " + e.time : "")));
+      dur = e.dur || "";
     } else {
-      (e.schedule || []).forEach(function(s){
+      var sl = e.schedule || [];
+      sl.forEach(function(s){
         var days = (s.wd || []).slice().sort(function(a,b){ return a - b; }).map(function(i){ return WD[i]; }).join(", ");
-        rows.push({ t:'<b>' + days + '</b> ' + (s.time || ""), dur:s.dur, raw:true });
+        parts.push('<b>' + esc(days) + '</b> ' + esc(s.time || ""));
       });
+      if(sl.length === 1) dur = sl[0].dur || "";
     }
-    if(!rows.length) rows.push({ t:"время не выбрано" });
-    return rows.map(function(r, i){
-      return '<div class="when-row"><span class="wt">' + (r.raw ? r.t : esc(r.t)) + '</span>' + (r.dur ? '<span class="dot">•</span><span class="dur">' + esc(r.dur) + '</span>' : '') +
-        (i === 0 ? age : '') + '</div>';
-    }).join("");
+    if(!parts.length) parts.push("время не выбрано");
+    return '<div class="when-row"><span class="wt">' + parts.join('<span class="sep"> · </span>') + '</span>' +
+      (dur ? '<span class="dot">•</span><span class="dur">' + esc(dur) + '</span>' : '') + age + '</div>';
   }
   function card(e){
     var past = ctx.isPast(e);
     return '<article class="card' + (past ? " past" : "") + '" data-ev="' + esc(e.id) + '"><div class="pic">' + picture(e) + '</div>' +
-      '<h3>' + esc(e.title) + '</h3>' +
-      whenRows(e, '<span class="age">' + esc(years(e.age_min, e.age_max)) + '</span>') +
-      (e.price ? '<p class="price">' + esc(e.price) + '</p>' : '') +
-      (e.short || e.desc ? '<p class="about">' + esc(e.short || e.desc) + '</p>' : '') +
+      '<div class="cardbody">' + whenRow(e, '<span class="age">' + esc(years(e.age_min, e.age_max)) + '</span>') +
+      '<h3>' + esc(e.title) + '</h3></div>' +
       '<div class="tools"><button type="button" class="edit" data-action="edit">Редактировать</button>' +
       '<button type="button" class="icon-btn del" data-action="delete" aria-label="Удалить" title="Удалить"><span class="material-symbols-outlined">delete</span></button></div></article>';
   }

@@ -235,3 +235,5 @@ body.vp .topbar-right{margin-left:auto;}
 #vp .card .when-row .dot{color:#b5aa98;}
 #vp .card .when-row .dur{color:#6d6357;}
 #vp .card .when-row .age{margin:0;}
+#vp .card .when-row .sep{color:#b5aa98;}
+#vp .card .when-row{margin:0 0 8px;}
