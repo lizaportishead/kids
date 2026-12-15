@@ -27,21 +27,51 @@ function priceFor(source, title) {
   return rule ? rule.price : null;
 }
 
+async function fetchPost(channel, id) {
+  const res = await fetch('https://t.me/' + channel + '/' + id + '?embed=1&mode=tme', {
+    headers: { 'user-agent': UA, 'accept-language': 'ru,en;q=0.8' }
+  });
+  if (!res.ok) throw new Error('telegram ' + channel + '/' + id + ': HTTP ' + res.status);
+  const html = await res.text();
+  const textMatch = html.match(/class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/);
+  return textMatch ? textToLines(textMatch[1]) : null;
+}
+
+// source.discover = { headerRe, placeRe }: студия публикует новое расписание новым
+// постом, а старый id устаревает. Идём по id вперёд от source.url до 25 пустых
+// подряд и берём самый свежий пост, где есть заголовок «расписание» и нужная
+// площадка. Если подходящего нет — остаётся пост из url.
+async function findLatestSchedule(channel, startId, source) {
+  const headerRe = new RegExp(source.discover.headerRe, 'i');
+  const placeRe = new RegExp(source.discover.placeRe, 'i');
+  let best = null;
+  let miss = 0;
+  for (let id = startId + 1; miss < 25; id++) {
+    let lines = null;
+    try { lines = await fetchPost(channel, id); } catch { lines = null; }
+    if (!lines) { miss++; continue; }
+    miss = 0;
+    const joined = lines.join('\n');
+    if (headerRe.test(joined.slice(0, 200)) && placeRe.test(joined)) best = { id, lines };
+  }
+  return best;
+}
+
 export async function collectTelegram(source, now = new Date()) {
   const m = source.url.match(/t\.me\/([^/?#]+)\/(\d+)/);
   if (!m) throw new Error('telegram: не разобрал канал/пост из url ' + source.url);
   const [, channel, postId] = m;
 
-  const res = await fetch('https://t.me/' + channel + '/' + postId + '?embed=1&mode=tme', {
-    headers: { 'user-agent': UA, 'accept-language': 'ru,en;q=0.8' }
-  });
-  if (!res.ok) throw new Error('telegram ' + channel + '/' + postId + ': HTTP ' + res.status);
-  const html = await res.text();
-
-  const textMatch = html.match(/class="tgme_widget_message_text js-message_text"[^>]*>([\s\S]*?)<\/div>/);
-  if (!textMatch) throw new Error('telegram ' + channel + '/' + postId + ': текст поста не найден (разметка изменилась?)');
-
-  const text = textToLines(textMatch[1]);
+  let text = null;
+  if (source.discover) {
+    const found = await findLatestSchedule(channel, Number(postId), source);
+    if (found) {
+      text = found.lines;
+      source = { ...source, url: 'https://t.me/' + channel + '/' + found.id };
+    }
+  }
+  if (!text) text = await fetchPost(channel, Number(postId));
+  if (!text) throw new Error('telegram ' + channel + '/' + postId + ': текст поста не найден (разметка изменилась?)');
   return parseSchedule(text, source, now);
 }
 
