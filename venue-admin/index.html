@@ -152,6 +152,16 @@
   .venue-row-chevron{color:var(--muted);flex-shrink:0;}
 
   /* ---------- modal ---------- */
+  .steps{display:flex;gap:8px;margin:0;padding:14px 24px 0;list-style:none;}
+  .steps li{flex:1;min-width:0;}
+  .steps button{display:flex;align-items:center;gap:8px;width:100%;padding:0 0 10px;border:none;border-bottom:3px solid var(--line);background:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--muted);text-align:left;cursor:pointer;}
+  .steps button b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .steps button span{min-width:0;line-height:1.25;}
+  .steps button[aria-current]{color:var(--ink);border-bottom-color:var(--orange);}
+  .steps button[aria-current] b{background:var(--orange);color:#FFF6EC;}
+  .steps button.passed{border-bottom-color:var(--orange);}
+  .steps button:disabled{cursor:default;}
+  @media (max-width:600px){#event-modal-overlay .modal-foot{flex-wrap:wrap;padding:12px 16px;}#event-modal-overlay .modal-foot .btn{padding:11px 16px;}#event-delete-btn{order:2;width:100%;}.steps{padding:12px 16px 0;}.steps button{flex-direction:column;align-items:flex-start;gap:5px;font-size:12px;}}
   .modal-overlay{position:fixed;inset:0;background:rgba(53,49,44,.42);display:flex;align-items:flex-start;justify-content:center;padding:40px 16px;overflow-y:auto;z-index:100;}
   .modal{background:var(--card);border-radius:22px;width:100%;max-width:560px;box-shadow:0 20px 50px rgba(53,49,44,.25);}
   .modal-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line);}
@@ -194,6 +204,27 @@
 
   .field-note{font-size:12px;color:var(--muted);margin-top:5px;}
 
+  /* ---------- записи (прототип) ---------- */
+  .session-head span.full{color:var(--orange-dark);}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer;}
+  .chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+  .filters select{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-size:13px;color:var(--ink);max-width:100%;}
+  .session-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:0 0 8px;font-size:13.5px;font-weight:700;}
+  .session-head span:last-child{color:var(--muted);font-size:12.5px;white-space:nowrap;}
+  .book-row{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 16px;display:flex;align-items:center;gap:14px;margin-bottom:8px;flex-wrap:wrap;}
+  .book-row.off{opacity:.55;}
+  .book-main{flex:1 1 240px;min-width:0;cursor:pointer;}
+  .book-name{font-weight:700;font-size:14.5px;margin:0 0 3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+  .book-meta{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere;}
+  .st{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap;}
+  .st-new{background:rgba(255,96,50,.14);color:var(--orange-dark);}
+  .st-confirmed{background:rgba(47,111,224,.12);color:#2F6FE0;}
+  .st-came{background:rgba(150,214,62,.22);color:#4E7A16;}
+  .st-noshow,.st-cancelled{background:rgba(53,49,44,.08);color:var(--muted);}
+  .book-actions{display:flex;gap:6px;flex-wrap:wrap;}
+  .book-actions .btn{padding:8px 14px;font-size:13px;}
+
   /* ---------- toast ---------- */
   #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:200;}
   #toast.show{opacity:1;transform:translate(-50%,0);}
@@ -212,6 +243,7 @@
     .venue-row-chevron{display:none;}
   }
 </style>
+<link rel="stylesheet" href="admin.css?v=20261215a">
 </head>
 <body>
 
@@ -266,6 +298,7 @@
       <button class="btn btn-secondary" id="edit-venue-btn">Редактировать</button>
     </div>
 
+    <div id="events-view">
     <div class="section-head">
       <h3>События площадки</h3>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
@@ -274,6 +307,55 @@
     </div>
 
     <div id="events-list"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ BOOKING MODAL ============ -->
+<div class="modal-overlay drawer" id="booking-modal-overlay" hidden>
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="booking-modal-title">Новая запись</h3>
+      <button class="modal-close" id="booking-modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="booking-form">
+        <div class="field"><label for="b-event">Занятие или событие</label><select id="b-event"></select></div>
+        <div class="field"><label for="b-date">Дата</label><select id="b-date"></select></div>
+        <div class="row2">
+          <div class="field"><label for="b-child">Имя ребёнка</label><input id="b-child" type="text"></div>
+          <div class="field"><label for="b-age">Возраст</label><input id="b-age" type="number" min="0" max="18"></div>
+        </div>
+        <div class="field"><label for="b-parent">Родитель (необязательно)</label><input id="b-parent" type="text"></div>
+        <div class="row2">
+          <div class="field"><label for="b-phone">Телефон</label><input id="b-phone" type="tel" placeholder="+381..."></div>
+          <div class="field"><label for="b-tg">Telegram</label><input id="b-tg" type="text" placeholder="@username"></div>
+        </div>
+        <div class="field"><label for="b-email">Email (для подтверждения)</label><input id="b-email" type="email"></div>
+        <div class="field">
+          <label for="b-source">Откуда обратились</label>
+          <select id="b-source">
+            <option value="instagram">Instagram</option>
+            <option value="telegram">Telegram</option>
+            <option value="phone">Телефон</option>
+            <option value="walkin">Лично</option>
+            <option value="link">По ссылке на запись</option>
+            <option value="site">С сайта Клубка</option>
+            <option value="pass">Абонемент</option>
+          </select>
+        </div>
+        <div class="field"><label for="b-comment">Комментарий</label><textarea id="b-comment"></textarea></div>
+        <div class="err-text" id="booking-form-error"></div>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-danger" id="booking-cancel-record" hidden>Отменить запись</button>
+      <div class="right">
+        <button class="btn btn-ghost" id="booking-close-btn">Закрыть</button>
+        <button class="btn btn-primary" id="booking-save-btn">Сохранить</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -318,9 +400,16 @@
       <h3 id="event-modal-title">Новое событие</h3>
       <button class="modal-close" id="event-modal-close">✕</button>
     </div>
+    <ol class="steps" id="event-steps">
+      <li><button type="button" data-go="1"><b>1</b><span>О занятии</span></button></li>
+      <li><button type="button" data-go="2"><b>2</b><span id="step2-name">Расписание</span></button></li>
+      <li><button type="button" data-go="3"><b>3</b><span>Цена и ссылка</span></button></li>
+    </ol>
     <div class="modal-body">
       <form id="event-form">
-        <div class="field">
+        <div class="step" data-step="1">
+
+        <div class="field" id="field-type">
           <label>Тип события</label>
           <div class="segmented" id="event-type-segmented">
             <button type="button" class="active" data-type="oneoff">Разовое</button>
@@ -336,29 +425,6 @@
         <div class="field">
           <label for="f-desc">Полное описание</label>
           <textarea id="f-desc" placeholder="Подробности для страницы события"></textarea>
-        </div>
-
-        <div class="field" id="field-date">
-          <label for="f-date">Дата</label>
-          <input id="f-date" type="date">
-        </div>
-
-        <div class="row2" id="field-time-dur">
-          <div class="field">
-            <label for="f-time">Время начала</label>
-            <input id="f-time" type="time">
-          </div>
-          <div class="field">
-            <label for="f-dur">Длительность</label>
-            <input id="f-dur" type="text" placeholder="Например: 1 час">
-          </div>
-        </div>
-
-        <div class="field" id="field-schedule" hidden>
-          <label>Дни и время</label>
-          <div class="field-note" style="margin:0 0 10px;">Если время разное в разные дни — добавьте ещё одно время и разнесите дни между ними.</div>
-          <div id="schedule-slots"></div>
-          <button type="button" class="btn btn-secondary" id="add-slot-btn" style="margin-top:2px;">+ Добавить время</button>
         </div>
 
         <div class="row-age-cat">
@@ -393,11 +459,6 @@
         </div>
 
         <div class="field">
-          <label for="f-price">Цена</label>
-          <input id="f-price" type="text" placeholder="Например: 1200 дин.">
-        </div>
-
-        <div class="field">
           <label>Фото события</label>
           <div class="upload-box">
             <img class="upload-preview" id="f-image-preview" alt="">
@@ -409,9 +470,53 @@
           <div class="field-note">Если фото нет, на сайте покажется заглушка категории.</div>
         </div>
 
+        </div>
+
+        <div class="step" data-step="2" hidden>
+
+        <div class="field" id="field-date">
+          <label for="f-date">Дата</label>
+          <input id="f-date" type="date">
+        </div>
+
+        <div class="row2" id="field-time-dur">
+          <div class="field">
+            <label for="f-time">Время начала</label>
+            <input id="f-time" type="time">
+          </div>
+          <div class="field">
+            <label for="f-dur">Длительность</label>
+            <input id="f-dur" type="text" placeholder="Например: 1 час">
+          </div>
+        </div>
+
+        <div class="field" id="field-schedule" hidden>
+          <label>Дни и время</label>
+          <div class="field-note" style="margin:0 0 10px;">Если время разное в разные дни — добавьте ещё одно время и разнесите дни между ними.</div>
+          <div id="schedule-slots"></div>
+          <button type="button" class="btn btn-secondary" id="add-slot-btn" style="margin-top:2px;">+ Добавить время</button>
+        </div>
+
+        </div>
+
+        <div class="step" data-step="3" hidden>
+
         <div class="field">
+          <label for="f-price">Цена</label>
+          <input id="f-price" type="text" placeholder="Например: 1200 дин.">
+        </div>
+
+        
+
+        
+
+        
+
+        <div class="field" id="field-link">
           <label for="f-link">Ссылка для записи (необязательно)</label>
           <input id="f-link" type="text" placeholder="https:// или ссылка на Instagram/WhatsApp">
+        </div>
+
         </div>
 
         <div class="err-text" id="event-form-error"></div>
@@ -419,8 +524,10 @@
     </div>
     <div class="modal-foot">
       <button class="btn btn-danger" id="event-delete-btn" hidden>Удалить событие</button>
+      <button class="btn btn-secondary" id="event-back-btn" hidden>Назад</button>
       <div class="right">
         <button class="btn btn-ghost" id="event-cancel-btn">Отмена</button>
+        <button class="btn btn-primary" id="event-next-btn">Далее</button>
         <button class="btn btn-primary" id="event-save-btn">Сохранить</button>
       </div>
     </div>
@@ -507,6 +614,8 @@
 
 <div id="toast"></div>
 
+<script src="theme.js?v=20261215a"></script>
+<script src="admin-shell.js?v=20261215a"></script>
 <script>
 (function(){
   "use strict";
@@ -855,11 +964,20 @@
       venues = [rowToVenue(own[0])];
       currentVenueId = venues[0].id;
       await loadVenueEvents(venues[0]);
+      startShell(venues[0]);
       $("back-to-list-btn").hidden = true;
       $("app-screen").hidden = false;
       renderVenue();
       renderEvents();
     }
+  }
+
+  // ---------- оболочка кабинета (шапка площадки, разделы «Кружки» и «События») ----------
+  function startShell(venue){
+    document.body.classList.add("vp");
+    window.KlubokAdminShell.init({ venue:venue, escapeHtml:escapeHtml, imgSrc:imgSrc,
+      isPast:isPastEvent, add:function(type){ openEventModal(null); if(type) setEventType(type); }, edit:openEventModal, remove:openConfirmDelete,
+      editVenue:openVenueModal });
   }
 
   // ---------- вход ----------
@@ -899,6 +1017,7 @@
       fetch(SB_URL + "/auth/v1/logout", { method:"POST", headers:{ apikey:SB_KEY, Authorization:"Bearer " + session.access_token } }).catch(function(){});
     }
     session = null; saveSession();
+    document.body.classList.remove("vp");
     currentRole = null; currentVenueId = null; venues = [];
     $("app-screen").hidden = true;
     $("admin-screen").hidden = true;
@@ -912,6 +1031,7 @@
 
   $("back-to-list-btn").addEventListener("click", function(){
     $("app-screen").hidden = true;
+    document.body.classList.remove("vp");
     $("admin-screen").hidden = false;
     renderVenuesTable();
   });
@@ -966,6 +1086,7 @@
     busy = true;
     try{
       await loadVenueEvents(v);
+      startShell(v);
     }catch(ex){
       toast(ex.message);
       return;
@@ -1083,6 +1204,7 @@
   }
 
   function renderEvents(){
+    if(window.KlubokAdminShell){ window.KlubokAdminShell.refresh(); return; }
     var list = $("events-list");
     var all = sortedEvents();
     var recurring = all.filter(function(ev){ return ev.type === "recurring"; });
@@ -1191,6 +1313,13 @@
     $("field-date").hidden = type !== "oneoff";
     $("field-time-dur").hidden = type !== "oneoff";
     $("field-schedule").hidden = type !== "recurring";
+    $("step2-name").textContent = type === "recurring" ? "Расписание" : "Время";
+    // в прототипе тип задаётся разделом, из которого открыли форму
+    $("field-type").hidden = true;
+    $("event-modal-title").textContent = editingEventId
+      ? (type === "recurring" ? "Редактировать кружок" : "Редактировать событие")
+      : (type === "recurring" ? "Новый кружок" : "Новое событие");
+    $("event-delete-btn").textContent = type === "recurring" ? "Удалить кружок" : "Удалить событие";
   }
 
   $("event-type-segmented").addEventListener("click", function(e){
@@ -1206,6 +1335,61 @@
     o.value = value; o.textContent = label || value;
     sel.appendChild(o);
   }
+
+  // шаги формы: при создании идём по порядку, при редактировании можно открыть любой
+  var eventStep = 1, STEPS = 3;
+  function showStep(n){
+    eventStep = n;
+    var editing = !!editingEventId;
+    document.querySelectorAll("#event-form .step").forEach(function(el){ el.hidden = Number(el.dataset.step) !== n; });
+    document.querySelectorAll("#event-steps button").forEach(function(b){
+      var i = Number(b.dataset.go);
+      if(i === n) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+      b.classList.toggle("passed", i < n);
+      b.disabled = !editing && i > n;
+    });
+    $("event-back-btn").hidden = editing || n === 1;
+    $("event-next-btn").hidden = editing || n === STEPS;
+    $("event-save-btn").hidden = !editing && n < STEPS;
+    $("event-form-error").textContent = "";
+    $("event-form").parentNode.scrollTop = 0;
+  }
+  function stepError(n){
+    if(n === 1){
+      if(!$("f-title").value.trim()) return "Укажите название";
+      var min = $("f-age-min").value, max = $("f-age-max").value;
+      if(min === "" || max === "") return "Укажите возраст";
+      if(Number(max) < Number(min)) return "Возраст «до» не может быть меньше «от»";
+    }
+    if(n === 2){
+      if(eventType === "oneoff"){
+        if(!$("f-date").value) return "Выберите дату";
+        if(!$("f-time").value) return "Укажите время начала";
+      } else {
+        if(!scheduleSlots.length) return "Добавьте хотя бы одно время";
+        for(var i=0;i<scheduleSlots.length;i++){
+          if(!scheduleSlots[i].days.length) return "У каждого времени должен быть выбран хотя бы один день недели";
+          if(!scheduleSlots[i].time) return "Укажите время для каждой группы дней";
+        }
+      }
+    }
+    return "";
+  }
+  function showStepError(msg){
+    var el = $("event-form-error");
+    el.textContent = msg;
+    el.scrollIntoView({block:"nearest"});
+  }
+  $("event-next-btn").addEventListener("click", function(){
+    var msg = stepError(eventStep);
+    if(msg) showStepError(msg); else showStep(eventStep + 1);
+  });
+  $("event-back-btn").addEventListener("click", function(){ showStep(eventStep - 1); });
+  $("event-steps").addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(b && !b.disabled) showStep(Number(b.dataset.go));
+  });
+  $("event-form").addEventListener("submit", function(e){ e.preventDefault(); });
 
   function resetEventForm(){
     editingEventId = null;
@@ -1262,6 +1446,7 @@
       $("event-delete-btn").hidden = true;
     }
     $("event-modal-overlay").hidden = false;
+    showStep(1);
   }
 
   function closeEventModal(){ $("event-modal-overlay").hidden = true; }
@@ -1307,19 +1492,10 @@
     var ageMax = Number($("f-age-max").value);
     var errEl = $("event-form-error");
 
-    if(!title){ errEl.textContent = "Укажите название события"; return; }
-    if(eventType === "oneoff"){
-      if(!$("f-date").value){ errEl.textContent = "Выберите дату"; return; }
-      if(!$("f-time").value){ errEl.textContent = "Укажите время начала"; return; }
-    } else {
-      if(!scheduleSlots.length){ errEl.textContent = "Добавьте хотя бы одно время"; return; }
-      for(var i=0;i<scheduleSlots.length;i++){
-        if(!scheduleSlots[i].days.length){ errEl.textContent = "У каждого времени должен быть выбран хотя бы один день недели"; return; }
-        if(!scheduleSlots[i].time){ errEl.textContent = "Укажите время для каждой группы дней"; return; }
-      }
+    for(var n = 1; n <= STEPS; n++){
+      var msg = stepError(n);
+      if(msg){ showStep(n); showStepError(msg); return; }
     }
-    if(isNaN(ageMin) || isNaN(ageMax)){ errEl.textContent = "Укажите возраст"; return; }
-    if(ageMax < ageMin){ errEl.textContent = "Возраст «до» не может быть меньше «от»"; return; }
     errEl.textContent = "";
 
     var venue = getVenue();
@@ -1482,6 +1658,7 @@
       venue.site = patch.site || ""; venue.telegram = patch.telegram || "";
       venue.instagram = patch.instagram || ""; venue.logo = patch.logo;
       renderVenue();
+      window.KlubokAdminShell.refresh();
       toast("Карточка площадки обновлена");
       closeVenueModal();
     }catch(ex){
