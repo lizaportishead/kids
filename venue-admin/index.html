@@ -1260,7 +1260,7 @@
       var used = usedDaysExcluding(slot.id);
       var chips = WD_LABELS.map(function(label, i){
         var active = slot.days.indexOf(i) !== -1;
-        var disabled = !active && used.indexOf(i) !== -1;
+        var disabled = false; // один день можно занять несколькими временами
         return '<button type="button" class="wd-chip small'+(active?" active":"")+'" data-slot="'+slot.id+'" data-wd="'+i+'"'+(disabled?" disabled":"")+'>'+label+'</button>';
       }).join("");
       return ''+
@@ -1370,6 +1370,14 @@
         for(var i=0;i<scheduleSlots.length;i++){
           if(!scheduleSlots[i].days.length) return "У каждого времени должен быть выбран хотя бы один день недели";
           if(!scheduleSlots[i].time) return "Укажите время для каждой группы дней";
+        }
+        var seen = {};
+        for(var q=0;q<scheduleSlots.length;q++){
+          for(var d=0;d<scheduleSlots[q].days.length;d++){
+            var k = scheduleSlots[q].days[d] + "|" + scheduleSlots[q].time;
+            if(seen[k]) return "Одно и то же время в один день указано дважды — измените время или день";
+            seen[k] = 1;
+          }
         }
       }
     }
