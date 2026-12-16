@@ -47,6 +47,7 @@ nashe-mesto-vrachar
 one-step-dance-studio
 palata-nauke
 pan-teatar
+parus
 prodlenka
 prosto-r
 pulse-climbing-hub
