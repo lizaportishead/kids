@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-16T00:16:07.689Z",
   "city": "Белград",
-  "count": 669,
+  "count": 673,
   "report": [
     {
       "source": "prodlenka",
@@ -22410,6 +22410,135 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "belavrana-gruffalo-2026-12-19",
+      "title": "Книжный субботник: «Груффало»",
+      "short": "Читаем сказку Джулии Дональдсон и рисуем по её мотивам.",
+      "desc": "Маленький мышонок идёт через дремучий лес и находчиво спасается от хищников — а потом встречает самого Груффало. Дети послушают историю о смекалке, уверенности в себе и работе со страхами и порисуют по её мотивам. Запись: @travelbookillustration.",
+      "date": "2026-12-19",
+      "time": "10:00",
+      "dur": "1 час",
+      "place": "Bela Vrana",
+      "address": "Гаврила Принципа 29, Београд",
+      "age": [
+        4,
+        8
+      ],
+      "ageLabel": "4–8 лет",
+      "price": "1500 RSD",
+      "image": null,
+      "category": "reading",
+      "categoryLabel": "Чтение",
+      "source": {
+        "id": "belavrana",
+        "name": "Белая Ворона",
+        "kind": "Telegram-канал",
+        "url": "https://t.me/belavrana/1978",
+        "cta": "Записаться"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "place": "Лав и Жабац",
+      "address": "Цара Уроша 12, Стари Град, Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "source": {
+        "id": "lavizabac",
+        "name": "Лав и Жабац",
+        "kind": "Афиша книжного",
+        "url": "https://t.me/lav_i_zabac/1120",
+        "cta": "Записаться"
+      },
+      "id": "lavizabac-pryanichnaya-masterskaya-2026-12-20",
+      "title": "Пряничная мастерская: новогодние пряники",
+      "short": "Новогодняя пряничная мастерская в книжном «Лав и Жабац».",
+      "desc": "Дети украшают новогодние пряники в книжном «Лав и Жабац». Возраст, стоимость и наличие мест уточняйте при записи.",
+      "date": "2026-12-20",
+      "time": "13:00",
+      "dur": "1 час 30 минут",
+      "image": null,
+      "category": "cooking",
+      "categoryLabel": "Кулинария",
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "place": "Лав и Жабац",
+      "address": "Цара Уроша 12, Стари Град, Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "source": {
+        "id": "lavizabac",
+        "name": "Лав и Жабац",
+        "kind": "Афиша книжного",
+        "url": "https://t.me/lav_i_zabac/1120",
+        "cta": "Записаться"
+      },
+      "id": "lavizabac-pryanichnye-domiki-2026-12-20",
+      "title": "Пряничные домики",
+      "short": "Раскрашиваем глазурью и собираем свой пряничный домик.",
+      "desc": "Пряничные детали испекут заранее, а участники распишут их глазурью, украсят посыпками и соберут домик, который заберут с собой. Возраст, стоимость и наличие мест уточняйте при записи.",
+      "date": "2026-12-20",
+      "time": "15:00",
+      "dur": "2 часа",
+      "image": "data/images/lavizabac-pryanichnye-domiki-2026-12-20.jpg",
+      "category": "cooking",
+      "categoryLabel": "Кулинария",
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "rollerland-rollkros-2026-12-19",
+      "title": "Rollkros 2026: гонки на роликах",
+      "short": "Соревнования на роликах для детей и подростков 6–17 лет.",
+      "desc": "Ежегодные соревнования RollerLand для тех, кто умеет кататься на роликах. Возрастные группы: 6–8, 9–12 и 13–17 лет. Призы для победителей, дипломы и сладкие подарки всем участникам. Нужна предварительная регистрация.",
+      "date": "2026-12-19",
+      "time": "13:00",
+      "dur": "3 часа",
+      "place": "RollerLand",
+      "address": "Milana Rakića 114, Звездара, Белград",
+      "age": [
+        6,
+        17
+      ],
+      "ageLabel": "6–17 лет",
+      "price": "1000 RSD",
+      "image": "data/images/rollerland-rollkros-2026-12-19.jpg",
+      "category": "sport",
+      "categoryLabel": "Спорт",
+      "source": {
+        "id": "decijigrad",
+        "name": "Dečiji Grad",
+        "kind": "Афиша Dečiji Grad",
+        "url": "https://www.decijigrad.rs/dogadjaji/rollkros-2026-velike-trke-na-rolerima/",
+        "cta": "Подробнее и запись",
+        "lang": "sr"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
