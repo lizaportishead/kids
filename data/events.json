@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-20T10:04:03.411Z",
   "city": "Белград",
-  "count": 689,
+  "count": 691,
   "report": [
     {
       "source": "prodlenka",
@@ -23054,6 +23054,70 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "place": "Лав и Жабац",
+      "address": "Цара Уроша 12, Стари Град, Белград",
+      "image": null,
+      "id": "lavizabac-matematicheskaya-igra-5-7-2026-12-26",
+      "title": "Математическая игра для 5–7 классов",
+      "short": "Субботняя игра с задачами для школьников 5–7 классов.",
+      "desc": "Математическая игра в книжном «Лав и Жабац»: ребята 5–7 классов решают задачи, по желанию с чаем. Участие за донат.",
+      "date": "2026-12-26",
+      "time": "13:00",
+      "dur": "2 часа",
+      "age": [
+        10,
+        13
+      ],
+      "ageLabel": "5–7 класс",
+      "price": "за донат",
+      "category": "science",
+      "categoryLabel": "Наука и логика",
+      "source": {
+        "id": "lavizabac",
+        "name": "Лав и Жабац",
+        "kind": "Telegram-канал",
+        "url": "https://t.me/lav_i_zabac/1135",
+        "cta": "Записаться в Telegram"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "place": "Лав и Жабац",
+      "address": "Цара Уроша 12, Стари Град, Белград",
+      "image": null,
+      "id": "lavizabac-kartonnaya-masterskaya-domiki-2026-12-27",
+      "title": "Картонная мастерская: новогодние домики",
+      "short": "Мастерим новогодние домики из картона с Егором Шумиловым.",
+      "desc": "Картонная мастерская Егора Шумилова в книжном «Лав и Жабац»: участники делают новогодние домики из картона. Возраст и цену уточняйте при записи.",
+      "date": "2026-12-27",
+      "time": "16:00",
+      "dur": "1 час 30 минут",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "category": "art",
+      "categoryLabel": "Творчество",
+      "source": {
+        "id": "lavizabac",
+        "name": "Лав и Жабац",
+        "kind": "Telegram-канал",
+        "url": "https://t.me/lav_i_zabac/1137",
+        "cta": "Записаться в Telegram"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
