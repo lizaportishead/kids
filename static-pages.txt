@@ -1,16 +1,13 @@
 art-light-kids-novyy-belgrad
 art-light-kids-tsentr
 art-light-kids-vrachar
-artistikum-music
 avr-swim-palilula
 avr-swim-vrachar
 besmart
 coco-igraonica-cafe-bar
 crno-bela-ma-ka
 dech-a-stsena-akademi-a-28
-domik-u-mashi
 enter
-etnograficheskiy-muzey
 future-deti
 go-play-zvezdara
 graja-bar-play
@@ -61,5 +58,4 @@ swimyou
 teatr-kukol-pinokio
 teatr-zmay
 tts-big
-tts-karaburma
 unit-college
