@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-21T11:05:57+01:00",
+ "updatedAt": "2026-12-21T16:57:35+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -23,7 +23,14 @@
    ],
    "lat": 44.7907507,
    "lng": 20.4893144,
-   "logo": "data/images/playground-loro.jpg"
+   "logo": "data/images/playground-loro.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "15–21",
+    "note": "сторис: «Сегодня свободны с 15 до 21»",
+    "checkedAt": "15:26"
+   }
   },
   {
    "id": "lollipop",
@@ -51,7 +58,7 @@
     "status": "open",
     "hours": "15:30–17:45",
     "note": "сторис: «Встречаемся с 15:30 до 17:45»",
-    "checkedAt": "11:05"
+    "checkedAt": "15:26"
    }
   },
   {
@@ -73,7 +80,14 @@
    ],
    "lat": 44.7889405,
    "lng": 20.4862411,
-   "logo": "data/images/playground-dofi.jpg"
+   "logo": "data/images/playground-dofi.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "15–17:30",
+    "note": "сторис: «Сегодня свободны для игры 15–17:30, потом празднуем день рождения»",
+    "checkedAt": "15:27"
+   }
   },
   {
    "id": "nonna",
@@ -100,7 +114,7 @@
     "status": "open",
     "hours": "12–22",
     "note": "сторис: «Свободны для игры с 12 до 22»",
-    "checkedAt": "11:05"
+    "checkedAt": "15:27"
    }
   },
   {
@@ -128,7 +142,7 @@
     "status": "open",
     "hours": "весь день",
     "note": "сторис: «Понедельник: свободны для игры весь день»",
-    "checkedAt": "11:05"
+    "checkedAt": "15:27"
    }
   },
   {
@@ -156,7 +170,7 @@
     "status": "closed",
     "hours": "",
     "note": "сторис: «Сегодня отдыхаем»",
-    "checkedAt": "11:05"
+    "checkedAt": "15:28"
    }
   },
   {
@@ -178,7 +192,14 @@
    ],
    "lat": 44.7690406,
    "lng": 20.4786918,
-   "logo": "data/images/playground-graja.jpg"
+   "logo": "data/images/playground-graja.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "13–21",
+    "note": "сторис: «Понедельник: свободны для игры 13–21»",
+    "checkedAt": "15:28"
+   }
   },
   {
    "id": "malimis",
@@ -233,7 +254,14 @@
    "bioHours": "",
    "lat": 44.796301,
    "lng": 20.4837351,
-   "logo": "data/images/playground-leut.jpg"
+   "logo": "data/images/playground-leut.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "13–21",
+    "note": "сторис: «Сегодня встречаемся 13:00–21:00»",
+    "checkedAt": "16:11"
+   }
   },
   {
    "id": "tresnjica",
@@ -287,7 +315,14 @@
    ],
    "lat": 44.7947528,
    "lng": 20.4999877,
-   "logo": "data/images/playground-coco.jpg"
+   "logo": "data/images/playground-coco.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "16–21",
+    "note": "сторис: «Понедельник, время работы 16–21»",
+    "checkedAt": "16:12"
+   }
   },
   {
    "id": "tiktak",
@@ -299,7 +334,14 @@
    "bioHours": "",
    "lat": 44.7935721,
    "lng": 20.4942758,
-   "logo": "data/images/playground-tiktak.jpg"
+   "logo": "data/images/playground-tiktak.jpg",
+   "today": {
+    "date": "2026-12-21",
+    "status": "open",
+    "hours": "15–21",
+    "note": "сторис: «Понедельник: открыты для игры 15–21»",
+    "checkedAt": "16:12"
+   }
   },
   {
    "id": "goplay",
@@ -317,7 +359,7 @@
     "status": "open",
     "hours": "13–17",
     "note": "сторис: «Сегодня свободны для игры 13–17, потом празднуем день рождения»",
-    "checkedAt": "11:05"
+    "checkedAt": "16:12"
    }
   },
   {
@@ -346,7 +388,7 @@
     "status": "open",
     "hours": "12–21",
     "note": "сторис: «Понедельник: свободная игра 12–21»",
-    "checkedAt": "11:05"
+    "checkedAt": "16:12"
    }
   },
   {
@@ -374,7 +416,7 @@
     "status": "open",
     "hours": "8–16:30, 20:30–22",
     "note": "сторис: «Понедельник: игровая свободна 08:00–16:30 и 20:30–22:00»",
-    "checkedAt": "11:05"
+    "checkedAt": "16:56"
    }
   },
   {
