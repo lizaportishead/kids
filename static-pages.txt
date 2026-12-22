@@ -3,6 +3,7 @@ art-light-kids-tsentr
 art-light-kids-vrachar
 avr-swim-palilula
 avr-swim-vrachar
+bela-vrana
 besmart
 coco-igraonica-cafe-bar
 crno-bela-ma-ka
@@ -59,3 +60,4 @@ teatr-kukol-pinokio
 teatr-zmay
 tts-big
 unit-college
+uvts-shumitse
