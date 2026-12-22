@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-22T11:03:16+01:00",
+ "updatedAt": "2026-12-22T15:14:51+01:00",
  "note": "Список игралок Белграда. status.* заполняет ежедневная проверка сторис в Instagram. storyHint: true = в профиле прямо сказано, что дни/часы публикуют в сторис. weekHours — 7 значений Пн..Вс (null = выходной); today = {date,status:open|closed,hours,note} пишет ежедневная проверка.",
  "playgrounds": [
   {
@@ -23,7 +23,14 @@
    ],
    "lat": 44.7907507,
    "lng": 20.4893144,
-   "logo": "data/images/playground-loro.jpg"
+   "logo": "data/images/playground-loro.jpg",
+   "today": {
+    "date": "2026-12-22",
+    "status": "open",
+    "hours": "15–21",
+    "note": "сторис: «Вторник: сегодня свободны для игры 15–21»",
+    "checkedAt": "15:14"
+   }
   },
   {
    "id": "lollipop",
@@ -45,7 +52,14 @@
    ],
    "lat": 44.7907903,
    "lng": 20.4932275,
-   "logo": "data/images/playground-lollipop.jpg"
+   "logo": "data/images/playground-lollipop.jpg",
+   "today": {
+    "date": "2026-12-22",
+    "status": "open",
+    "hours": "15:30–17:45",
+    "note": "сторис: «Ждём с 15:30 до 17:45»",
+    "checkedAt": "15:14"
+   }
   },
   {
    "id": "dofi",
@@ -72,7 +86,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Сегодня свободны для игры 15–21»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -121,7 +135,7 @@
     "status": "open",
     "hours": "весь день",
     "note": "сторис: «Вторник: свободны для игры весь день»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -149,7 +163,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Вторник: с 15 до 21»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -177,7 +191,7 @@
     "status": "open",
     "hours": "13–17",
     "note": "сторис: «Вторник: свободны для игры 13–17, потом празднуем день рождения»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -272,7 +286,7 @@
     "status": "open",
     "hours": "с 14",
     "note": "вчерашняя сторис: «Увидимся завтра с 14»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -300,7 +314,7 @@
     "status": "closed",
     "hours": "",
     "note": "сторис: «Вторник: в 18 новогодний маскарад, для свободной игры не работаем»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -319,7 +333,7 @@
     "status": "open",
     "hours": "15–21",
     "note": "сторис: «Вторник: открыты для игры 15–21»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -332,7 +346,14 @@
    "bioHours": "",
    "lat": 44.799604,
    "lng": 20.498062,
-   "logo": "data/images/playground-goplay.jpg"
+   "logo": "data/images/playground-goplay.jpg",
+   "today": {
+    "date": "2026-12-22",
+    "status": "open",
+    "hours": "13–16:30",
+    "note": "сторис: «Сегодня свободны для игры 13–16:30, потом празднуем день рождения»",
+    "checkedAt": "15:14"
+   }
   },
   {
    "id": "lagiungla",
@@ -360,7 +381,7 @@
     "status": "open",
     "hours": "12–21",
     "note": "сторис: «Вторник: свободная игра 12–21»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
@@ -388,7 +409,7 @@
     "status": "open",
     "hours": "8–22",
     "note": "сторис: «Вторник: игровая свободна 08:00–22:00»",
-    "checkedAt": "11:03"
+    "checkedAt": "15:14"
    }
   },
   {
