@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-22T11:28:01.644Z",
   "city": "Белград",
-  "count": 615,
+  "count": 622,
   "report": [
     {
       "source": "prodlenka",
@@ -20679,6 +20679,230 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "indigo-elochnyy-shar-2026-12-26",
+      "title": "Новогодний мастер-класс «Ёлочный шар»",
+      "short": "Делаем ёлочный шар в японской технике кимекоми — ткань без шитья",
+      "desc": "Дети познакомятся с японской техникой кимекоми: объёмную фигуру украшают тканью без шитья. Будут подбирать цвета и фактуры, украшать шар шнурами, лентами и бусинами и унесут готовую игрушку домой. Ведёт мастер Екатерина. Вход: ул. Милешевска 3b, улаз 1, домофон Indigo. Мест немного, запись: @Indigo_studio_belgrad.",
+      "date": "2026-12-26",
+      "wd": null,
+      "time": "12:00",
+      "dur": "1 час 30 минут",
+      "place": "Индиго (Врачар)",
+      "address": "Врачар, ул. Милешевска 3a, кв 3",
+      "age": [
+        7,
+        99
+      ],
+      "ageLabel": "7+ лет",
+      "price": "1500 RSD",
+      "image": "data/images/indigo-elochnyy-shar-2026-12-26.jpg",
+      "category": "art",
+      "categoryLabel": "Творчество",
+      "source": {
+        "id": "indigo-vracar",
+        "name": "Индиго",
+        "kind": "Телеграм-группа студии Индиго",
+        "url": "https://t.me/indigoartstudiobelgrade/3425",
+        "cta": "Записаться: @Indigo_studio_belgrad"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "domikumashi-rozhdestvo-u-emilya-2026-12-27",
+      "title": "Рождество у Эмиля из Лённеберги",
+      "short": "Праздник по книгам Астрид Линдгрен: шалости, квест, театр теней и костёр",
+      "desc": "Четырёхчасовая программа во дворе и мастерских Домика у Маши: бинго шалостей, полоса препятствий Эмиля, деревянные человечки, квест «сумей выбраться из сарая», театр теней для родителей, костёр с маршмеллоу, сладкая мастерская и викторина по героям Астрид Линдгрен. Две команды: 4–7 и 8–12 лет, детей можно оставить без родителей. В стоимость входят обед, перекус, материалы и подарок. Участник — 3000 RSD (за второго и следующих детей скидка 1000 RSD), помощник — 2000 RSD, ведущий — 1000 RSD. Регистрация через бот из анонса, вопросы: @MariaTemchina.",
+      "date": "2026-12-27",
+      "wd": null,
+      "time": "13:00",
+      "dur": "4 часа",
+      "place": "Домик у Маши",
+      "address": "Хекторовичева, Звездара, Белград",
+      "age": [
+        4,
+        12
+      ],
+      "ageLabel": "4–12 лет",
+      "price": "1000–3000 RSD (участник — 3000 RSD)",
+      "image": "data/images/domikumashi-rozhdestvo-u-emilya-2026-12-27.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "domikumashi",
+        "name": "Домик у Маши",
+        "kind": "Телеграм-канал Домика у Маши",
+        "url": "https://t.me/domikumashi/137",
+        "cta": "Вопросы: @MariaTemchina"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "vladadivljan-novogodniy-kolodets-zhelaniy-2026-12-25",
+      "title": "Спектакль «Новогодний колодец желаний»",
+      "short": "Бесплатный новогодний спектакль с музыкой и участием зрителей",
+      "desc": "Пират и его слуга украли волшебный колодец, который исполняет желания добрых детей. Эльф Божидар, фея Майя и поющая Пчёлка отправляются его возвращать, а юные зрители им помогают. На сербском языке (в оригинале «Новогодишњи бунар жеља»). Для детей 2–12 лет, вход свободный.",
+      "date": "2026-12-25",
+      "wd": null,
+      "time": "13:00",
+      "dur": "40 минут",
+      "place": "Центар за културу „Влада Дивљан“",
+      "address": "Митрополита Петра 8, Палилула, Белград",
+      "age": [
+        2,
+        12
+      ],
+      "ageLabel": "2–12 лет",
+      "price": "бесплатно",
+      "image": "data/images/vladadivljan-kolodets-zhelaniy-2026-12-25.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "vladadivljan",
+        "name": "Центар за културу „Влада Дивљан“",
+        "kind": "Анонс Центра культуры «Влада Дивљан» (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/besplatna-predstava-novogodisnji-bunar-zelja/",
+        "cta": "Подробнее"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-semeynyy-vikend-2026-12-26",
+      "title": "Новогодний семейный уикенд в MTS Dvorana",
+      "short": "Дед Мороз, подарки, творческие мастерские, аквагрим и мультфильм",
+      "desc": "Новогодняя программа для детей и родителей с 12:00 до 16:00: встреча с Дедом Морозом, творческие мастерские, аквагрим, новогодние подарки (пока есть в наличии). В кинозале в эти дни идёт мультфильм «Angry Birds в кино 3» на сербском языке. Билеты и их цену уточняйте на сайте MTS Dvorana.",
+      "date": "2026-12-26",
+      "wd": null,
+      "time": "12:00",
+      "dur": "4 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "уточняется",
+      "image": "data/images/mtsdvorana-semeynyy-vikend-2026-12-26.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Анонс MTS Dvorana (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/novogodisnji-porodicni-vikend-u-mts-dvorani/",
+        "cta": "Подробнее"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "mtsdvorana-semeynyy-vikend-2026-12-27",
+      "title": "Новогодний семейный уикенд в MTS Dvorana",
+      "short": "Дед Мороз, подарки, творческие мастерские, аквагрим и мультфильм",
+      "desc": "Новогодняя программа для детей и родителей с 12:00 до 16:00: встреча с Дедом Морозом, творческие мастерские, аквагрим, новогодние подарки (пока есть в наличии). В кинозале в эти дни идёт мультфильм «Angry Birds в кино 3» на сербском языке. Билеты и их цену уточняйте на сайте MTS Dvorana.",
+      "date": "2026-12-27",
+      "wd": null,
+      "time": "12:00",
+      "dur": "4 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        99
+      ],
+      "ageLabel": "для всей семьи",
+      "price": "уточняется",
+      "image": "data/images/mtsdvorana-semeynyy-vikend-2026-12-27.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Анонс MTS Dvorana (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/novogodisnji-porodicni-vikend-u-mts-dvorani/",
+        "cta": "Подробнее"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "tcaviv-masterskaya-deda-moroza-2026-12-26",
+      "title": "Волшебная мастерская Деда Мороза",
+      "short": "Делаем новогодние украшения и рамки для фото вместе с Дедом Морозом",
+      "desc": "Дети будут мастерить новогодние украшения и декорировать праздничные рамки, а потом пообщаются и сфотографируются с Дедом Морозом. Своё творчество и сладкий подарок заберут домой. Aviv Park Звездара, уровень 1. Участие бесплатное.",
+      "date": "2026-12-26",
+      "wd": null,
+      "time": "16:00",
+      "dur": "2 часа",
+      "place": "ТЦ Aviv",
+      "address": "Живка Давидовића 86, Звездара, Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "бесплатно",
+      "image": "data/images/tcaviv-masterskaya-deda-moroza-2026-12-26.jpg",
+      "category": "art",
+      "categoryLabel": "Творчество",
+      "source": {
+        "id": "tcaviv",
+        "name": "Aviv Park Звездара",
+        "kind": "Анонс Aviv Park (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/deda-mrazova-carobna-radionica-u-aviv-parku-zvezdara/",
+        "cta": "Подробнее"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "tckaraburma-novogodniy-shar-2026-12-26",
+      "title": "Анимация «Новогодний шар»",
+      "short": "Воздушные шары, мыльные пузыри и фото с новогодним гномом",
+      "desc": "Праздничная анимация для самых младших посетителей торгового центра «Карабурма»: шары, мыльные пузыри и игры. После программы можно сфотографироваться с новогодним гномом.",
+      "date": "2026-12-26",
+      "wd": null,
+      "time": "19:00",
+      "dur": "2 часа",
+      "place": "ТЦ Карабурма",
+      "address": "Миријевски булевар 18б, Карабурма, Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "уточняется",
+      "image": "data/images/tckaraburma-novogodniy-shar-2026-12-26.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "tckaraburma",
+        "name": "Shopping centar Karaburma",
+        "kind": "Анонс ТЦ «Карабурма» (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/novogodisnji-balon-u-shopping-centru-karaburma/",
+        "cta": "Подробнее"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
