@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-23T11:24:37.229Z",
   "city": "Белград",
-  "count": 627,
+  "count": 629,
   "report": [
     {
       "source": "prodlenka",
@@ -21064,6 +21064,70 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "akvarium-bezumnoe-chaepitie-2026-12-24",
+      "title": "«Безумное чаепитие в Стране чудес» в аквариуме",
+      "short": "Дети сами делают сахарную вату на чаепитии по мотивам «Алисы»",
+      "desc": "Творческая встреча в Аквариуме и тропикариуме: дети узнают, как получается сахарная вата, и сами её накрутят. Ещё будут чай, сладости и немного волшебства в духе «Алисы в Стране чудес». Билет — 1000 RSD с человека. Нужна запись: Instagram @javniakvarijum или телефон 063 654 686.",
+      "date": "2026-12-24",
+      "time": "18:00",
+      "dur": "2 часа",
+      "place": "Јавни акваријум и тропикаријум",
+      "address": "Миленка Веснића 3, Сењак (Савски венац), Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "1000 RSD",
+      "image": "data/images/akvarium-bezumnoe-chaepitie-2026-12-24.jpg",
+      "category": null,
+      "categoryLabel": null,
+      "source": {
+        "id": "javniakvarijum",
+        "name": "Јавни акваријум и тропикаријум",
+        "kind": "Анонс аквариума (decijigrad.rs)",
+        "url": "https://www.decijigrad.rs/dogadjaji/zimska-radionica-luda-cajanka-u-zemlji-cuda/",
+        "cta": "Подробнее"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
+    },
+    {
+      "id": "enter-mama-i-malysh-otkrytyy-urok-2026-12-26",
+      "title": "Открытый урок «Мама и малыш» и новогодний мини-праздник",
+      "short": "Бесплатное пробное занятие для малышей 1–2 лет вместе с родителями",
+      "desc": "Финальная декабрьская встреча группы «Мама и малыш» с новогодним мини-праздником. Можно прийти на открытый урок: посмотреть, чем малыши занимались весь месяц и как проходят занятия, и решить, подходит ли формат. Там же открыта запись в январскую группу. Ресавска 34. Записаться и задать вопросы: @entermanager.",
+      "date": "2026-12-26",
+      "time": "10:00",
+      "dur": "1 час",
+      "place": "Enter",
+      "address": "Ресавска 34, Врачар, Белград",
+      "age": [
+        1,
+        2
+      ],
+      "ageLabel": "1–2 года",
+      "price": "бесплатно",
+      "image": "data/images/enter-mama-i-malysh-otkrytyy-urok-2026-12-26.jpg",
+      "category": "early_dev",
+      "categoryLabel": "Раннее развитие",
+      "source": {
+        "id": "enterfamily",
+        "name": "Enter",
+        "kind": "Телеграм-канал Enter",
+        "url": "https://t.me/enterfamily/496",
+        "cta": "Записаться: @entermanager"
+      },
+      "wd": null,
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
