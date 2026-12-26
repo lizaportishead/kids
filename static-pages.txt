@@ -1,7 +1,6 @@
 art-light-kids-novyy-belgrad
 art-light-kids-tsentr
 art-light-kids-vrachar
-avni-akvari-um-i-tropikari-um
 avr-swim-palilula
 avr-swim-vrachar
 bela-vrana
@@ -11,7 +10,6 @@ dech-a-stsena-akademi-a-28
 domik-u-mashi
 enter
 future-deti
-graja-bar-play
 hobbit-house
 indigo-novyy-belgrad
 indigo-vrachar
@@ -26,9 +24,7 @@ la-giungla
 laboratoriya
 lav-i-zhabats
 leut-igraonica
-libert-igraonica-caf
 london-gates
-lozhionitsa
 ludwig-land
 lumos
 malo-pozorishte-dushko-radovi
@@ -58,9 +54,7 @@ studiya-tantsev-procvat-novyy-belgrad
 swimyou
 teatr-kukol-pinokio
 teatr-zmay
-tsentar-za-kulturu-vlada-div-an
 tts-aviv
 tts-big
 tts-karaburma
 unit-college
-uvts-shumitse
