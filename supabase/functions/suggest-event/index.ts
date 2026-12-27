@@ -8,6 +8,9 @@
 //   ALLOWED_CHAT_ID     — твой chat_id, куда слать заявки
 // SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY Supabase подставляет сам.
 //
+// Фото из анкеты специалиста (поля image — base64, imageType) кладётся в
+// закрытое хранилище Storage suggestion-photos, а путь дописывается в desc.
+//
 // Деплой:  supabase functions deploy suggest-event --no-verify-jwt
 
 const TELEGRAM_TOKEN = Deno.env.get('TELEGRAM_BOT_TOKEN')!;
@@ -33,24 +36,69 @@ const clip = (v: unknown, max: number) => String(v ?? '').trim().slice(0, max);
 const DB_TIMEOUT_MS = 5000;
 const TG_TIMEOUT_MS = 10000;
 
+// Адрес проекта и заголовки с ключом service role.
+function serviceAuth() {
+  const url = Deno.env.get('SUPABASE_URL');
+  const legacyKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  // Если Supabase отключит старые ключи — берём новый secret key.
+  const key = legacyKey ||
+    JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}').default;
+  if (!url || !key) throw new Error('no supabase url or service key');
+
+  const headers: Record<string, string> = { apikey: key };
+  // Новые secret keys — не JWT, в Authorization их класть нельзя.
+  if (legacyKey) headers.authorization = `Bearer ${legacyKey}`;
+  return { url, headers };
+}
+
+const PHOTO_BUCKET = 'suggestion-photos';
+const PHOTO_BYTES_MAX = 5 * 1024 * 1024;
+const PHOTO_EXT: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+// Кладёт фото в хранилище и возвращает путь, при неудаче — null. Исключений не
+// бросает: без фото заявка всё равно должна дойти.
+async function savePhoto(image: unknown, imageType: unknown): Promise<string | null> {
+  try {
+    const type = String(imageType ?? '');
+    const ext = PHOTO_EXT[type];
+    if (typeof image !== 'string' || !image || !ext) return null;
+    if (image.length > PHOTO_BYTES_MAX * 1.4) return null;
+    const bytes = Uint8Array.from(atob(image), (c) => c.charCodeAt(0));
+    if (bytes.length > PHOTO_BYTES_MAX) return null;
+
+    const { url, headers } = serviceAuth();
+    const path = `${PHOTO_BUCKET}/${new Date().toISOString().slice(0, 10)}-${crypto.randomUUID()}.${ext}`;
+    const res = await fetch(`${url}/storage/v1/object/${path}`, {
+      method: 'POST',
+      headers: { ...headers, 'content-type': type },
+      body: bytes,
+      signal: AbortSignal.timeout(DB_TIMEOUT_MS),
+    });
+    if (!res.ok) {
+      console.error('photo upload failed', res.status, await res.text());
+      return null;
+    }
+    return path;
+  } catch (err) {
+    console.error('photo upload failed', err);
+    return null;
+  }
+}
+
 // Вставка в базу под service role (обходит RLS). Не бросает исключений:
 // false означает, что заявка не сохранилась.
 async function saveSuggestion(row: Record<string, string | null>): Promise<boolean> {
   try {
-    const url = Deno.env.get('SUPABASE_URL');
-    const legacyKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
-    // Если Supabase отключит старые ключи — берём новый secret key.
-    const key = legacyKey ||
-      JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}').default;
-    if (!url || !key) throw new Error('no supabase url or service key');
-
-    const headers: Record<string, string> = {
-      apikey: key,
+    const { url, headers: auth } = serviceAuth();
+    const headers = {
+      ...auth,
       'content-type': 'application/json',
       prefer: 'return=minimal',
     };
-    // Новые secret keys — не JWT, в Authorization их класть нельзя.
-    if (legacyKey) headers.authorization = `Bearer ${legacyKey}`;
 
     const res = await fetch(`${url}/rest/v1/event_suggestions`, {
       method: 'POST',
@@ -108,13 +156,16 @@ Deno.serve(async (req) => {
   const link = clip(data.link, 1500);
   const when = clip(data.when, 200);
   const place = clip(data.place, 300);
-  const desc = clip(data.desc, 2000);
+  let desc = clip(data.desc, 2000);
   const page = clip(data.page, 300);
   // Telegram для связи: ник, @ник или ссылка t.me/ник → @ник.
   let contact = clip(data.tg, 100).replace(/^https?:\/\/(t\.me|telegram\.me)\//i, '');
   if (/^[A-Za-z0-9_]{3,}$/.test(contact)) contact = '@' + contact;
 
   if (!link && !desc) return json({ error: 'empty' }, 400);
+
+  const photo = await savePhoto(data.image, data.imageType);
+  if (photo) desc = `${desc}\nФото в базе: ${photo}`.trim();
 
   const saved = await saveSuggestion({
     link: link || null,

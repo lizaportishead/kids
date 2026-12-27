@@ -70,6 +70,12 @@
 
 Если что-то не так: Supabase → **Edge Functions** → `suggest-event` → **Logs**.
 
+## Фото из анкет специалистов
+
+Лежат в Supabase → **Storage** → `suggestion-photos` (хранилище закрытое,
+максимум 5 МБ, jpg/png/webp). В тексте заявки есть строка «Фото в базе: …» с
+именем файла. Копия по-прежнему приходит в Telegram через `report-bug`.
+
 ## Разовая настройка Telegram (уже сделана для работающей функции)
 
 1. В Telegram открой `@BotFather` → `/newbot` → сохрани токен.
