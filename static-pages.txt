@@ -16,7 +16,6 @@ kapoeyra
 karavela
 katok-pionir
 kinder-garden
-kulturni-tsentar-chukaritsa
 la-giungla
 laboratoriya
 lav-i-zhabats
@@ -24,7 +23,6 @@ leut-igraonica
 london-gates
 ludwig-land
 lumos
-malo-pozorishte-dushko-radovi
 mathline
 mostik
 mts-dvorana
@@ -47,7 +45,5 @@ strune-du-e
 studiya-tantsev-procvat
 studiya-tantsev-procvat-novyy-belgrad
 swimyou
-teatr-kukol-pinokio
-teatr-zmay
 tts-big
 unit-college
