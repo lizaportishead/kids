@@ -1,11 +1,13 @@
 art-light-kids-novyy-belgrad
 art-light-kids-tsentr
 art-light-kids-vrachar
+artel
 avr-swim-palilula
 avr-swim-vrachar
 besmart
 crno-bela-ma-ka
 dech-a-stsena-akademi-a-28
+detskiy-kulturnyy-tsentr
 domik-u-mashi
 enter
 future-deti
@@ -15,8 +17,8 @@ indigo-vrachar
 kapoeyra
 karavela
 katok-pionir
+kikani-montessori
 kinder-garden
-kulturni-tsentar-chukaritsa
 laboratoriya
 lav-i-zhabats
 leut-igraonica
@@ -28,7 +30,7 @@ mostik
 mts-dvorana
 muze-africhke-umetnosti
 muze-nikole-tesle
-narodno-pozorishte
+muze-ugoslavi-e
 nashe-mesto-novyy-belgrad
 nashe-mesto-vrachar
 one-step-dance-studio
