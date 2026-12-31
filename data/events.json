@@ -1,7 +1,7 @@
 {
   "updatedAt": "2026-12-30T11:48:11.627Z",
   "city": "Белград",
-  "count": 584,
+  "count": 585,
   "report": [
     {
       "source": "prodlenka",
@@ -19686,6 +19686,39 @@
         "kind": "Расписание школы",
         "name": "SwimYou"
       }
+    },
+    {
+      "id": "mtsdvorana-bajka-nad-bajkama-2027-02-07",
+      "title": "Рок-мюзикл «Сказка над сказками»",
+      "short": "Детский рок-мюзикл о борьбе добра и зла с живыми актёрами и большим экраном",
+      "desc": "«Bajka nad bajkama» — современный детский рок-мюзикл о смелости, испытаниях и любви, которая меняет мир. Действие идёт одновременно на сцене, где играют живые актёры, и на большом экране, под мощную рок-музыку. Текст и режиссура — Раде Вукотич.\n\nСпектакль на сербском языке.",
+      "date": "2027-02-07",
+      "wd": null,
+      "time": "12:00",
+      "dur": "2 часа",
+      "place": "MTS Dvorana",
+      "address": "Дечанска 14, Стари Град, Белград",
+      "age": [
+        0,
+        12
+      ],
+      "ageLabel": "для детей",
+      "price": "от 600 дин",
+      "image": "data/images/mtsdvorana-bajka-nad-bajkama-2027-02-07.jpg",
+      "category": "theatre",
+      "categoryLabel": "Спектакли",
+      "source": {
+        "id": "mtsdvorana",
+        "name": "MTS Dvorana",
+        "kind": "Сайт площадки",
+        "url": "https://mtsdvorana.rs/dogadjaj/bajka-nad-bajkama",
+        "cta": "Купить билет на сайте MTS Dvorana",
+        "lang": "sr"
+      },
+      "placePhone": null,
+      "placeLink": null,
+      "lat": null,
+      "lng": null
     }
   ]
 }
