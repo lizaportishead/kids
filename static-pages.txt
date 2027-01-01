@@ -21,7 +21,6 @@ kikani-montessori
 kinder-garden
 laboratoriya
 lav-i-zhabats
-leut-igraonica
 london-gates
 ludwig-land
 lumos
@@ -49,3 +48,4 @@ studiya-tantsev-procvat-novyy-belgrad
 swimyou
 tts-big
 unit-college
+znanje-pod-lupom
